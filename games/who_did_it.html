@@ -1,0 +1,706 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- web-icons: favicon + ไอคอนหน้าจอโฮม (มาตรฐานทุกหน้า) --><link rel="icon" href="../icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="theme-color" content="#5f3c1f"></head><body>
+<title>Who Did It? ฉบับไทย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Chakra+Petch:wght@500;600&display=swap">
+<style>
+/* Layout: hero band สีเขียวห้องนั่งเล่นตามกล่อง + คอลัมน์อ่านพร้อมสารบัญด้านข้างแบบ sticky */
+:root{
+  --bg:#eef3e6;
+  --surface:#fbfdf6;
+  --surface-2:#dfe9d2;
+  --fg:#1d2a22;
+  --muted:#5b6a5e;
+  --line:#c9d8bd;
+  --accent:#1f6e57;          /* เขียวน้ำทะเลแบบโลโก้ */
+  --accent-strong:#25866a;
+  --accent-soft:#d9eedf;
+  --blue:#2a5f97;
+  --blue-soft:#dce8f4;
+  --green:#4a7526;
+  --green-soft:#e6f0cf;
+  --band-1:#0d3a33;
+  --band-2:#1c6a4e;
+  --band-fg:#f3f7e6;
+  --gold:#d6ef52;            /* เขียวมะนาวแบบตัวหนังสือบนกล่อง */
+  --good:#2f7d3d;
+  --bad:#b8402a;
+  --poo:#7a4a22;
+  --font-display:"Mali","Leelawadee UI","Tahoma",sans-serif;
+  --font-body:"Sarabun","Leelawadee UI","Tahoma",sans-serif;
+  --font-tag:"Chakra Petch","Sarabun","Tahoma",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1512;--surface:#18201b;--surface-2:#233028;--fg:#e8f0e3;--muted:#a3b3a5;--line:#2f3d34;
+    --accent:#7fd3b0;--accent-strong:#7fd3b0;--accent-soft:#183026;--blue:#93b6ec;--blue-soft:#1a2539;
+    --green:#9cc56b;--green-soft:#1f2a14;--band-1:#08201c;--band-2:#103a2c;--band-fg:#f3f7e6;--gold:#dcf26a;
+    --good:#6fd086;--bad:#ff7a63;--poo:#c98b52;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1512;--surface:#18201b;--surface-2:#233028;--fg:#e8f0e3;--muted:#a3b3a5;--line:#2f3d34;
+  --accent:#7fd3b0;--accent-strong:#7fd3b0;--accent-soft:#183026;--blue:#93b6ec;--blue-soft:#1a2539;
+  --green:#9cc56b;--green-soft:#1f2a14;--band-1:#08201c;--band-2:#103a2c;--band-fg:#f3f7e6;--gold:#dcf26a;
+  --good:#6fd086;--bad:#ff7a63;--poo:#c98b52;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+a{color:var(--accent)}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.3;text-wrap:balance;margin:0}
+h2{font-size:1.8rem}
+h3{font-size:1.2rem}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{background:radial-gradient(ellipse at 70% 90%,rgba(214,239,82,.22),transparent 55%),linear-gradient(175deg,var(--band-1) 0%,var(--band-2) 100%);color:var(--band-fg);overflow:hidden}
+.hero .wrap{padding-block:40px 36px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.eyebrow{font-family:var(--font-tag);font-size:.82rem;letter-spacing:.08em;opacity:.85}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.4rem);margin-top:6px}
+.hero h1 span{display:block;font-size:.46em;color:var(--gold);margin-top:4px;font-weight:500}
+.hero .lede{margin-top:14px;font-size:1.06rem;max-width:34em;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 14px;min-width:0}
+.fact b{display:block;font-family:var(--font-tag);font-size:1.3rem;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.fact small{font-size:.84rem;opacity:.85}
+.hero-art svg{width:100%;height:auto;display:block}
+.hero-art .bob{animation:bob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero-art .bob{animation:none}}
+
+/* layout */
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;padding-block:36px 64px}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;font-size:.92rem;max-height:calc(100vh - 32px);overflow:auto}
+.toc p{font-family:var(--font-tag);color:var(--muted);font-size:.78rem;letter-spacing:.08em;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.toc a{display:flex;gap:8px;align-items:center;padding:3px 10px;border-radius:8px;color:var(--fg);text-decoration:none}
+.toc a:hover,.toc a:focus-visible{background:var(--surface-2)}
+.toc .sep{font-family:var(--font-tag);font-size:.72rem;color:var(--muted);letter-spacing:.08em;padding:10px 10px 2px}
+main{min-width:0;display:grid;gap:60px}
+section{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0;scroll-margin-top:16px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-head .tag{font-family:var(--font-tag);font-size:.78rem;color:var(--accent);letter-spacing:.08em}
+.prose{max-width:46em;display:grid;gap:12px}
+p.prose{display:block} /* <p> ที่มีตัวหนาข้างใน ห้ามเป็น grid ไม่งั้นข้อความแตกบรรทัด */
+.prose ul,.prose ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.en{font-family:var(--font-body);font-size:.85em;color:var(--muted);font-style:normal}
+
+.callout{background:var(--accent-soft);border-radius:14px;padding:16px 18px;max-width:48em}
+.callout.blue{background:var(--blue-soft)}
+.callout.green{background:var(--green-soft)}
+.callout h3{font-size:1.12rem;margin-bottom:6px}
+.callout ul,.callout ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.note{font-size:.9rem;color:var(--muted);max-width:48em}
+.unverified{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--bad);color:#fff;vertical-align:2px}
+.house{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--blue);color:#fff;vertical-align:2px}
+.say{display:block;font-family:var(--font-display);font-size:1.12rem;background:var(--surface);border:2px solid var(--accent-strong);border-radius:18px 18px 18px 4px;padding:10px 16px;max-width:36em}
+.say b{color:var(--accent)}
+
+/* score formula chips */
+.formula{display:flex;flex-wrap:wrap;gap:10px;max-width:52em}
+.fm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px;min-width:0;flex:1 1 200px}
+.fm small{font-family:var(--font-tag);font-size:.74rem;letter-spacing:.06em;color:var(--muted)}
+.fm b{font-family:var(--font-tag);font-weight:600;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.fm.zero b{color:var(--bad)}
+.fm.end{background:var(--surface-2)}
+
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;margin:0}
+.figure figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.figure .scroll{overflow-x:auto}
+.figure svg{display:block;width:100%;height:auto}
+.figure svg.wide{min-width:560px}
+
+/* svg tokens: ใช้ class เหล่านี้ใน SVG เพื่อให้สีเปลี่ยนตามโหมดมืด */
+.s-fg{fill:var(--fg)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent-strong)} .s-good{fill:var(--good)} .s-bad{fill:var(--bad)} .s-blue{fill:var(--blue)}
+.s-surface{fill:var(--surface)} .s-surface2{fill:var(--surface-2)} .s-poo{fill:var(--poo)}
+.s-stroke-fg{stroke:var(--fg)} .s-stroke-muted{stroke:var(--muted)} .s-stroke-acc{stroke:var(--accent-strong)} .s-stroke-bad{stroke:var(--bad)} .s-stroke-good{stroke:var(--good)}
+svg text{font-family:var(--font-body)}
+svg .disp{font-family:var(--font-display);font-weight:600}
+svg .tagf{font-family:var(--font-tag);font-weight:600}
+
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.type{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
+.type h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.08rem}
+
+/* สัตว์ 6 ตัว */
+.pets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;max-width:56em}
+.pet{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;justify-items:center;gap:2px;text-align:center}
+.pet svg{width:64px;height:64px}
+.pet b{font-family:var(--font-display);font-size:1.08rem}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;counter-reset:s;max-width:52em}
+/* child combinators only: lists nested inside a step stay normal bullet lists */
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;position:relative;padding-bottom:20px}
+.steps>li::before{content:counter(s);font-family:var(--font-tag);font-weight:600;font-size:1.05rem;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--band-1);color:var(--gold);z-index:1}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.steps h3{font-size:1.12rem;margin-top:8px}
+.steps .body{display:grid;gap:6px;min-width:0}
+.steps .body ul{margin:0;padding-left:1.2em;display:grid;gap:4px;list-style:disc}
+.steps .body li{display:list-item;padding:0}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-tag);font-weight:600;background:var(--surface-2);font-size:.88rem;letter-spacing:.02em}
+tr:last-child td{border-bottom:0}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--font-tag);font-weight:600;text-align:center}
+
+/* tools */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.tool h3{font-size:1.15rem}
+.btn{font:inherit;font-family:var(--font-tag);font-weight:600;font-size:.9rem;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.btn.main{background:var(--band-1);border-color:var(--band-1);color:var(--gold)}
+.field-l{font-family:var(--font-tag);font-size:.78rem;color:var(--muted);letter-spacing:.05em;display:block;margin-bottom:4px}
+.inrow{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.inrow input[type=number]{font:inherit;font-family:var(--font-tag);font-weight:600;width:84px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;text-align:center;font-variant-numeric:tabular-nums}
+.result{display:grid;gap:4px;background:var(--accent-soft);border-radius:12px;padding:12px 16px}
+.result b{font-family:var(--font-display);font-size:1.2rem;color:var(--accent)}
+.result small{color:var(--muted);font-size:.86rem}
+.result.over{background:var(--gold);color:#1d2a22}
+.result.over b{color:#0d3a33}
+.result.over small{color:#33432f}
+
+.poo-list{display:grid;gap:8px}
+.poo-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 12px;align-items:center;background:var(--surface-2);border-radius:12px;padding:8px 10px}
+.poo-row input{font:inherit;width:100%;min-width:0;height:38px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:0 8px}
+.poo-row .tok{display:flex;gap:2px;min-width:96px}
+.poo-row .tok svg{width:30px;height:30px}
+.poo-row .tok svg.empty{opacity:.18}
+.poo-row .pm{display:flex;gap:4px}
+.poo-row .pm button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 1.2rem/1 var(--font-tag);cursor:pointer}
+.poo-row.lead{outline:2px solid var(--good)}
+.poo-row.out{outline:2px solid var(--bad)}
+
+.scene{font-family:var(--font-display);font-size:1.25rem;line-height:1.6;background:var(--accent-soft);border-radius:14px;padding:14px 18px}
+.scene b{color:var(--accent)}
+.drill-q{font-family:var(--font-display);font-size:1.4rem;text-align:center}
+.drill-q b{color:var(--accent)}
+.drill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:420px;margin:0 auto;width:100%}
+.drill-grid button{aspect-ratio:3/4;border-radius:12px;border:3px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;padding:6px}
+.drill-grid button svg{width:80%;height:auto}
+.drill-grid button.ok{border-color:var(--good)}
+.drill-grid button.no{border-color:var(--bad)}
+.drill-grid button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-width:52em}
+details summary{cursor:pointer;font-family:var(--font-display);font-size:1.05rem;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.faq{display:grid;gap:8px}
+.verdict{font-family:var(--font-tag);font-weight:600;color:var(--good)}
+.verdict.no{color:var(--bad)}
+dl.gl{display:grid;grid-template-columns:minmax(130px,max-content) minmax(0,1fr);gap:8px 18px;margin:0;max-width:52em}
+dl.gl dt{font-family:var(--font-display);font-weight:600}
+dl.gl dd{margin:0}
+
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted);font-size:.9rem}
+footer ul{margin:6px 0 0;padding-left:1.2em}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  .toc{position:static;max-height:none}
+  .toc ol{display:flex;flex-wrap:wrap;gap:6px}
+  .toc .sep{display:none}
+  .toc a{background:var(--surface-2);font-size:.84rem;padding:2px 10px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-art{max-width:400px}
+  dl.gl{grid-template-columns:minmax(0,1fr)}
+  dl.gl dd{margin-bottom:6px}
+}
+@media (max-width:480px){
+  .poo-row{grid-template-columns:minmax(0,1fr) auto}
+  .poo-row .tok{grid-column:1/-1;order:3}
+}
+</style>
+<!-- shelf-home: ปุ่มกลับชั้นคู่มือ (มาตรฐานทุกเล่ม) -->
+<a class="shelf-home" href="../index.html" aria-label="กลับไปชั้นคู่มือบอร์ดเกม"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="5" height="10" rx="1"/><rect x="9.5" y="9" width="5" height="7" rx="1"/><rect x="16" y="4" width="5" height="12" rx="1" transform="rotate(8 18.5 10)"/><rect x="1" y="17" width="22" height="3" rx="1"/></svg><span>ชั้นคู่มือ</span></a>
+<style>.shelf-home{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:#5f3c1f;color:#f6ecd9;font:600 14px/1 "Chakra Petch","Sarabun","Leelawadee UI","Tahoma",sans-serif;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:transform .15s ease,background .15s ease}.shelf-home svg{width:20px;height:20px;fill:currentColor;flex:none}.shelf-home:hover{background:#7a4f2c;transform:translateY(-2px)}.shelf-home:focus-visible{outline:3px solid #f0c869;outline-offset:3px}body{padding-bottom:72px}@media (prefers-reduced-motion:reduce){.shelf-home{transition:none}.shelf-home:hover{transform:none}}</style>
+<!-- to-top: ปุ่มกลับบนสุด (มาตรฐานทุกเล่ม ลอยเหนือปุ่มชั้นคู่มือ) -->
+<a class="to-top is-hidden" href="#" aria-label="กลับไปบนสุด" title="กลับไปบนสุด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 4.5 12h5v7.5h5V12h5z"/></svg></a>
+<style>.to-top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:50;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#5f3c1f;color:#f6ecd9;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:opacity .2s ease,visibility .2s ease,transform .15s ease,background .15s ease}.to-top svg{width:22px;height:22px;fill:currentColor}.to-top:hover{background:#7a4f2c;transform:translateY(-2px)}.to-top:focus-visible{outline:3px solid #f0c869;outline-offset:3px}.to-top.is-hidden{opacity:0;visibility:hidden;pointer-events:none}@media (prefers-reduced-motion:reduce){.to-top{transition:none}.to-top:hover{transform:none}}</style>
+<script>(function(){var b=document.querySelector(".to-top");if(!b)return;var r=matchMedia("(prefers-reduced-motion: reduce)");function u(){b.classList.toggle("is-hidden",scrollY<400)}addEventListener("scroll",u,{passive:true});u();b.addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:r.matches?"auto":"smooth"})})})();</script>
+
+<!-- ภาพสัตว์ 6 ตัว + อึ ใช้ซ้ำทั้งหน้าด้วย <use href="#a-..."> (วาดเอง ไม่ใช่ภาพจากเกมจริง) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="a-cat" viewBox="0 0 40 40"><g stroke="#3a2414" stroke-width="1.2" stroke-linejoin="round"><path d="M8 15 L9 3 L18 10Z M32 15 L31 3 L22 10Z" fill="#e8772e"/><circle cx="20" cy="22" r="13" fill="#e8772e"/></g><path d="M10.5 6.5 L12 12 L15 10Z M29.5 6.5 L28 12 L25 10Z" fill="#e79ab8"/><ellipse cx="20" cy="28" rx="7.5" ry="5" fill="#f6e3c8"/><circle cx="15" cy="20" r="2.6" fill="#1d1d1d"/><circle cx="25" cy="20" r="2.6" fill="#1d1d1d"/><circle cx="15.8" cy="19.2" r=".9" fill="#fff"/><circle cx="25.8" cy="19.2" r=".9" fill="#fff"/><path d="M18.3 25 h3.4 l-1.7 2.1z" fill="#e0679a"/><path d="M3 25 h9 M4 29 h8 M28 25 h9 M28 29 h8" stroke="#3a2414" stroke-width=".8"/></symbol>
+  <symbol id="a-fish" viewBox="0 0 40 40"><g stroke="#3a2414" stroke-width="1.2" stroke-linejoin="round"><path d="M29 20 L38 11 L37 29Z" fill="#f08a3c"/><path d="M15 11 Q22 3 28 10Z" fill="#f08a3c"/><ellipse cx="18" cy="20" rx="14" ry="10.5" fill="#f5c542"/></g><path d="M22 12 q3 8 0 16" stroke="#e0a22b" stroke-width="1.4" fill="none"/><circle cx="11" cy="17.5" r="3.4" fill="#fff" stroke="#3a2414" stroke-width=".8"/><circle cx="11.6" cy="18" r="1.8" fill="#1d1d1d"/><path d="M6 24 q4 3 8 0" stroke="#3a2414" stroke-width="1.2" fill="none"/><circle cx="34" cy="6" r="1.6" fill="none" stroke="#7ab8d6"/><circle cx="37" cy="2.5" r="1" fill="none" stroke="#7ab8d6"/></symbol>
+  <symbol id="a-ham" viewBox="0 0 40 40"><g stroke="#3a2414" stroke-width="1.2"><circle cx="9.5" cy="11" r="5.5" fill="#e9c48c"/><circle cx="30.5" cy="11" r="5.5" fill="#e9c48c"/><circle cx="20" cy="23" r="13.5" fill="#e9c48c"/></g><circle cx="9.5" cy="11" r="2.8" fill="#e79ab8"/><circle cx="30.5" cy="11" r="2.8" fill="#e79ab8"/><ellipse cx="20" cy="29.5" rx="9" ry="5.5" fill="#fbecd2"/><circle cx="14.5" cy="21" r="3.4" fill="#1d1d1d"/><circle cx="25.5" cy="21" r="3.4" fill="#1d1d1d"/><circle cx="15.5" cy="19.8" r="1.2" fill="#fff"/><circle cx="26.5" cy="19.8" r="1.2" fill="#fff"/><ellipse cx="20" cy="26" rx="1.8" ry="1.2" fill="#e0679a"/><rect x="18.4" y="28" width="3.2" height="3.2" rx=".5" fill="#fff" stroke="#3a2414" stroke-width=".7"/></symbol>
+  <symbol id="a-par" viewBox="0 0 40 40"><path d="M11 9 Q12 1 20 2 Q16 5 17 9Z" fill="#2f6fd0" stroke="#3a2414" stroke-width="1"/><path d="M8 10 Q6 4 12 3 Q11 7 13 9Z" fill="#3ea64a" stroke="#3a2414" stroke-width="1"/><circle cx="18" cy="21" r="13" fill="#d8352a" stroke="#3a2414" stroke-width="1.2"/><path d="M25 13 Q38 12 36 26 Q33 21 26 23Z" fill="#cfcfcf" stroke="#3a2414" stroke-width="1.2" stroke-linejoin="round"/><path d="M26 23 Q30 26 33 25" stroke="#3a2414" stroke-width="1" fill="none"/><circle cx="15" cy="17" r="5" fill="#fff" stroke="#3a2414" stroke-width="1"/><circle cx="16" cy="17.5" r="2.2" fill="#1d1d1d"/><path d="M10 29 q6 3 12 0" stroke="#f2c230" stroke-width="2" fill="none"/></symbol>
+  <symbol id="a-rab" viewBox="0 0 40 40"><g stroke="#3a2414" stroke-width="1.2"><ellipse cx="13.5" cy="10" rx="4.2" ry="9.5" fill="#b86a35" transform="rotate(-12 13.5 10)"/><ellipse cx="26.5" cy="10" rx="4.2" ry="9.5" fill="#b86a35" transform="rotate(12 26.5 10)"/><circle cx="20" cy="26" r="12" fill="#b86a35"/></g><ellipse cx="13.5" cy="10" rx="2" ry="6.5" fill="#e79ab8" transform="rotate(-12 13.5 10)"/><ellipse cx="26.5" cy="10" rx="2" ry="6.5" fill="#e79ab8" transform="rotate(12 26.5 10)"/><ellipse cx="20" cy="31" rx="7" ry="5" fill="#f3dcc0"/><circle cx="15" cy="24" r="2.6" fill="#1d1d1d"/><circle cx="25" cy="24" r="2.6" fill="#1d1d1d"/><circle cx="15.8" cy="23.2" r=".9" fill="#fff"/><circle cx="25.8" cy="23.2" r=".9" fill="#fff"/><ellipse cx="20" cy="28.5" rx="2" ry="1.4" fill="#e0679a"/><rect x="18.4" y="31" width="3.2" height="3" rx=".5" fill="#fff" stroke="#3a2414" stroke-width=".7"/></symbol>
+  <symbol id="a-tur" viewBox="0 0 40 40"><g stroke="#3a2414" stroke-width="1.2" stroke-linejoin="round"><ellipse cx="9" cy="33" rx="3.5" ry="2.5" fill="#6cc04a"/><ellipse cx="24" cy="33" rx="3.5" ry="2.5" fill="#6cc04a"/><path d="M30 26 Q33 16 34 15" stroke-width="7" stroke="#3a2414" fill="none"/><path d="M30 26 Q33 16 34 15" stroke-width="5" stroke="#6cc04a" fill="none"/><circle cx="34" cy="14" r="5.5" fill="#6cc04a"/><path d="M2 31 Q3 13 17 12 Q31 13 32 31Z" fill="#8a6a3a"/></g><path d="M9 30 L12 20 L22 20 L25 30 M12 20 L17 15 L22 20" stroke="#5e4523" stroke-width="1.3" fill="none"/><circle cx="35" cy="12.5" r="2" fill="#fff" stroke="#3a2414" stroke-width=".7"/><circle cx="35.4" cy="12.8" r="1" fill="#1d1d1d"/><path d="M32 16.5 q2 1 4 0" stroke="#3a2414" stroke-width=".9" fill="none"/></symbol>
+  <symbol id="poo" viewBox="0 0 40 40"><g fill="#7a4a22" stroke="#3a2410" stroke-width="1.2"><ellipse cx="20" cy="32" rx="15.5" ry="6"/><ellipse cx="20" cy="24" rx="11.5" ry="5.5"/><ellipse cx="20" cy="16.5" rx="7.5" ry="4.5"/><path d="M17 13 Q20 6 24 4 Q22 9 23 13Z"/></g><circle cx="15.5" cy="23" r="2.6" fill="#fff"/><circle cx="24.5" cy="23" r="2.6" fill="#fff"/><circle cx="16" cy="23.5" r="1.3" fill="#1d1d1d"/><circle cx="25" cy="23.5" r="1.3" fill="#1d1d1d"/><path d="M13 31 Q20 36 27 31" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">คู่มือภาษาไทย · เกมหลัก (ไม่มีภาคเสริม) · อิงคู่มือทางการ (Blue Orange · ฉบับไทย Siam Board Games)</div>
+      <h1>Who Did It?<span>นี่อึใคร? · เกมไวมือ โยนความผิดให้สัตว์เลี้ยงคนอื่น</span></h1>
+      <p class="lede">มีอึกองใหญ่กลางห้องนั่งเล่น และไม่มีสัตว์ตัวไหนยอมรับ! ทุกคนถือการ์ดสัตว์เลี้ยงของตัวเอง 6 ตัว ใครโดนกล่าวหาให้รีบตบการ์ดสัตว์ชนิดนั้นลงกลางโต๊ะให้ไวที่สุด แล้วโยนความผิดต่อให้สัตว์ชนิดอื่น ถ้าโยนไปหาสัตว์ที่ทุกคนลงหมดแล้ว หรือเหลือคนถือการ์ดอยู่คนเดียว คนนั้นรับ<b>โทเคนอึ</b> 1 อัน ใครได้ครบ 3 อันเกมจบ <b>อึน้อยสุดชนะ</b></p>
+      <div class="facts">
+        <div class="fact"><b>3–6</b><small>ผู้เล่น</small></div>
+        <div class="fact"><b>15</b><small>นาที (ตามกล่อง)</small></div>
+        <div class="fact"><b>6+</b><small>อายุ</small></div>
+        <div class="fact"><b>36</b><small>การ์ดสัตว์ (6 ตัว × 6 สี)</small></div>
+        <div class="fact"><b>3</b><small>อึครบ = เกมจบ</small></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 250">
+        <path d="M0 150 L340 150 L340 250 L0 250Z" fill="#a9d34a" opacity=".35"/>
+        <g fill="#d6ef52" opacity=".22"><path d="M40 160 h40 l-14 30 h-40z M120 160 h40 l-8 30 h-40z M200 160 h40 l-2 30 h-40z M280 160 h40 l4 30 h-40z M14 196 h40 l-16 40 h-40z M100 196 h40 l-8 40 h-40z M186 196 h40 l2 40 h-40z M272 196 h40 l10 40 h-40z"/></g>
+        <ellipse cx="170" cy="196" rx="62" ry="16" fill="#d6ef52" opacity=".35"/>
+        <use href="#poo" x="146" y="160" width="48" height="48" class="bob"/>
+        <text x="170" y="78" text-anchor="middle" font-family="Mali,sans-serif" font-weight="700" font-size="74" fill="#d6ef52" stroke="#0d3a33" stroke-width="4" paint-order="stroke">?</text>
+        <use href="#a-par" x="24" y="40" width="62" height="62"/>
+        <use href="#a-rab" x="254" y="34" width="62" height="62"/>
+        <use href="#a-cat" x="58" y="112" width="70" height="70"/>
+        <use href="#a-fish" x="232" y="116" width="66" height="66"/>
+        <use href="#a-tur" x="8" y="182" width="66" height="66"/>
+        <use href="#a-ham" x="262" y="186" width="62" height="62"/>
+        <g stroke="#f3f7e6" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M112 132 L140 168"/><path d="M240 140 L204 170"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="สารบัญ">
+    <p>สารบัญ</p>
+    <ol>
+      <li><a href="#summary">สรุป 1 นาที</a></li>
+      <li><a href="#box">ในกล่องมีอะไร</a></li>
+      <li><a href="#pets">สัตว์เลี้ยง 6 ตัว</a></li>
+      <li><a href="#setup">เตรียมเกม</a></li>
+      <li><a href="#turn">หนึ่งรอบเล่น</a></li>
+      <li><a href="#blame">กติกาโยนความผิด</a></li>
+      <li><a href="#round-end">ใครผิด (จบรอบ)</a></li>
+      <li><a href="#end">จบเกม & ผู้ชนะ</a></li>
+      <li class="sep">ใช้ตอนเล่น</li>
+      <li><a href="#tools">ตัวนับอึ</a></li>
+      <li><a href="#scene">สุ่มคดีป่วน</a></li>
+      <li><a href="#drill">ฝึกมือไว</a></li>
+      <li><a href="#faq">ข้อที่ชอบเถียงกัน</a></li>
+      <li><a href="#glossary">ศัพท์</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- SUMMARY -->
+    <section id="summary">
+      <div class="sec-head"><span class="tag">เริ่มที่นี่</span><h2>สรุปทั้งเกมใน 1 นาที</h2></div>
+      <div class="callout">
+        <h3>ทุกคนเล่นพร้อมกัน ไม่มีตาใครตามัน วนแบบนี้จนเจอตัวผิด</h3>
+        <ol>
+          <li><b>ถูกกล่าวหา</b> มีคนพูดว่า "…แต่ฉันว่าเป็น<b>ปลา</b>ของใครสักคน"</li>
+          <li><b>ตบการ์ดให้ไว</b> ทุกคนที่ยังมีการ์ดปลาในมือ แย่งกันลงปลาทับกองกลาง คนที่ลง<b>ก่อน</b>ชนะ (คนอื่นเก็บการ์ดไว้)</li>
+          <li><b>โยนความผิดต่อ</b> คนที่ลงได้ก่อนพูดกล่าวหาสัตว์ชนิดใหม่ แล้ว<b>ห้ามลงการ์ดในตานั้น</b></li>
+          <li><b>เจอตัวผิด</b> ถ้ากล่าวหาสัตว์ที่ไม่มีใครเหลือในมือ หรือเหลือคนถือการ์ดคนเดียว รอบนั้นจบ คนผิดรับอึ 1 อัน</li>
+        </ol>
+      </div>
+      <div class="formula" aria-label="สรุปการนับอึ">
+        <div class="fm"><small>จบแต่ละรอบ</small><b>อึ 1 อัน → เจ้าของสัตว์ที่ผิด</b></div>
+        <div class="fm"><small>ลงการ์ดหมดมือ + โยนสำเร็จ</small><b>ปลอดภัย ไม่โดนอึรอบนี้</b></div>
+        <div class="fm end"><small>มีคนได้อึครบ</small><b>3 อัน = เกมจบ</b></div>
+        <div class="fm end"><small>ผู้ชนะ</small><b>อึน้อยสุด (เสมอ = ชนะร่วม)</b></div>
+      </div>
+      <p class="note">เกมนี้<b>ไม่มีแต้ม</b> นับแค่โทเคนอึ ยิ่งน้อยยิ่งดี · กล่องสีเข้มคือเงื่อนไขตอนจบเกม</p>
+    </section>
+
+    <!-- BOX -->
+    <section id="box">
+      <div class="sec-head"><span class="tag">อุปกรณ์</span><h2>ในกล่องมีอะไร</h2></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ของในกล่อง</th><th class="num">จำนวน</th><th>ใช้ทำอะไร</th></tr></thead>
+          <tbody>
+            <tr><td><b>การ์ดสัตว์เลี้ยง</b><br><span class="en">Cards</span></td><td class="num">36</td><td>สัตว์ 6 ชนิด × 6 สี · <b>1 สี = ชุดของผู้เล่น 1 คน</b> มีสัตว์ครบ 6 ตัว ตัวละ 1 ใบ</td></tr>
+            <tr><td><b>โทเคนอึ</b><br><span class="en">Poop tokens</span></td><td class="num">13</td><td>ให้คนผิดทุกรอบ รอบละ 1 อัน ใครได้ครบ 3 เกมจบ</td></tr>
+            <tr><td><b>ถุงผ้าเก็บของ</b><br><span class="en">Pouch</span></td><td class="num">1</td><td>เก็บโทเคนอึ (ต้นฉบับมี · กล่องไทยรุ่น "นี่อึใคร?" <span class="unverified">ยังไม่ยืนยัน</span>)</td></tr>
+            <tr><td><b>คู่มือ</b><br><span class="en">Rules</span></td><td class="num">1</td><td>กล่องไทยมีคู่มือภาษาไทยในกล่อง</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">โทเคน 13 อันพอดีกับเกม 6 คน: ก่อนเกมจบทุกคนมีได้มากสุดคนละ 2 อัน (12) แล้วอันที่ 13 คืออันที่ทำให้มีคนครบ 3 · ถ้ากล่องของคุณพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <!-- PETS -->
+    <section id="pets">
+      <div class="sec-head"><span class="tag">ผู้ต้องสงสัย</span><h2>สัตว์เลี้ยง 6 ตัว <span class="en">The pets</span></h2></div>
+      <p class="prose">ทุกคนมีสัตว์ชุดเดียวกัน 6 ตัว ต่างกันแค่<b>สีกรอบ/พื้นการ์ด</b> เวลากล่าวหา ให้เรียก<b>ชนิดสัตว์</b> ไม่ต้องบอกสี (ใครมีชนิดนั้นก็ลงได้หมด) ฝึกเรียกชื่อให้คล่องก่อนเล่น เพราะเกมนี้ชนะกันที่ความไว</p>
+      <div class="pets">
+        <div class="pet"><svg viewBox="0 0 40 40" role="img" aria-label="แมว"><use href="#a-cat"/></svg><b>แมว</b><span class="en">Cat</span></div>
+        <div class="pet"><svg viewBox="0 0 40 40" role="img" aria-label="ปลา"><use href="#a-fish"/></svg><b>ปลา</b><span class="en">Fish</span></div>
+        <div class="pet"><svg viewBox="0 0 40 40" role="img" aria-label="หนูแฮมสเตอร์"><use href="#a-ham"/></svg><b>หนูแฮมสเตอร์</b><span class="en">Hamster</span></div>
+        <div class="pet"><svg viewBox="0 0 40 40" role="img" aria-label="นกแก้ว"><use href="#a-par"/></svg><b>นกแก้ว</b><span class="en">Parrot</span></div>
+        <div class="pet"><svg viewBox="0 0 40 40" role="img" aria-label="กระต่าย"><use href="#a-rab"/></svg><b>กระต่าย</b><span class="en">Rabbit</span></div>
+        <div class="pet"><svg viewBox="0 0 40 40" role="img" aria-label="เต่า"><use href="#a-tur"/></svg><b>เต่า</b><span class="en">Turtle</span></div>
+      </div>
+      <p class="note">ภาพสัตว์ในหน้านี้วาดใหม่ให้จำง่าย หน้าตาบนการ์ดจริงต่างไปบ้าง · สีในภาพตัวอย่างต่อไปนี้ (แดง น้ำเงิน เหลือง) เป็นสีสมมุติแทนผู้เล่น A B C</p>
+    </section>
+
+    <!-- SETUP -->
+    <section id="setup">
+      <div class="sec-head"><span class="tag">ก่อนเริ่ม · 30 วินาที</span><h2>เตรียมเกม <span class="en">Set-up</span></h2></div>
+      <ol class="steps">
+        <li><div class="body"><h3>เลือกสี <span class="en">Pick a color</span></h3><p>แต่ละคนเลือก 1 สี แล้วหยิบการ์ด<b>สีนั้นครบ 6 ใบ</b> (สัตว์ครบ 6 ตัว) ถือไว้ในมือ ไม่ต้องสับ เรียงยังไงก็ได้ที่หาเจอไว</p></div></li>
+        <li><div class="body"><h3>เก็บสีที่ไม่มีคนเลือก <span class="en">Put the unclaimed colors aside</span></h3><p>เล่น 3 คนใช้การ์ด 18 ใบ · 4 คน 24 ใบ · 5 คน 30 ใบ · 6 คนใช้ครบ 36 ใบ ที่เหลือเก็บเข้ากล่อง</p></div></li>
+        <li><div class="body"><h3>วางโทเคนอึไว้ข้าง ๆ <span class="en">Poop tokens</span></h3><p>เทโทเคนอึทั้ง 13 อันออกมาวางไว้ข้างโต๊ะ ใช้ติดตามว่าใครเป็นคนผิดในแต่ละรอบ (หรือใช้ <a href="#tools">ตัวนับอึ</a> ในหน้านี้แทนก็ได้)</p></div></li>
+        <li><div class="body"><h3>คนเริ่ม <span class="en">The youngest player starts</span></h3><p><b>คนอายุน้อยสุด</b>เริ่มรอบแรก โดยวางการ์ดสัตว์ตัวไหนก็ได้กลางโต๊ะ แล้วกล่าวหาสัตว์อีกชนิด (ดู <a href="#turn">หนึ่งรอบเล่น</a>)</p></div></li>
+      </ol>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>จำนวนผู้เล่น</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th></tr></thead>
+          <tbody>
+            <tr><td>การ์ดในมือแต่ละคน</td><td class="num">6</td><td class="num">6</td><td class="num">6</td><td class="num">6</td></tr>
+            <tr><td>การ์ดที่ใช้ทั้งหมด</td><td class="num">18</td><td class="num">24</td><td class="num">30</td><td class="num">36</td></tr>
+            <tr><td>สัตว์แต่ละชนิดมีบนโต๊ะ</td><td class="num">3 ใบ</td><td class="num">4 ใบ</td><td class="num">5 ใบ</td><td class="num">6 ใบ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">กติกาเหมือนกันทุกจำนวนผู้เล่น ต่างกันแค่จำนวนการ์ดบนโต๊ะ · แถวสุดท้ายสำคัญ: ถ้าเล่น 4 คน แล้ว<b>ปลาลงไปครบ 4 ใบแล้ว</b> ใครกล่าวหาปลาอีกคือโดนเอง</p>
+    </section>
+
+    <!-- TURN -->
+    <section id="turn">
+      <div class="sec-head"><span class="tag">หัวใจของเกม</span><h2>หนึ่งรอบเล่น <span class="en">Playing the game</span></h2></div>
+      <p class="prose">เกมนี้<b>ไม่มีตาใครตามัน</b> ทุกคนเล่นพร้อมกันตลอด การ์ดทุกใบลงทับกันเป็น<b>กองเดียวกลางโต๊ะ</b> ประโยคกล่าวหาตามคู่มือเป็นแบบนี้:</p>
+      <p class="say">"ไม่ใช่<b>เต่า</b>ของฉันที่อึกลางห้องนั่งเล่นนะ แต่ฉันว่าเป็น<b>หนูแฮมสเตอร์</b>ของใครสักคน!"<br><span class="en">"It was not my turtle that pooped in the living room, but I think it was someone's hamster."</span></p>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 660 260" role="img" aria-label="ตัวอย่างหนึ่งช่วง: A ลงเต่ากล่าวหาแฮมสเตอร์ B กับ C แย่งกันลงแฮมสเตอร์ B ไวกว่า แล้ว B กล่าวหาปลา">
+          <g class="s-surface2"><rect x="6" y="6" width="204" height="248" rx="14"/><rect x="228" y="6" width="204" height="248" rx="14"/><rect x="450" y="6" width="204" height="248" rx="14"/></g>
+          <g class="s-acc tagf" font-size="15"><text x="20" y="30">① A เปิดรอบ</text><text x="242" y="30">② แย่งกันลง</text><text x="464" y="30">③ B โยนความผิดต่อ</text></g>
+          <!-- panel 1 -->
+          <rect x="22" y="42" width="174" height="56" rx="12" class="s-surface s-stroke-acc" stroke-width="2"/>
+          <path d="M60 98 l10 12 l6 -12z" class="s-surface s-stroke-acc" stroke-width="2"/><rect x="58" y="94" width="20" height="6" class="s-surface"/>
+          <text x="109" y="64" text-anchor="middle" class="s-fg" font-size="13">"ไม่ใช่เต่าของฉัน…</text>
+          <text x="109" y="84" text-anchor="middle" class="s-fg" font-size="13">ฉันว่าเป็น<tspan class="disp">แฮมสเตอร์</tspan>!"</text>
+          <g transform="translate(84 124)"><rect width="50" height="70" rx="7" fill="#fff" stroke="#d8352a" stroke-width="4"/><use href="#a-tur" x="5" y="14" width="40" height="40"/></g>
+          <text x="109" y="216" text-anchor="middle" class="s-fg" font-size="13">A (แดง) อายุน้อยสุด</text>
+          <text x="109" y="236" text-anchor="middle" class="s-muted" font-size="12">ลงเต่ากลางโต๊ะ</text>
+          <!-- arrow -->
+          <path d="M212 130 h12 l-5 -5 m5 5 l-5 5" class="s-stroke-muted" stroke-width="2" fill="none"/>
+          <!-- panel 2 -->
+          <g transform="translate(300 96)"><rect width="50" height="70" rx="7" fill="#fff" stroke="#d8352a" stroke-width="4"/><use href="#a-tur" x="5" y="14" width="40" height="40"/></g>
+          <g transform="translate(312 106) rotate(6)"><rect width="50" height="70" rx="7" fill="#fff" stroke="#2f6fd0" stroke-width="4"/><use href="#a-ham" x="5" y="14" width="40" height="40"/></g>
+          <text x="372" y="66" class="s-good tagf" font-size="14">B ไวกว่า ✓</text>
+          <g transform="translate(244 150) rotate(-10)" opacity=".75"><rect width="44" height="62" rx="6" fill="#fff" stroke="#e0b21d" stroke-width="4"/><use href="#a-ham" x="4" y="12" width="36" height="36"/></g>
+          <text x="250" y="232" class="s-bad tagf" font-size="13">C ช้าไป เก็บใบนี้ไว้ในมือ</text>
+          <path d="M434 130 h12 l-5 -5 m5 5 l-5 5" class="s-stroke-muted" stroke-width="2" fill="none"/>
+          <!-- panel 3 -->
+          <rect x="466" y="42" width="174" height="56" rx="12" class="s-surface s-stroke-acc" stroke-width="2"/>
+          <path d="M520 98 l10 12 l6 -12z" class="s-surface s-stroke-acc" stroke-width="2"/><rect x="518" y="94" width="20" height="6" class="s-surface"/>
+          <text x="553" y="64" text-anchor="middle" class="s-fg" font-size="13">"ไม่ใช่แฮมสเตอร์ของฉัน…</text>
+          <text x="553" y="84" text-anchor="middle" class="s-fg" font-size="13">ฉันว่าเป็น<tspan class="disp">ปลา</tspan>!"</text>
+          <g transform="translate(528 124)"><rect width="50" height="70" rx="7" fill="#fff" stroke="#2f6fd0" stroke-width="4"/><use href="#a-ham" x="5" y="14" width="40" height="40"/></g>
+          <text x="553" y="216" text-anchor="middle" class="s-fg" font-size="13">ทุกคนยกเว้น B แย่งกันลงปลา</text>
+          <text x="553" y="236" text-anchor="middle" class="s-bad tagf" font-size="12">B ห้ามลงปลาในตานี้</text>
+        </svg></div>
+        <figcaption>วนแบบนี้ไปเรื่อย ๆ ทุกครั้งที่มีคนลงได้ก่อน คนนั้นเป็นคนกล่าวหาสัตว์ตัวถัดไป · การ์ดใบที่ลงแล้วคือสัตว์ที่ "พิสูจน์ว่าบริสุทธิ์" แล้ว</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><div class="body"><h3>เปิดรอบ <span class="en">Start the round</span></h3><p>คนเริ่มลงการ์ดสัตว์ตัวไหนก็ได้กลางโต๊ะ แล้วพูดประโยคกล่าวหาสัตว์อีกชนิด เช่น "ไม่ใช่เต่าของฉัน… ฉันว่าเป็นหนูแฮมสเตอร์ของใครสักคน"</p></div></li>
+        <li><div class="body"><h3>แย่งกันพิสูจน์ความบริสุทธิ์ <span class="en">Race to prove innocence</span></h3>
+          <ul>
+            <li>ทุกคนที่ยังมีการ์ดสัตว์ชนิดที่ถูกกล่าวหา รีบหาแล้ว<b>วางทับกองกลาง</b></li>
+            <li>ใบที่ลงถึงกองก่อน = คนนั้นชนะการแย่ง ส่วนคนที่ช้ากว่า<b>เก็บการ์ดใบนั้นไว้ในมือ</b>เหมือนเดิม</li>
+            <li>ลงได้ครั้งละ 1 ใบเท่านั้น</li>
+          </ul></div></li>
+        <li><div class="body"><h3>โยนความผิดต่อ <span class="en">Pass the blame</span></h3><p>คนที่ลงได้ก่อนพูดประโยคกล่าวหาสัตว์ตัวต่อไปทันที แล้ว<b>ห้ามลงการ์ดในตาที่ตัวเองเพิ่งกล่าวหา</b> (ดู <a href="#blame">กติกาโยนความผิด</a>)</p></div></li>
+        <li><div class="body"><h3>วนจนเจอตัวผิด <span class="en">Until a guilty pet is found</span></h3><p>ทำข้อ 2–3 ซ้ำจนเกิด 1 ใน 2 กรณีใน <a href="#round-end">ใครผิด (จบรอบ)</a> แล้วให้อึคนผิด 1 อัน จากนั้นทุกคนเก็บการ์ดสีตัวเองครบ 6 ใบกลับเข้ามือ เริ่มรอบใหม่</p></div></li>
+      </ol>
+    </section>
+
+    <!-- BLAME -->
+    <section id="blame">
+      <div class="sec-head"><span class="tag">กติกาสำคัญ</span><h2>กติกาโยนความผิด <span class="en">Passing the blame</span></h2></div>
+      <div class="types">
+        <div class="type"><h3>คนกล่าวหาห้ามลงการ์ด <span class="en">IMPORTANT</span></h3><p>คนที่เพิ่งกล่าวหาสัตว์ชนิดใหม่ <b>ลงการ์ดในตานั้นไม่ได้</b> แม้ตัวเองจะมีสัตว์ชนิดนั้นในมือก็ตาม คนอื่นต้องเป็นคนลง</p></div>
+        <div class="type"><h3>กล่าวหาชนิดเดิมได้ <span class="en">Same type of pet</span></h3><p>เพิ่งลงแมวของตัวเอง แล้วกล่าวหา "แมวของคนอื่น" ต่อได้ เช่น "ไม่ใช่แมวของฉัน แต่ฉันว่าเป็น<b>แมวของคนอื่น</b>!" ใช้ได้ตามคู่มือ</p></div>
+        <div class="type"><h3>หมดมือ = ปลอดภัย <span class="en">What a good master!</span></h3><p>ถ้าลง<b>ใบสุดท้าย</b>แล้วโยนความผิดสำเร็จ (มีคนอื่นลงสัตว์ที่คุณกล่าวหาได้) คุณออกจากรอบนี้ สัตว์ทุกตัวของคุณบริสุทธิ์ คนอื่นเล่นต่อโดยไม่มีคุณ</p></div>
+      </div>
+      <div class="callout">
+        <h3>กับดักที่ต้องจำ: กล่าวหาสัตว์ที่ลงครบแล้ว = โดนเอง</h3>
+        <p>เกมนี้คือเกม<b>ความจำ + ความไว</b> ก่อนพูดชื่อสัตว์ ต้องนึกให้ออกว่าสัตว์ชนิดนั้นลงกองไปครบทุกใบแล้วหรือยัง เช่น เล่น 4 คน ปลาลงไปแล้ว 4 ใบ ถ้าคุณพูด "ฉันว่าเป็นปลา" จะไม่มีใครลงได้ คุณจึงกลายเป็นคนผิดเอง</p>
+      </div>
+    </section>
+
+    <!-- ROUND END -->
+    <section id="round-end">
+      <div class="sec-head"><span class="tag">ตัดสินรอบ</span><h2>ใครผิด: จบรอบ 2 แบบ <span class="en">End of a round</span></h2></div>
+      <p class="prose">รอบจบเมื่อมีสัตว์<b>ถูกตัดสินว่าผิด</b> คือเจ้าของ<b>โยนความผิดไปให้สัตว์ของคนอื่นไม่สำเร็จ</b> ความผิดจึงค้างอยู่ที่สัตว์ของตัวเอง เกิดได้ 2 แบบ</p>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 660 220" role="img" aria-label="แบบที่ 1: C ลงแมวแล้วกล่าวหาปลา แต่ปลาลงครบทุกใบแล้ว แมวของ C จึงผิด C รับอึ 1">
+          <rect x="6" y="6" width="648" height="208" rx="14" class="s-surface2"/>
+          <text x="22" y="32" class="s-acc tagf" font-size="15">แบบที่ 1 · กล่าวหาสัตว์ที่ไม่มีใครเหลือในมือ <tspan class="s-muted" font-size="12">(1st Scenario)</tspan></text>
+          <g transform="translate(36 70)"><rect width="56" height="78" rx="8" fill="#fff" stroke="#e0b21d" stroke-width="4"/><use href="#a-cat" x="6" y="16" width="44" height="44"/></g>
+          <text x="64" y="176" text-anchor="middle" class="s-fg" font-size="13">C ลงแมว</text>
+          <rect x="110" y="70" width="128" height="44" rx="12" class="s-surface s-stroke-acc" stroke-width="2"/>
+          <text x="174" y="97" text-anchor="middle" class="s-fg" font-size="14">"…เป็น<tspan class="disp">ปลา</tspan>!"</text>
+          <text x="266" y="60" class="s-muted" font-size="12">ปลาที่ลงกองไปแล้ว (เล่น 3 คน มี 3 ใบ)</text>
+          <g transform="translate(266 70)"><rect width="44" height="62" rx="6" fill="#fff" stroke="#d8352a" stroke-width="3"/><use href="#a-fish" x="4" y="12" width="36" height="36"/></g>
+          <g transform="translate(318 70)"><rect width="44" height="62" rx="6" fill="#fff" stroke="#2f6fd0" stroke-width="3"/><use href="#a-fish" x="4" y="12" width="36" height="36"/></g>
+          <g transform="translate(370 70)"><rect width="44" height="62" rx="6" fill="#fff" stroke="#e0b21d" stroke-width="3"/><use href="#a-fish" x="4" y="12" width="36" height="36"/></g>
+          <text x="340" y="158" text-anchor="middle" class="s-bad tagf" font-size="14">ครบ 3 ใบแล้ว ไม่มีใครลงได้</text>
+          <path d="M432 110 h40 l-6 -6 m6 6 l-6 6" class="s-stroke-muted" stroke-width="2.5" fill="none"/>
+          <use href="#poo" x="486" y="62" width="64" height="64"/>
+          <text x="578" y="88" class="s-fg disp" font-size="15">แมวของ C</text>
+          <text x="578" y="110" class="s-bad disp" font-size="15">ผิด!</text>
+          <text x="518" y="160" text-anchor="middle" class="s-fg" font-size="13">C รับอึ 1 อัน</text>
+          <text x="518" y="180" text-anchor="middle" class="s-muted" font-size="12">ทุกคนเปิดมือให้ดูเป็นหลักฐาน</text>
+        </svg></div>
+        <figcaption>สัตว์ที่ผิดคือ<b>สัตว์บนการ์ดใบที่เพิ่งลง</b> (ใบของคนกล่าวหา) ไม่ใช่สัตว์ที่ถูกเอ่ยชื่อ · ทุกคนเปิดการ์ดในมือให้ดูว่าไม่มีปลาเหลือจริง</figcaption>
+      </figure>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 660 200" role="img" aria-label="แบบที่ 2: A และ B ลงการ์ดหมดมือแล้ว เหลือ C ถือการ์ดคนเดียว C รับอึ 1">
+          <rect x="6" y="6" width="648" height="188" rx="14" class="s-surface2"/>
+          <text x="22" y="32" class="s-acc tagf" font-size="15">แบบที่ 2 · เหลือคนถือการ์ดอยู่คนเดียว <tspan class="s-muted" font-size="12">(2nd Scenario)</tspan></text>
+          <g class="s-surface s-stroke-muted" stroke-width="2" stroke-dasharray="5 4"><rect x="30" y="56" width="130" height="80" rx="12"/><rect x="180" y="56" width="130" height="80" rx="12"/></g>
+          <text x="95" y="96" text-anchor="middle" class="s-good tagf" font-size="15">A มือว่าง ✓</text>
+          <text x="95" y="118" text-anchor="middle" class="s-muted" font-size="12">ออกจากรอบแล้ว</text>
+          <text x="245" y="96" text-anchor="middle" class="s-good tagf" font-size="15">B มือว่าง ✓</text>
+          <text x="245" y="118" text-anchor="middle" class="s-muted" font-size="12">ออกจากรอบแล้ว</text>
+          <rect x="330" y="56" width="130" height="80" rx="12" class="s-surface s-stroke-bad" stroke-width="2.5"/>
+          <g transform="translate(358 66) rotate(-8)"><rect width="42" height="58" rx="6" fill="#e0b21d" stroke="#7a5a08" stroke-width="2"/><path d="M10 14 h22 M10 24 h22 M10 34 h22 M10 44 h22" stroke="#7a5a08" stroke-width="2" opacity=".5"/></g>
+          <g transform="translate(392 66) rotate(8)"><rect width="42" height="58" rx="6" fill="#e0b21d" stroke="#7a5a08" stroke-width="2"/><path d="M10 14 h22 M10 24 h22 M10 34 h22 M10 44 h22" stroke="#7a5a08" stroke-width="2" opacity=".5"/></g>
+          <text x="395" y="160" text-anchor="middle" class="s-bad tagf" font-size="14">C ยังเหลือ 2 ใบ</text>
+          <path d="M474 96 h36 l-6 -6 m6 6 l-6 6" class="s-stroke-muted" stroke-width="2.5" fill="none"/>
+          <use href="#poo" x="520" y="58" width="60" height="60"/>
+          <text x="550" y="146" text-anchor="middle" class="s-fg" font-size="13">C รับอึ 1 อัน</text>
+          <text x="550" y="166" text-anchor="middle" class="s-muted" font-size="12">ไม่เหลือใครให้โยนความผิด</text>
+        </svg></div>
+        <figcaption>เหลือการ์ดกี่ใบไม่สำคัญ 1 ใบหรือ 5 ใบก็โดนเท่ากัน คือ<b>อึ 1 อัน</b></figcaption>
+      </figure>
+      <div class="formula">
+        <div class="fm"><small>แบบที่ 1 · กล่าวหาสัตว์ที่ลงครบแล้ว</small><b>คนกล่าวหา +1 อึ</b></div>
+        <div class="fm"><small>แบบที่ 2 · เหลือคนถือการ์ดคนเดียว</small><b>คนนั้น +1 อึ</b></div>
+        <div class="fm zero"><small>คนอื่นทุกคนในรอบนั้น</small><b>+0</b></div>
+      </div>
+    </section>
+
+    <!-- END -->
+    <section id="end">
+      <div class="sec-head"><span class="tag">ตัดสินผล</span><h2>จบเกม และผู้ชนะ <span class="en">End of the game</span></h2></div>
+      <p class="prose">เล่นทีละรอบไปเรื่อย ๆ <b>ทันทีที่มีคนได้อึครบ 3 อัน เกมจบ</b> (เจ้าของสัตว์ที่แย่มาก! <span class="en">What a bad master!</span>) แล้วดูว่าใครมีอึน้อยสุด</p>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 600 190" role="img" aria-label="ตัวอย่างจบเกม: A ได้อึ 3 เกมจบ B มี 1 C มี 0 C ชนะ">
+          <rect x="6" y="6" width="588" height="178" rx="14" class="s-surface2"/>
+          <g class="s-fg disp" font-size="17"><text x="28" y="56">A</text><text x="28" y="106">B</text><text x="28" y="156">C</text></g>
+          <use href="#poo" x="60" y="28" width="40" height="40"/><use href="#poo" x="104" y="28" width="40" height="40"/><use href="#poo" x="148" y="28" width="40" height="40"/>
+          <use href="#poo" x="60" y="78" width="40" height="40"/>
+          <text x="66" y="156" class="s-muted" font-size="14">ไม่มีอึเลย</text>
+          <text x="214" y="56" class="s-bad tagf" font-size="15">3 อัน → เกมจบทันที</text>
+          <text x="214" y="106" class="s-fg tagf" font-size="15">1 อัน</text>
+          <text x="214" y="156" class="s-good tagf" font-size="15">0 อัน → ชนะ! 🏆</text>
+          <text x="420" y="92" class="s-muted" font-size="13">ถ้า B กับ C มี</text>
+          <text x="420" y="112" class="s-muted" font-size="13">อึเท่ากันน้อยสุด</text>
+          <text x="420" y="132" class="s-acc tagf" font-size="14">= ชนะร่วมกัน</text>
+        </svg></div>
+      </figure>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>เรื่อง</th><th>กติกา</th><th>ตัวอย่าง</th></tr></thead>
+          <tbody>
+            <tr><td><b>เงื่อนไขจบเกม</b></td><td>มีผู้เล่นคนใดได้อึครบ 3 อัน</td><td>A ได้อันที่ 3 ในรอบที่ 5 → จบเกมตอนนั้นเลย</td></tr>
+            <tr><td><b>ผู้ชนะ</b></td><td>อึน้อยสุด</td><td>A 3 · B 1 · C 0 · D 2 → C ชนะ</td></tr>
+            <tr><td><b>เสมอ</b> <span class="en">Tie</span></td><td>ทุกคนที่อึน้อยสุดเท่ากัน ชนะร่วมกัน</td><td>A 3 · B 1 · C 1 → B กับ C ชนะร่วม</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout blue"><h3>เสมอกัน <span class="en">If there is a tie, players share the victory!</span></h3><p>ไม่มีรอบตัดสินเพิ่ม คนที่อึน้อยสุดเท่ากันทุกคนชนะร่วมกัน</p></div>
+      <p class="note">เกมหนึ่งเล่นได้ตั้งแต่ 3 รอบ (คนเดียวโดน 3 รอบติด) จนถึงมากสุด 13 รอบ (6 คน ทุกคนได้คนละ 2 แล้วมีคนได้อันที่ 3) · ถ้ากล่องพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <!-- TOOLS: ตัวนับอึ -->
+    <section id="tools">
+      <div class="sec-head"><span class="tag">เครื่องมือ</span><h2>ตัวนับอึ (แทนโทเคน)</h2></div>
+      <p class="prose">ใส่ชื่อผู้เล่น กด <b>+</b> ให้คนผิดทุกจบรอบ ครบ 3 อันเครื่องจะบอกว่าเกมจบและใครชนะ เบราว์เซอร์จะจำไว้ให้จนกว่าจะกดเริ่มเกมใหม่</p>
+      <div class="tool">
+        <div class="inrow">
+          <label><span class="field-l">จำนวนผู้เล่น</span><input type="number" id="pad-n" min="3" max="6" value="4"></label>
+          <button type="button" class="btn" id="pad-clear">เริ่มเกมใหม่ (ล้างอึ)</button>
+        </div>
+        <div class="poo-list" id="poo-list"></div>
+        <div class="result" id="poo-status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SCENE -->
+    <section id="scene">
+      <div class="sec-head"><span class="tag">เครื่องมือ</span><h2>สุ่มคดีป่วน <span class="en">Suggestions for gameplay</span></h2></div>
+      <p class="prose">คู่มือชวนให้เปลี่ยนเรื่องอึเป็นคดีอื่นเพื่อความฮา เช่น <b>ใครตดในรถ?</b> <span class="en">Who farted in the car?</span> · <b>ใครรื้อถังขยะ?</b> <span class="en">Who trashed the trash?</span> · <b>ใครขโมยเนื้ออบ?</b> <span class="en">Who stole the roast?</span> กดสุ่มก่อนเริ่มรอบ แล้วทุกคนใช้ประโยคนั้นทั้งรอบ กติกาเหมือนเดิมทุกอย่าง</p>
+      <div class="tool">
+        <div class="scene" id="scene-out" aria-live="polite"></div>
+        <div class="inrow">
+          <button type="button" class="btn main" id="scene-btn">สุ่มคดีใหม่</button>
+          <label class="chk" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="scene-extra" checked> รวมคดีที่แต่งเพิ่ม</label>
+        </div>
+        <p class="note">4 คดีแรก (อึกลางห้อง ตดในรถ รื้อถังขยะ ขโมยเนื้ออบ) มาจากคู่มือ ที่เหลือแต่งเพิ่มในคู่มือนี้ <span class="house">ไม่ใช่กติกาทางการ</span></p>
+      </div>
+    </section>
+
+    <!-- DRILL -->
+    <section id="drill">
+      <div class="sec-head"><span class="tag">เครื่องมือ</span><h2>ฝึกมือไว (สำหรับมือใหม่และเด็ก ๆ)</h2></div>
+      <p class="prose">ระบบเรียกชื่อสัตว์ ให้กดการ์ดที่ตรงกันให้ไวที่สุด ตำแหน่งการ์ดสลับทุกครั้งเหมือนตอนควานหาในมือ ครบ 10 ข้อจะบอกเวลาเฉลี่ย ใช้ฝึกจำหน้าสัตว์และชื่อก่อนเล่นจริง</p>
+      <div class="tool">
+        <div class="drill-q" id="drill-q" aria-live="polite">กด "เริ่มฝึก" แล้วรอฟังชื่อสัตว์</div>
+        <div class="drill-grid" id="drill-grid"></div>
+        <div class="inrow"><button type="button" class="btn main" id="drill-start">เริ่มฝึก</button><span class="note" id="drill-best"></span></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="sec-head"><span class="tag">จบดราม่า</span><h2>ข้อที่ชอบเถียงกัน</h2></div>
+      <div class="faq">
+        <details open><summary>คนที่เพิ่งกล่าวหา มีสัตว์ชนิดนั้นในมือ ลงเองได้ไหม?</summary><p><span class="verdict no">ไม่ได้</span> คู่มือเขียนเป็นข้อ IMPORTANT ว่าคนที่เพิ่งกล่าวหาสัตว์ชนิดใหม่ ห้ามลงการ์ดในตานั้น ต้องรอให้คนอื่นลง</p></details>
+        <details><summary>ถ้ากล่าวหาสัตว์ที่มีแค่ตัวเองเหลืออยู่ในมือล่ะ?</summary><p><span class="verdict no">โดนเอง</span> คุณลงไม่ได้ (ข้อบน) และไม่มีคนอื่นลงได้ จึงเข้า<a href="#round-end">แบบที่ 1</a> สัตว์บนการ์ดที่คุณเพิ่งลงเป็นตัวผิด คุณรับอึ 1 · <span class="en">ตีความจากกติกา 2 ข้อรวมกัน คู่มือไม่ได้ยกตัวอย่างนี้ตรง ๆ</span></p></details>
+        <details><summary>เพิ่งลงแมวของตัวเอง แล้วกล่าวหาแมวต่อได้ไหม?</summary><p><span class="verdict">ได้</span> คู่มือมีหมายเหตุไว้ชัด เช่น "ไม่ใช่แมวของฉัน แต่ฉันว่าเป็นแมวของคนอื่น" แต่ระวัง ถ้าแมวลงครบทุกใบแล้วคุณโดนเอง</p></details>
+        <details><summary>ลงใบสุดท้ายแล้ว ยังต้องพูดกล่าวหาต่อไหม?</summary><p><span class="verdict">ต้องพูด</span> คุณจะปลอดภัยก็ต่อเมื่อ<b>โยนความผิดสำเร็จ</b> คือมีคนลงสัตว์ที่คุณกล่าวหาได้ ถ้ากล่าวหาสัตว์ที่ลงครบแล้ว การ์ดใบสุดท้ายของคุณเป็นตัวผิด คุณรับอึแม้มือจะว่างแล้ว</p></details>
+        <details><summary>ใครได้อึ: คนที่ถูกเอ่ยชื่อสัตว์ หรือคนที่พูด?</summary><p><span class="verdict">คนที่พูด (ในแบบที่ 1)</span> สัตว์ที่ผิดคือ "สัตว์บนการ์ดที่เพิ่งลง" ซึ่งเป็นการ์ดของคนกล่าวหาเอง ส่วนแบบที่ 2 คนที่ยังเหลือการ์ดอยู่คนเดียวรับอึ</p></details>
+        <details><summary>สองคนลงการ์ดพร้อมกัน ใครชนะ?</summary><p><span class="verdict">คู่มือไม่ได้ระบุ</span> ข้อเสนอ <span class="house">ไม่ใช่กติกาทางการ</span>: ใบที่อยู่<b>ข้างล่าง</b> (แตะกองก่อน) ชนะ อีกคนเก็บการ์ดคืนเข้ามือ ถ้าตัดสินไม่ได้จริง ๆ ให้คนที่อายุน้อยกว่าได้ไป ตกลงกันก่อนเริ่มเกม</p></details>
+        <details><summary>ลงผิดตัว (ถูกกล่าวหาปลา แต่ลงแมว) ทำยังไง?</summary><p><span class="verdict">คู่มือไม่ได้ระบุ</span> ข้อเสนอ <span class="house">ไม่ใช่กติกาทางการ</span>: เก็บการ์ดใบนั้นคืนเข้ามือ ไม่นับว่าลง แล้วให้คนอื่นแย่งต่อ ห้ามใช้ใบผิดเป็นสิทธิ์กล่าวหา</p></details>
+        <details><summary>รอบถัดไปใครเริ่ม?</summary><p><span class="verdict">คู่มือไม่ได้ระบุ</span> คู่มือบอกแค่รอบแรกให้คนอายุน้อยสุดเริ่ม ข้อเสนอ <span class="house">ไม่ใช่กติกาทางการ</span>: ให้<b>คนที่เพิ่งได้อึ</b>เป็นคนเริ่มรอบถัดไป (ได้ทิ้งการ์ดก่อน 1 ใบ เป็นการชดเชย)</p></details>
+        <details><summary>ต้องพูดประโยคยาวครบทุกคำไหม?</summary><p><span class="verdict">คู่มือยกเป็น "ตัวอย่าง"</span> ใจความที่ต้องมีคือชื่อสัตว์ที่กล่าวหาให้ทุกคนได้ยินชัด เด็กเล็กพูดสั้น ๆ "ไม่ใช่เต่า! เป็นปลา!" ก็พอ ตกลงกันก่อนเล่น</p></details>
+        <details><summary>เล่น 3 คนกับ 6 คน กติกาต่างกันไหม?</summary><p><span class="verdict">ไม่ต่าง</span> ทุกคนถือ 6 ใบเท่ากัน ต่างแค่จำนวนการ์ดแต่ละสัตว์บนโต๊ะ (3 คน มีสัตว์ละ 3 ใบ · 6 คน มีสัตว์ละ 6 ใบ) ดูตารางใน <a href="#setup">เตรียมเกม</a></p></details>
+      </div>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section id="glossary">
+      <div class="sec-head"><span class="tag">คำศัพท์</span><h2>ศัพท์</h2></div>
+      <dl class="gl">
+        <dt>สัตว์เลี้ยง <span class="en">Pet</span></dt><dd>การ์ดในมือ 1 ใบ = สัตว์ 1 ตัว ทุกคนมีครบ 6 ชนิด</dd>
+        <dt>กล่าวหา / โยนความผิด <span class="en">Accuse / Pass the blame</span></dt><dd>พูดชื่อสัตว์ชนิดใหม่ให้คนอื่นต้องรีบลงการ์ด</dd>
+        <dt>พิสูจน์ความบริสุทธิ์ <span class="en">Prove the innocence</span></dt><dd>ลงการ์ดสัตว์ที่ถูกกล่าวหาทับกองกลางได้ก่อนคนอื่น</dd>
+        <dt>ตัวผิด <span class="en">Guilty pet</span></dt><dd>สัตว์ที่เจ้าของโยนความผิดไม่สำเร็จ ทำให้รอบจบ</dd>
+        <dt>โทเคนอึ <span class="en">Poop token</span></dt><dd>ให้เจ้าของตัวผิดรอบละ 1 อัน ครบ 3 เกมจบ</dd>
+        <dt>รอบ <span class="en">Round</span></dt><dd>ตั้งแต่ลงการ์ดใบแรกจนเจอตัวผิด 1 ตัว</dd>
+        <dt>เจ้าของที่ดี / แย่ <span class="en">Good / Bad master</span></dt><dd>คำชมตอนหมดมือ / คำแซวตอนได้อึครบ 3</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>คู่มือฉบับนี้เรียบเรียงเป็นภาษาไทยจาก<b>คู่มือ Who Did It? ภาษาอังกฤษของ Blue Orange (© 2018)</b> สำหรับกล่องฉบับไทยของ Siam Board Games ("นี่อึใคร?" รุ่นหลังใช้ชื่อ "อึนี้ของใคร?") ออกแบบโดย Jonathan Favre-Godal ภาพโดย Steeve Augier ภาพประกอบทั้งหมดในหน้านี้วาดใหม่เพื่ออธิบายกติกา ไม่ใช่ภาพจากเกมจริง ถ้าตรงไหนต่างจากคู่มือในกล่องของคุณ ให้ยึดคู่มือในกล่อง</p>
+    <ul>
+      <li><a href="https://blueorangegames.eu/wp-content/uploads/2023/05/WhoDidIt-Rules-EN.pdf" target="_blank" rel="noopener">Who Did It? Rules (EN) · Blue Orange</a></li>
+      <li><a href="https://rulespal.com/who-did-it/rulebook" target="_blank" rel="noopener">Who Did It? Rulebook · RulesPal</a></li>
+      <li><a href="https://blueorangegames.eu/wp-content/uploads/2021/06/WhoDidIt-PnP.pdf" target="_blank" rel="noopener">Who Did It? Print &amp; Play · Blue Orange</a> (ฉบับย่อ 4 ใบต่อคน ไม่ใช่กติกากล่องจริง)</li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PETS=[['a-cat','แมว'],['a-fish','ปลา'],['a-ham','หนูแฮมสเตอร์'],['a-par','นกแก้ว'],['a-rab','กระต่าย'],['a-tur','เต่า']];
+const icon=(id,cls)=>'<svg viewBox="0 0 40 40" aria-hidden="true"'+(cls?' class="'+cls+'"':'')+'><use href="#'+id+'"/></svg>';
+function load(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+/* ---------- ตัวนับอึ ---------- */
+const KEY='who_did_it-poo-v1', LIMIT=3, TOKENS=13;
+const padN=document.getElementById('pad-n'), list=document.getElementById('poo-list'), status=document.getElementById('poo-status');
+const MIN=Number(padN.min)||3, MAX=Number(padN.max)||6;
+let st=load(KEY);
+if(!st||!Array.isArray(st.names)||!Array.isArray(st.poo)){st={n:Number(padN.value)||4,names:[],poo:[]};}
+st.n=Math.min(MAX,Math.max(MIN,Number(st.n)||4));
+function cnt(p){return Math.max(0,Number(st.poo[p])||0);}
+function render(){
+  padN.value=st.n;
+  let h='';
+  for(let p=0;p<st.n;p++){
+    h+='<div class="poo-row" data-row="'+p+'"><input type="text" data-name="'+p+'" value="'+esc(st.names[p]||'ผู้เล่น '+(p+1))+'" aria-label="ชื่อผู้เล่น '+(p+1)+'">'+
+       '<div class="pm"><button type="button" data-dec="'+p+'" aria-label="ลดอึผู้เล่น '+(p+1)+'">−</button><button type="button" data-inc="'+p+'" aria-label="เพิ่มอึผู้เล่น '+(p+1)+'">+</button></div>'+
+       '<div class="tok" data-tok="'+p+'"></div></div>';
+  }
+  list.innerHTML=h;
+  update();
+}
+function update(){
+  const c=[];for(let p=0;p<st.n;p++)c.push(cnt(p));
+  const total=c.reduce((a,b)=>a+b,0), low=Math.min.apply(null,c), over=c.some(v=>v>=LIMIT);
+  c.forEach((v,p)=>{
+    let t='';for(let i=0;i<Math.max(LIMIT,v);i++)t+=icon('poo',i<v?'':'empty');
+    list.querySelector('[data-tok="'+p+'"]').innerHTML=t;
+    const row=list.querySelector('[data-row="'+p+'"]');
+    row.classList.toggle('out',v>=LIMIT);
+    row.classList.toggle('lead',over&&v===low);
+  });
+  const name=p=>esc(st.names[p]||'ผู้เล่น '+(p+1));
+  if(over){
+    const w=c.map((v,p)=>v===low?name(p):null).filter(Boolean);
+    status.className='result over';
+    status.innerHTML='<b>เกมจบ! '+(w.length>1?'ชนะร่วมกัน: ':'ผู้ชนะ: ')+w.join(' · ')+'</b><small>อึน้อยสุด '+low+' อัน · มีคนได้อึครบ '+LIMIT+' อันแล้ว</small>';
+  }else{
+    status.className='result';
+    status.innerHTML='<b>กำลังเล่นรอบที่ '+(total+1)+'</b><small>แจกอึไปแล้ว '+total+' อัน · เหลือในกอง '+Math.max(0,TOKENS-total)+' อัน · ใครได้ครบ '+LIMIT+' อันเกมจบ</small>';
+  }
+}
+list.addEventListener('input',e=>{const el=e.target;if(el.dataset.name!==undefined){st.names[Number(el.dataset.name)]=el.value;store(KEY,st);update();}});
+list.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const p=Number(b.dataset.inc!==undefined?b.dataset.inc:b.dataset.dec);
+  st.poo[p]=Math.max(0,cnt(p)+(b.dataset.inc!==undefined?1:-1));
+  store(KEY,st);update();
+});
+padN.addEventListener('change',()=>{st.n=Math.min(MAX,Math.max(MIN,Number(padN.value)||MIN));store(KEY,st);render();});
+document.getElementById('pad-clear').addEventListener('click',()=>{st.poo=[];store(KEY,st);render();});
+render();
+
+/* ---------- สุ่มคดีป่วน ---------- */
+const OFFICIAL=['อึกลางห้องนั่งเล่น','ตดในรถ','รื้อถังขยะ','ขโมยเนื้ออบ'];
+const EXTRA=['แอบกินขนมหมดถุง','ทำแจกันแตก','กัดรองเท้าแม่','ซ่อนรีโมตทีวี','ปลุกทุกคนตอนตีสาม','เหยียบเค้กวันเกิด','ทำน้ำหกบนโซฟา','กินการบ้านของพี่'];
+const sOut=document.getElementById('scene-out'), sExtra=document.getElementById('scene-extra');
+let last=-1;
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function scene(){
+  const pool=sExtra.checked?OFFICIAL.concat(EXTRA):OFFICIAL;
+  let i;do{i=Math.floor(Math.random()*pool.length);}while(pool.length>1&&i===last);last=i;
+  const a=pick(PETS)[1];let b=pick(PETS)[1];
+  sOut.innerHTML='คดี: <b>ใคร'+esc(pool[i])+'?</b><br>"ไม่ใช่<b>'+esc(a)+'</b>ของฉันที่'+esc(pool[i])+'นะ แต่ฉันว่าเป็น<b>'+esc(b)+'</b>ของใครสักคน!"';
+}
+document.getElementById('scene-btn').addEventListener('click',scene);
+scene();
+
+/* ---------- ฝึกมือไว ---------- */
+const DKEY='who_did_it-drill-v1', ROUNDS=10;
+const q=document.getElementById('drill-q'), grid=document.getElementById('drill-grid'), bestEl=document.getElementById('drill-best'), startBtn=document.getElementById('drill-start');
+let dr=null, best=Number(load(DKEY))||0, timer=null;
+function showBest(){bestEl.textContent=best?'สถิติดีที่สุด: เฉลี่ย '+(best/1000).toFixed(2)+' วินาที/ข้อ':'';}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function ask(){
+  const order=shuffle(PETS);dr.target=pick(PETS)[0];dr.miss=0;
+  grid.innerHTML=order.map(p=>'<button type="button" data-pet="'+p[0]+'" aria-label="'+esc(p[1])+'">'+icon(p[0])+'</button>').join('');
+  q.innerHTML='ข้อ '+(dr.i+1)+'/'+ROUNDS+' · ฉันว่าเป็น<b>'+esc(PETS.find(p=>p[0]===dr.target)[1])+'</b>ของใครสักคน!';
+  dr.t0=performance.now();
+}
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!dr||b.disabled)return;
+  if(b.dataset.pet===dr.target){
+    const ms=performance.now()-dr.t0+dr.miss*1000;dr.times.push(ms);b.classList.add('ok');
+    grid.querySelectorAll('button').forEach(x=>x.disabled=true);
+    dr.i++;
+    timer=setTimeout(()=>{if(dr.i<ROUNDS)ask();else finish();},350);
+  }else{b.classList.add('no');b.disabled=true;dr.miss++;}
+});
+function finish(){
+  const avg=dr.times.reduce((a,b)=>a+b,0)/dr.times.length;
+  const isBest=!best||avg<best;if(isBest){best=avg;store(DKEY,best);}
+  q.innerHTML='เฉลี่ย <b>'+(avg/1000).toFixed(2)+' วินาที</b> ต่อข้อ'+(isBest?' · สถิติใหม่!':'')+'<br><span class="note">กดผิดบวกเพิ่มครั้งละ 1 วินาที</span>';
+  grid.innerHTML='';dr=null;startBtn.textContent='ฝึกอีกรอบ';showBest();
+}
+startBtn.addEventListener('click',()=>{clearTimeout(timer);dr={i:0,times:[],miss:0};startBtn.textContent='เริ่มใหม่';ask();});
+showBest();
+})();
+</script>
+</body></html>

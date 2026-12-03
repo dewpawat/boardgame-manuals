@@ -143,6 +143,8 @@ python tools/check_manual.py --all
 - **World Wonders:** เกม 2023 ของ Zé Mendes (MeepleBR / Mundus · ฉบับอังกฤษ Arcane Wonders) กล่องมีคู่มือไทยของ WDG แต่หา PDF ไม่ได้
   คู่มืออิงคู่มืออังกฤษทางการ 3 เล่ม มีภาคเสริม MUNDO + EUROPA · การเอามหาสิ่งภาคเสริมไปผสมกองเฉย ๆ เป็นกติกาทางการ
   ส่วนรวมโหมด MUNDO กับ EUROPA พร้อมกันเป็นกฎบ้าน · ราคาไทล์อาคารแต่ละกองยังไม่ยืนยัน (เห็นจากภาพในคู่มือแหล่งเดียว)
+- **Who Did It?:** กล่องเป็นฉบับไทยรุ่นเก่าของ Siam Board Games ชื่อ "นี่อึใคร?" (รุ่นหลังชื่อ "อึนี้ของใคร?") 3–6 คน 15 นาที ไม่มีภาคเสริม
+  หาคู่มือไทย PDF ไม่ได้ คู่มืออิงคู่มืออังกฤษ Blue Orange (6 ใบต่อคน ไม่ใช่ Print & Play 4 ใบ) · ข้อที่คู่มือไม่ระบุ (ลงพร้อมกัน ลงผิดตัว คนเริ่มรอบถัดไป) เขียนเป็นข้อเสนอ ไม่ใช่กติกาทางการ
 
 ## รายชื่อคู่มือ
 
@@ -174,4 +176,5 @@ python tools/check_manual.py --all
 | `ticket_to_ride_europe.html` | Ticket to Ride: Europe |
 | `tower_up.html` | Tower Up |
 | `twisted_cryptids.html` | Twisted Cryptids |
+| `who_did_it.html` | Who Did It? (นี่อึใคร?) |
 | `world_wonders.html` | World Wonders + MUNDO + EUROPA |
