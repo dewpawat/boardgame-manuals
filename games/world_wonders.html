@@ -1,0 +1,1053 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- web-icons: favicon + ไอคอนหน้าจอโฮม (มาตรฐานทุกหน้า) --><link rel="icon" href="../icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="theme-color" content="#5f3c1f"></head><body>
+<title>World Wonders ฉบับไทย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Chakra+Petch:wght@500;600&display=swap">
+<style>
+/* World Wonders: ทรายทะเลทราย + ฟ้าเมดิเตอร์เรเนียน + อิฐดินเผา */
+:root{
+  --bg:#f4efe4;
+  --surface:#fffdf7;
+  --surface-2:#ebe3d1;
+  --fg:#24201a;
+  --muted:#6b604e;
+  --line:#dccfb4;
+  --accent:#a8481f;
+  --accent-strong:#c45c2c;
+  --accent-soft:#f6e1cf;
+  --blue:#1f5f9e;
+  --blue-soft:#dce8f5;
+  --green:#4b7a2a;
+  --green-soft:#e2ecd0;
+  --band-1:#12385a;
+  --band-2:#2b6d93;
+  --band-fg:#fbf4e4;
+  --gold:#f0c35a;
+  --good:#2f7d3d;
+  --bad:#bb3326;
+  --x-a:#2c7a66; --x-b:#5646a0;
+  --water:#86bfe0; --land:#a9cf7a; --road:#efe6d2; --side:#cfc3a8;
+  --font-display:"Mali","Leelawadee UI","Tahoma",sans-serif;
+  --font-body:"Sarabun","Leelawadee UI","Tahoma",sans-serif;
+  --font-tag:"Chakra Petch","Sarabun","Tahoma",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12100c;--surface:#1d1913;--surface-2:#29231a;--fg:#efe7d6;--muted:#b3a68e;--line:#3a3226;
+    --accent:#f0a070;--accent-strong:#f0a070;--accent-soft:#3a2416;--blue:#8fbbe8;--blue-soft:#172638;
+    --green:#9cc56b;--green-soft:#1f2a14;--band-1:#081a2b;--band-2:#12415e;--band-fg:#fbf4e4;--gold:#f0c862;
+    --good:#6fd086;--bad:#ff6f61;--x-a:#2f8a73;--x-b:#6a5bbd;
+    --water:#2d5b7c;--land:#4a6b32;--road:#9a8f78;--side:#5b5242;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12100c;--surface:#1d1913;--surface-2:#29231a;--fg:#efe7d6;--muted:#b3a68e;--line:#3a3226;
+  --accent:#f0a070;--accent-strong:#f0a070;--accent-soft:#3a2416;--blue:#8fbbe8;--blue-soft:#172638;
+  --green:#9cc56b;--green-soft:#1f2a14;--band-1:#081a2b;--band-2:#12415e;--band-fg:#fbf4e4;--gold:#f0c862;
+  --good:#6fd086;--bad:#ff6f61;--x-a:#2f8a73;--x-b:#6a5bbd;
+  --water:#2d5b7c;--land:#4a6b32;--road:#9a8f78;--side:#5b5242;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+a{color:var(--accent)}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.3;text-wrap:balance;margin:0}
+h2{font-size:1.8rem}
+h3{font-size:1.2rem}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{background:linear-gradient(175deg,var(--band-1) 0%,var(--band-2) 100%);color:var(--band-fg);overflow:hidden}
+.hero .wrap{padding-block:40px 36px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.eyebrow{font-family:var(--font-tag);font-size:.82rem;letter-spacing:.08em;opacity:.85}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.4rem);margin-top:6px}
+.hero h1 span{display:block;font-size:.46em;color:var(--gold);margin-top:4px;font-weight:500}
+.hero .lede{margin-top:14px;font-size:1.06rem;max-width:34em;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 14px;min-width:0}
+.fact b{display:block;font-family:var(--font-tag);font-size:1.3rem;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.fact small{font-size:.84rem;opacity:.85}
+.hero-art svg{width:100%;height:auto;display:block}
+.exp-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.xb{font-family:var(--font-tag);font-size:.76rem;font-weight:600;border-radius:999px;padding:2px 10px;color:#fff;text-decoration:none}
+
+/* layout */
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;padding-block:36px 64px}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;font-size:.92rem;max-height:calc(100vh - 32px);overflow:auto}
+.toc p{font-family:var(--font-tag);color:var(--muted);font-size:.78rem;letter-spacing:.08em;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.toc a{display:flex;gap:8px;align-items:center;padding:3px 10px;border-radius:8px;color:var(--fg);text-decoration:none}
+.toc a:hover,.toc a:focus-visible{background:var(--surface-2)}
+.toc a i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c,var(--muted))}
+.toc .sep{font-family:var(--font-tag);font-size:.72rem;color:var(--muted);letter-spacing:.08em;padding:10px 10px 2px}
+main{min-width:0;display:grid;gap:60px}
+section{display:grid;gap:16px;min-width:0;scroll-margin-top:16px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-head .tag{font-family:var(--font-tag);font-size:.78rem;color:var(--accent);letter-spacing:.08em}
+.prose{max-width:46em;display:grid;gap:12px}
+p.prose{display:block} /* <p> ที่มีตัวหนาข้างใน ห้ามเป็น grid ไม่งั้นข้อความแตกบรรทัด */
+.prose ul,.prose ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.en{font-family:var(--font-body);font-size:.85em;color:var(--muted);font-style:normal}
+.xhead .en,.hero .en{color:inherit;opacity:.85}
+
+.callout{background:var(--accent-soft);border-radius:14px;padding:16px 18px;max-width:48em}
+.callout.blue{background:var(--blue-soft)}
+.callout.green{background:var(--green-soft)}
+.callout h3{font-size:1.12rem;margin-bottom:6px}
+.callout ul,.callout ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.note{font-size:.9rem;color:var(--muted);max-width:48em}
+.unverified{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--bad);color:#fff;vertical-align:2px}
+.house{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--blue);color:#fff;vertical-align:2px}
+:root[data-theme="dark"] .house{color:#10161f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .house{color:#10161f}}
+
+/* score formula chips */
+.formula{display:flex;flex-wrap:wrap;gap:10px;max-width:52em}
+.fm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px;min-width:0;flex:1 1 200px}
+.fm small{font-family:var(--font-tag);font-size:.74rem;letter-spacing:.06em;color:var(--muted)}
+.fm b{font-family:var(--font-tag);font-weight:600;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.fm.zero b{color:var(--bad)}
+.fm.end{background:var(--surface-2)}
+
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;margin:0}
+.figure figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.figure .scroll{overflow-x:auto}
+.figure svg{display:block;width:100%;height:auto}
+.figure svg.wide{min-width:560px}
+
+/* svg tokens: ใช้ class เหล่านี้ใน SVG เพื่อให้สีเปลี่ยนตามโหมดมืด */
+.s-fg{fill:var(--fg)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent-strong)} .s-good{fill:var(--good)} .s-bad{fill:var(--bad)} .s-blue{fill:var(--blue)}
+.s-surface{fill:var(--surface)} .s-surface2{fill:var(--surface-2)}
+.s-stroke-fg{stroke:var(--fg)} .s-stroke-muted{stroke:var(--muted)} .s-stroke-acc{stroke:var(--accent-strong)} .s-stroke-bad{stroke:var(--bad)}
+.s-water{fill:var(--water)} .s-land{fill:var(--land)} .s-road{fill:var(--road)} .s-side{fill:var(--side)} .s-gold{fill:var(--gold)}
+.s-stroke-good{stroke:var(--good)} .s-stroke-line{stroke:var(--line)}
+/* สีอาคาร 5 แบบ (ตามสีบนไทล์) ใช้ได้ทั้งสองโหมด */
+.b-lib{fill:#3f8fb5} .b-farm{fill:#6aa236} .b-hab{fill:#c9a774} .b-mkt{fill:#e0802f} .b-tem{fill:#8a55b0}
+svg text{font-family:var(--font-body)}
+svg .disp{font-family:var(--font-display);font-weight:600}
+svg .tagf{font-family:var(--font-tag);font-weight:600}
+.bchip{display:inline-block;min-width:1.6em;text-align:center;border-radius:6px;padding:0 6px;color:#fff;font-family:var(--font-tag);font-weight:600;font-size:.85em}
+.bc-lib{background:#3f8fb5}.bc-farm{background:#5c9030}.bc-hab{background:#a8854f}.bc-mkt{background:#d0701f}.bc-tem{background:#8a55b0}
+
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.type{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
+.type h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.08rem}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;counter-reset:s;max-width:52em}
+/* child combinators only: lists nested inside a step stay normal bullet lists */
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;position:relative;padding-bottom:20px}
+.steps>li::before{content:counter(s);font-family:var(--font-tag);font-weight:600;font-size:1.05rem;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--band-1);color:var(--gold);z-index:1}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.steps h3{font-size:1.12rem;margin-top:8px}
+.steps .body{display:grid;gap:6px;min-width:0}
+.steps .body ul{margin:0;padding-left:1.2em;display:grid;gap:4px;list-style:disc}
+.steps .body li{display:list-item;padding:0}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-tag);font-weight:600;background:var(--surface-2);font-size:.88rem;letter-spacing:.02em}
+tr:last-child td{border-bottom:0}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--font-tag);font-weight:600;text-align:center}
+tr.grp td{background:var(--surface-2);font-family:var(--font-display);font-size:1.02rem;padding-block:6px}
+td .zero{color:var(--bad);font-weight:600}
+
+.xhead{border-radius:16px;padding:18px;display:grid;gap:8px;color:#fff;background:var(--c)}
+.xhead h2{color:#fff}
+.xhead p{opacity:.95;max-width:46em}
+.xhead .tag{font-family:var(--font-tag);font-size:.78rem;letter-spacing:.08em;opacity:.9}
+.xmeta{display:flex;flex-wrap:wrap;gap:6px}
+.xmeta span{background:rgba(255,255,255,.16);border-radius:999px;padding:0 10px;font-family:var(--font-tag);font-size:.78rem}
+
+/* tools */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.tool h3{font-size:1.15rem}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:inherit;font-family:var(--font-tag);font-weight:600;font-size:.9rem;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--band-1);border-color:var(--band-1);color:var(--gold)}
+.field-l{font-family:var(--font-tag);font-size:.78rem;color:var(--muted);letter-spacing:.05em;display:block;margin-bottom:4px}
+.inrow{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.inrow input[type=number]{font:inherit;font-family:var(--font-tag);font-weight:600;width:84px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;text-align:center;font-variant-numeric:tabular-nums}
+.chk{display:flex;align-items:center;gap:8px;font-size:.95rem;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--accent-strong);flex:none}
+.result{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--accent-soft);border-radius:12px;padding:12px 16px}
+.result b{font-family:var(--font-tag);font-size:2.4rem;font-weight:600;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums;grid-row:span 2}
+.result span{font-family:var(--font-tag);font-size:.95rem}
+.result small{color:var(--muted);font-size:.86rem}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checklist li{background:var(--surface-2);border-radius:10px;padding:8px 12px}
+.out{display:grid;gap:8px}
+.out ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.rnd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rnd b{font-family:var(--font-tag);font-size:2rem;color:var(--accent);font-variant-numeric:tabular-nums;min-width:5ch;text-align:center}
+.pad input{font:inherit;width:100%;min-width:64px;height:38px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:0 8px}
+.pad input[type=number]{font-family:var(--font-tag);font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.pad td,.pad th{padding:6px 8px}
+.pad tfoot td{font-family:var(--font-tag);font-weight:600;font-size:1.1rem;background:var(--surface-2)}
+.pad .win{color:var(--good)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-width:52em}
+details summary{cursor:pointer;font-family:var(--font-display);font-size:1.05rem;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.faq{display:grid;gap:8px}
+.verdict{font-family:var(--font-tag);font-weight:600;color:var(--good)}
+dl.gl{display:grid;grid-template-columns:minmax(130px,max-content) minmax(0,1fr);gap:8px 18px;margin:0;max-width:52em}
+dl.gl dt{font-family:var(--font-display);font-weight:600}
+dl.gl dd{margin:0}
+
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted);font-size:.9rem}
+footer ul{margin:6px 0 0;padding-left:1.2em}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  .toc{position:static;max-height:none}
+  .toc ol{display:flex;flex-wrap:wrap;gap:6px}
+  .toc .sep{display:none}
+  .toc a{background:var(--surface-2);font-size:.84rem;padding:2px 10px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-art{max-width:400px}
+  dl.gl{grid-template-columns:minmax(0,1fr)}
+  dl.gl dd{margin-bottom:6px}
+}
+</style>
+<!-- shelf-home: ปุ่มกลับชั้นคู่มือ (มาตรฐานทุกเล่ม) -->
+<a class="shelf-home" href="../index.html" aria-label="กลับไปชั้นคู่มือบอร์ดเกม"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="5" height="10" rx="1"/><rect x="9.5" y="9" width="5" height="7" rx="1"/><rect x="16" y="4" width="5" height="12" rx="1" transform="rotate(8 18.5 10)"/><rect x="1" y="17" width="22" height="3" rx="1"/></svg><span>ชั้นคู่มือ</span></a>
+<style>.shelf-home{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:#5f3c1f;color:#f6ecd9;font:600 14px/1 "Chakra Petch","Sarabun","Leelawadee UI","Tahoma",sans-serif;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:transform .15s ease,background .15s ease}.shelf-home svg{width:20px;height:20px;fill:currentColor;flex:none}.shelf-home:hover{background:#7a4f2c;transform:translateY(-2px)}.shelf-home:focus-visible{outline:3px solid #f0c869;outline-offset:3px}body{padding-bottom:72px}@media (prefers-reduced-motion:reduce){.shelf-home{transition:none}.shelf-home:hover{transform:none}}</style>
+<!-- to-top: ปุ่มกลับบนสุด (มาตรฐานทุกเล่ม ลอยเหนือปุ่มชั้นคู่มือ) -->
+<a class="to-top is-hidden" href="#" aria-label="กลับไปบนสุด" title="กลับไปบนสุด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 4.5 12h5v7.5h5V12h5z"/></svg></a>
+<style>.to-top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:50;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#5f3c1f;color:#f6ecd9;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:opacity .2s ease,visibility .2s ease,transform .15s ease,background .15s ease}.to-top svg{width:22px;height:22px;fill:currentColor}.to-top:hover{background:#7a4f2c;transform:translateY(-2px)}.to-top:focus-visible{outline:3px solid #f0c869;outline-offset:3px}.to-top.is-hidden{opacity:0;visibility:hidden;pointer-events:none}@media (prefers-reduced-motion:reduce){.to-top{transition:none}.to-top:hover{transform:none}}</style>
+<script>(function(){var b=document.querySelector(".to-top");if(!b)return;var r=matchMedia("(prefers-reduced-motion: reduce)");function u(){b.classList.toggle("is-hidden",scrollY<400)}addEventListener("scroll",u,{passive:true});u();b.addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:r.matches?"auto":"smooth"})})})();</script>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">คู่มือภาษาไทย · เกมหลัก + MUNDO + EUROPA · อิงคู่มือทางการ (MeepleBR · Arcane Wonders)</div>
+      <h1>World Wonders<span>เวิลด์วันเดอร์ส · ใช้ทองสร้างนครโบราณให้ยิ่งใหญ่ที่สุด</span></h1>
+      <p class="lede">ทุกคนมีแผนที่เมืองเป็นของตัวเอง ทุกรอบได้ทอง 7 เหรียญ ผลัดกันซื้อของกลางโต๊ะทีละชิ้น (ถนน อาคาร หอคอย มหาสิ่ง) แล้ววางลงเมืองทันทีตามกติกาการวาง อาคารและมหาสิ่งเพิ่มผลผลิต ผลผลิตดันประชากร เกมจบเมื่อครบ 10 รอบหรือมีเมืองเต็มประชากร คู่มือนี้เน้นกติกาการวางกับการนับแต้ม 5 แบบ และวิธีเอามหาสิ่งจากภาคเสริมมาเล่น</p>
+      <div class="facts">
+        <div class="fact"><b>1–5</b><small>ผู้เล่น (5 คนเล่นได้ในเกมหลัก)</small></div>
+        <div class="fact"><b>50–70</b><small>นาที (ตามกล่อง)</small></div>
+        <div class="fact"><b>7</b><small>ทองต่อรอบ</small></div>
+        <div class="fact"><b>≤ 10</b><small>รอบ</small></div>
+        <div class="fact"><b>21 + 19</b><small>มหาสิ่ง (เกมหลัก + ภาคเสริม)</small></div>
+      </div>
+      <div class="exp-badges">
+        <a class="xb" href="#x-mundo" style="background:var(--x-a)">MUNDO · มหาสิ่งทั่วโลก 9</a>
+        <a class="xb" href="#x-europa" style="background:var(--x-b)">EUROPA · มหาสิ่งยุโรป 10</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 250">
+        <circle cx="270" cy="52" r="22" fill="#f0c35a" opacity=".9"/>
+        <g fill="#fbf4e4" opacity=".55"><circle cx="40" cy="30" r="1.5"/><circle cx="120" cy="18" r="1.2"/><circle cx="210" cy="26" r="1.3"/></g>
+        <!-- pyramid -->
+        <path d="M40 150 L104 70 L168 150Z" fill="#e2bf7c"/><path d="M104 70 L168 150 H118Z" fill="#c99d55"/>
+        <!-- temple -->
+        <path d="M184 112 L240 88 L296 112Z" fill="#efe2c4"/>
+        <rect x="188" y="112" width="104" height="6" fill="#e0cfa8"/>
+        <g fill="#f4ead2"><rect x="194" y="118" width="8" height="34"/><rect x="214" y="118" width="8" height="34"/><rect x="234" y="118" width="8" height="34"/><rect x="254" y="118" width="8" height="34"/><rect x="274" y="118" width="8" height="34"/></g>
+        <rect x="186" y="150" width="108" height="6" fill="#e0cfa8"/>
+        <!-- tower -->
+        <rect x="302" y="96" width="18" height="58" fill="#d8c3a0"/><path d="M298 98 h26 v-8 h-4 v4 h-4 v-4 h-4 v4 h-4 v-4 h-4 v4 h-2z" fill="#c9b08a"/>
+        <!-- map grid in front -->
+        <g transform="translate(20 160)">
+          <rect width="300" height="80" rx="6" fill="#a9cf7a"/>
+          <rect x="180" y="0" width="30" height="80" fill="#86bfe0"/>
+          <rect x="0" y="70" width="300" height="10" fill="#cfc3a8"/>
+          <rect x="60" y="20" width="15" height="50" fill="#efe6d2"/>
+          <rect x="75" y="40" width="30" height="15" fill="#e0802f"/><rect x="90" y="25" width="15" height="15" fill="#e0802f"/>
+          <rect x="105" y="40" width="30" height="30" fill="#c9a774"/>
+          <rect x="30" y="40" width="30" height="15" fill="#3f8fb5"/>
+          <rect x="135" y="55" width="30" height="15" fill="#8a55b0"/>
+          <rect x="225" y="40" width="30" height="30" fill="#6aa236"/><rect x="210" y="55" width="15" height="15" fill="#efe6d2"/><rect x="150" y="10" width="75" height="12" fill="#efe6d2"/>
+          <path d="M240 38 l8 -22 l8 22z" fill="#f4ead2"/>
+          <g stroke="#3f5a2a" stroke-width=".6" opacity=".35" fill="none"><path d="M15 0 V80 M30 0 V80 M45 0 V80 M60 0 V80 M75 0 V80 M90 0 V80 M105 0 V80 M120 0 V80 M135 0 V80 M150 0 V80 M165 0 V80 M225 0 V80 M240 0 V80 M255 0 V80 M270 0 V80 M285 0 V80"/></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="สารบัญ">
+    <p>สารบัญ</p>
+    <ol>
+      <li><a href="#summary">สรุป 1 นาที</a></li>
+      <li><a href="#box">ในกล่องมีอะไร</a></li>
+      <li><a href="#setup">เตรียมเกม</a></li>
+      <li><a href="#turn">ในตาของคุณ</a></li>
+      <li><a href="#place">กติกาการวาง</a></li>
+      <li><a href="#produce">ผลผลิต & ประชากร</a></li>
+      <li><a href="#monument">มหาสิ่ง</a></li>
+      <li><a href="#round">จบรอบ & ลำดับตา</a></li>
+      <li><a href="#loan">เงินกู้</a></li>
+      <li><a href="#end">จบเกม & นับแต้ม</a></li>
+      <li class="sep">ภาคเสริม</li>
+      <li><a href="#modes">เลือกวิธีเล่นมหาสิ่ง</a></li>
+      <li><a href="#x-mundo" style="--c:var(--x-a)"><i></i>MUNDO</a></li>
+      <li><a href="#x-europa" style="--c:var(--x-b)"><i></i>EUROPA</a></li>
+      <li class="sep">โหมดพิเศษ</li>
+      <li><a href="#solo">เล่นคนเดียว</a></li>
+      <li><a href="#advanced">เป้าหมายสาธารณะ</a></li>
+      <li class="sep">ใช้ตอนเล่น</li>
+      <li><a href="#tools">เครื่องมือ</a></li>
+      <li><a href="#faq">ข้อที่ชอบเถียงกัน</a></li>
+      <li><a href="#glossary">ศัพท์</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- SUMMARY -->
+    <section id="summary">
+      <div class="sec-head"><span class="tag">เริ่มที่นี่</span><h2>สรุปทั้งเกมใน 1 นาที</h2></div>
+      <div class="callout">
+        <h3>ทุกรอบได้ทอง 7 · ตาละซื้อ 1 อย่าง · ทองหมดเมื่อไรรอบของคุณจบ</h3>
+        <ol>
+          <li><b>ซื้อของ 1 ชิ้นจากกลางโต๊ะ</b> ถนนยาว / ชุดถนนสั้น (1 ทอง) · ไทล์อาคาร (ราคาตามกอง) · หอคอย (2) · แท่นลำดับตา (1) · หรือมหาสิ่ง (<b>ทองที่เหลือทั้งหมด</b>)</li>
+          <li><b>วางลงแผนที่ของตัวเองทันที</b> ถนนต้องต่อถนน/ทางเท้า/หอคอย · อาคารต้องแตะถนนหรืออาคารสีเดียวกัน</li>
+          <li><b>เดินแถวผลผลิต</b> ตามสัญลักษณ์บนอาคาร/มหาสิ่ง ผลผลิตแตะสัญลักษณ์คน = ประชากร +1</li>
+          <li>ทุกคนใช้ทองหมด = <b>จบรอบ</b> เติมของใหม่ ทองกลับเป็น 0 · ครบ <b>10 รอบ</b> หรือมีคนถึง<b>ช่องม่วงสุดท้าย</b>ของแถวประชากร = จบเกมเมื่อจบรอบนั้น</li>
+        </ol>
+      </div>
+      <div class="formula" aria-label="สูตรแต้มเกมหลัก">
+        <div class="fm end"><small>1 · ประชากร</small><b>1 / วงแหวนที่ถึง</b></div>
+        <div class="fm end"><small>2 · ทรัพยากรที่ผลิตน้อยสุด</small><b>ค่าต่ำสุดใน 3 แถว</b></div>
+        <div class="fm end"><small>3 · มหาสิ่ง</small><b>1 / วงแหวนบนการ์ด</b></div>
+        <div class="fm end"><small>4 · ทรัพยากรธรรมชาติ</small><b>1 / ช่องที่เห็นและแตะเมือง</b></div>
+        <div class="fm end"><small>5 · ย่านเมือง</small><b>1 / อาคารที่ล้อมครบ</b></div>
+        <div class="fm zero"><small>เงินกู้ค้าง</small><b>−2</b></div>
+      </div>
+      <p class="note">ทุกกล่องสีเข้มนับ<b>หลังจบเกมเท่านั้น</b> ระหว่างเกมไม่มีแต้มให้เดิน · รายละเอียดและตัวอย่างดูที่ <a href="#end">จบเกม & นับแต้ม</a></p>
+    </section>
+
+    <!-- BOX -->
+    <section id="box">
+      <div class="sec-head"><span class="tag">อุปกรณ์</span><h2>ในกล่องมีอะไร</h2></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ของในกล่อง</th><th class="num">จำนวน</th><th>ใช้ทำอะไร</th></tr></thead>
+          <tbody>
+            <tr class="grp"><td colspan="3">เกมหลัก</td></tr>
+            <tr><td><b>กระดานหลัก + ส่วนต่อ</b><br><span class="en">Main Board · Player Expansion Boards</span></td><td class="num">1 + 2</td><td>วางกองไทล์อาคาร แถวลำดับตา และแท่นลำดับ · ส่วนต่อใช้เมื่อเล่น 4 และ 5 คน · พลิกกระดานหลักด้านหลังใช้นับแต้มตอนจบ</td></tr>
+            <tr><td><b>แผนที่เมือง</b><br><span class="en">Map Boards</span></td><td class="num">5</td><td>คนละ 1 แผ่น ด้าน A มีทะเลสาบกลางแผนที่ ด้าน B มีแม่น้ำไม่ซ้ำกัน ทุกคนต้องใช้ด้านเดียวกัน</td></tr>
+            <tr><td><b>กระดานทรัพยากร</b><br><span class="en">Resource Boards</span></td><td class="num">5</td><td>แถวทอง ประชากร อาหาร เซรามิก เฟือง · มีด้าน A/B ทุกคนใช้ด้านเดียวกัน</td></tr>
+            <tr><td><b>ไทล์อาคาร</b><br><span class="en">Building Tiles</span></td><td class="num">80</td><td>5 แบบ <span class="bchip bc-lib">B</span> ห้องสมุด <span class="bchip bc-farm">F</span> ฟาร์ม <span class="bchip bc-hab">H</span> บ้านพัก <span class="bchip bc-mkt">M</span> ตลาด <span class="bchip bc-tem">T</span> วิหาร แยกกองตามรูปทรง</td></tr>
+            <tr><td><b>ถนนยาว / ชุดถนนสั้น</b><br><span class="en">Long Roads · Sets of Short Roads</span></td><td class="num">35 / 20</td><td>ถนนยาวด้านหลังเป็นสะพาน · ถนนสั้น 1 ชุด = ชิ้น 2×1 สองชิ้น + ชิ้น 1×1 หนึ่งชิ้น</td></tr>
+            <tr><td><b>หอคอย (ไม้)</b><br><span class="en">Wooden Towers</span></td><td class="num">10</td><td>เปิดขายรอบละ 1 อัน ถนนเริ่มต่อจากหอคอยได้</td></tr>
+            <tr><td><b>มหาสิ่ง (ไม้) + การ์ด</b><br><span class="en">Wooden Monuments · Monument Cards</span></td><td class="num">21 + 21</td><td>การ์ดบอกผลผลิต/แต้ม ช่องที่ต้องวาง และสิ่งที่ต้องแตะ</td></tr>
+            <tr><td><b>ตัวนับ (ไม้)</b><br><span class="en">Resource Markers</span></td><td class="num">25</td><td>คนละ 5 ตัว: ทอง 1 · ประชากร 1 · ทรัพยากร 3</td></tr>
+            <tr><td><b>ตัวผู้เล่น + แท่นลำดับตา</b><br><span class="en">Player Markers · Turn Order Pedestals</span></td><td class="num">5 + 2</td><td>ตัวผู้เล่นอยู่บนแถวลำดับตา · แท่นที่ 1 และ 2 ซื้อเพื่อจองลำดับรอบหน้า</td></tr>
+            <tr><td><b>แผ่นเงินกู้</b><br><span class="en">Loan Tiles</span></td><td class="num">5</td><td>กู้ได้ทีละ 1 แผ่น</td></tr>
+            <tr><td><b>การ์ดเป้าหมายสาธารณะ</b><br><span class="en">Public Objective Cards</span></td><td class="num">15</td><td>ใช้เฉพาะ <a href="#advanced">เล่นแบบขั้นสูง</a></td></tr>
+            <tr><td><b>การ์ดเล่นคนเดียว</b><br><span class="en">Solo Play Cards</span></td><td class="num">14</td><td>คู่แข่งจำลอง (ออโตมาตา) ดู <a href="#solo">เล่นคนเดียว</a></td></tr>
+            <tr><td><b>แผ่นช่วยจำ</b><br><span class="en">Player Aids</span></td><td class="num">3</td><td>สรุปกติกา</td></tr>
+            <tr class="grp"><td colspan="3"><span style="color:var(--x-a)">ภาคเสริม MUNDO</span></td></tr>
+            <tr><td><b>มหาสิ่งไม้ · การ์ดมหาสิ่ง · การ์ด MUNDO</b><br><span class="en">Wooden Monuments · Monument Cards · MUNDO Cards</span></td><td class="num">9 · 9 · 9</td><td>มหาสิ่ง 9 อันเดียวกัน มีการ์ด 2 แบบ: การ์ดปกติ (ผสมกองเกมหลัก) กับการ์ด MUNDO (มีเป้าหมายโบนัส)</td></tr>
+            <tr class="grp"><td colspan="3"><span style="color:var(--x-b)">ภาคเสริม EUROPA</span></td></tr>
+            <tr><td><b>มหาสิ่งไม้ · การ์ดมหาสิ่ง · การ์ด EUROPA · วงแหวนแต้ม</b><br><span class="en">Wooden Monuments · Monument Cards · EUROPA Cards · VP Rings</span></td><td class="num">10 · 10 · 10 · 3</td><td>การ์ดปกติผสมกองเกมหลัก · การ์ด EUROPA ใช้ในโหมดมหาสิ่งลับ · วงแหวนใช้กับ Brandenburg Gate</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">กล่องที่ใช้ทำคู่มือนี้มีคู่มือภาษาไทยของ WDG แต่คู่มือนี้เรียบเรียงจากคู่มือภาษาอังกฤษทางการ ชื่อเรียกภาษาไทยอาจไม่ตรงกับในกล่อง ถ้ากล่องของคุณพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <!-- SETUP -->
+    <section id="setup">
+      <div class="sec-head"><span class="tag">ก่อนเริ่ม</span><h2>เตรียมเกม</h2></div>
+      <ol class="steps">
+        <li><div class="body"><h3>กระดานหลัก <span class="en">Main Board</span></h3><p>วางกลางโต๊ะ เล่น 1–3 คนใช้กระดานหลักอย่างเดียว · 4 คน ต่อส่วนต่อคนที่ 4 · 5 คน ต่อทั้งส่วนต่อคนที่ 4 และ 5 พร้อมไทล์อาคารของส่วนต่อนั้น</p></div></li>
+        <li><div class="body"><h3>กองไทล์อาคาร <span class="en">Building Tiles</span></h3><p>แยกไทล์ตาม<b>รูปทรง</b> สับแต่ละกอง คว่ำไว้ตรงตำแหน่งบนกระดาน แล้วเปิดแผ่นบนสุดของทุกกองวางไว้ใต้กอง</p></div></li>
+        <li><div class="body"><h3>แท่นลำดับตา + ตัวผู้เล่น <span class="en">Turn Order</span></h3><p>วางแท่นที่ 1 และ 2 บนช่องของมัน เลือกสี แล้วสุ่มเรียงตัวผู้เล่นบนแถวลำดับตา คู่มือแนะนำให้คนเพิ่งหัดเล่นอยู่หน้า ๆ</p></div></li>
+        <li><div class="body"><h3>ถนน + หอคอยของรอบ <span class="en">Road Tiles · Tower</span></h3><p>วางถนนใต้ไทล์ที่เปิดตามจำนวนผู้เล่น (ดูตารางด้านล่าง) และหอคอย 1 อัน ที่เหลือพักไว้เติมรอบหน้า</p></div></li>
+        <li><div class="body"><h3>มหาสิ่ง <span class="en">Monument Cards</span></h3><p>สับการ์ดมหาสิ่ง เปิด <b>3 ใบ</b> วางตัวมหาสิ่งไม้บนการ์ดแต่ละใบ ที่เหลือคว่ำไว้ · ถ้าใช้ภาคเสริม ดู <a href="#modes">เลือกวิธีเล่นมหาสิ่ง</a></p></div></li>
+        <li><div class="body"><h3>เงินกู้ <span class="en">Loan Tiles</span></h3><p>วางกองแผ่นเงินกู้หงายไว้ข้างกระดาน</p></div></li>
+        <li><div class="body"><h3>แผนที่ + กระดานทรัพยากร <span class="en">Map Board · Resource Board</span></h3><p>แจกคนละชุดตามสี ทุกคนใช้<b>ด้านเดียวกัน</b> (แผนที่ A = ทะเลสาบกลาง, B = แม่น้ำ · กระดานทรัพยากร A หรือ B)</p></div></li>
+        <li><div class="body"><h3>ถนนเริ่มต้น + ตัวนับ <span class="en">Starting Road · Markers</span></h3>
+          <ul>
+            <li>แจกถนนยาวคนละ 1 แผ่น วาง<b>ฟรีในตาแรก</b> พร้อมของที่ซื้อตานั้น และต้อง<b>แตะทางเท้า</b> <span class="en">Sidewalk</span> ขอบล่างของแผนที่</li>
+            <li>วางตัวนับทอง ประชากร และทรัพยากร 3 ตัว ที่ช่อง <b>0</b></li>
+          </ul></div></li>
+        <li><div class="body"><h3>คนเล่นก่อน <span class="en">First player</span></h3><p>ตามลำดับที่สุ่มบนแถวลำดับตา ตั้งแต่รอบที่ 2 ลำดับเปลี่ยนตาม<a href="#round">กติกาลำดับตา</a></p></div></li>
+      </ol>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ผู้เล่น</th><th>กระดาน</th><th class="num">ถนนยาว / รอบ</th><th class="num">ชุดถนนสั้น / รอบ</th><th class="num">หอคอย / รอบ</th><th class="num">มหาสิ่งเปิด</th></tr></thead>
+          <tbody>
+            <tr><td><b>1 คน</b> (เตรียมแบบ 2 คน)</td><td>กระดานหลัก</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">2</td></tr>
+            <tr><td><b>2 คน</b></td><td>กระดานหลัก</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">3</td></tr>
+            <tr><td><b>3 คน</b></td><td>กระดานหลัก</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">3</td></tr>
+            <tr><td><b>4 คน</b></td><td>หลัก + ส่วนต่อคนที่ 4</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">3</td></tr>
+            <tr><td><b>5 คน</b></td><td>หลัก + ส่วนต่อคนที่ 4 และ 5</td><td class="num">3</td><td class="num">2</td><td class="num">1</td><td class="num">3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">ไม่อยากจำ ใช้ <a href="#t-setup">ตัวช่วยเตรียมเกม</a> เลือกจำนวนคนกับภาคเสริม แล้วได้เช็กลิสต์ทันที</p>
+    </section>
+
+    <!-- TURN -->
+    <section id="turn">
+      <div class="sec-head"><span class="tag">หัวใจของเกม</span><h2>ในตาของคุณ: ซื้อ 1 อย่าง แล้ววางทันที</h2></div>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 190" role="img" aria-label="ของ 6 อย่างที่ซื้อได้พร้อมราคา">
+          <g class="tagf" font-size="12">
+            <!-- 1 long road -->
+            <rect x="8" y="10" width="98" height="140" rx="12" class="s-surface2"/>
+            <rect x="22" y="50" width="70" height="16" rx="2" class="s-road s-stroke-muted" stroke-width="1"/>
+            <text x="57" y="100" text-anchor="middle" class="s-fg" font-size="13">ถนนยาว</text>
+            <text x="57" y="116" text-anchor="middle" class="s-muted" font-size="10">Long Road</text>
+            <!-- 2 short roads -->
+            <rect x="114" y="10" width="98" height="140" rx="12" class="s-surface2"/>
+            <rect x="128" y="50" width="34" height="16" rx="2" class="s-road s-stroke-muted" stroke-width="1"/><rect x="166" y="50" width="34" height="16" rx="2" class="s-road s-stroke-muted" stroke-width="1"/><rect x="155" y="72" width="16" height="16" rx="2" class="s-road s-stroke-muted" stroke-width="1"/>
+            <text x="163" y="108" text-anchor="middle" class="s-fg" font-size="13">ถนนสั้น 1 ชุด</text>
+            <text x="163" y="124" text-anchor="middle" class="s-muted" font-size="10">Set of Short Roads</text>
+            <!-- 3 building -->
+            <rect x="220" y="10" width="98" height="140" rx="12" class="s-surface2"/>
+            <rect x="248" y="38" width="20" height="20" class="b-mkt"/><rect x="248" y="58" width="20" height="20" class="b-mkt"/><rect x="268" y="58" width="20" height="20" class="b-mkt"/>
+            <text x="269" y="100" text-anchor="middle" class="s-fg" font-size="13">ไทล์อาคาร</text>
+            <text x="269" y="116" text-anchor="middle" class="s-muted" font-size="10">Building Tile</text>
+            <!-- 4 tower -->
+            <rect x="326" y="10" width="98" height="140" rx="12" class="s-surface2"/>
+            <rect x="366" y="34" width="18" height="44" class="s-muted"/><path d="M362 36 h26 v-8 h-5 v4 h-4 v-4 h-4 v4 h-4 v-4 h-4 v4 h-5z" class="s-muted"/>
+            <text x="375" y="100" text-anchor="middle" class="s-fg" font-size="13">หอคอย</text>
+            <text x="375" y="116" text-anchor="middle" class="s-muted" font-size="10">Tower</text>
+            <!-- 5 pedestal -->
+            <rect x="432" y="10" width="98" height="140" rx="12" class="s-surface2"/>
+            <rect x="462" y="56" width="38" height="22" rx="3" class="s-muted"/><text x="481" y="72" text-anchor="middle" class="s-surface" font-size="13">1st</text>
+            <text x="481" y="100" text-anchor="middle" class="s-fg" font-size="13">แท่นลำดับ 1/2</text>
+            <text x="481" y="116" text-anchor="middle" class="s-muted" font-size="10">Turn Order Pedestal</text>
+            <!-- 6 monument -->
+            <rect x="538" y="10" width="98" height="140" rx="12" class="s-acc" opacity=".18"/>
+            <path d="M560 78 L587 36 L614 78Z" class="s-acc"/>
+            <text x="587" y="100" text-anchor="middle" class="s-fg" font-size="13">มหาสิ่ง</text>
+            <text x="587" y="116" text-anchor="middle" class="s-muted" font-size="10">Monument</text>
+          </g>
+          <g class="tagf" font-size="15">
+            <circle cx="57" cy="136" r="11" class="s-gold"/><text x="57" y="141" text-anchor="middle" fill="#3a2a00">1</text>
+            <circle cx="163" cy="138" r="11" class="s-gold"/><text x="163" y="143" text-anchor="middle" fill="#3a2a00">1</text>
+            <text x="269" y="142" text-anchor="middle" class="s-fg" font-size="12">ราคาตามกอง</text>
+            <circle cx="375" cy="136" r="11" class="s-gold"/><text x="375" y="141" text-anchor="middle" fill="#3a2a00">2</text>
+            <circle cx="481" cy="136" r="11" class="s-gold"/><text x="481" y="141" text-anchor="middle" fill="#3a2a00">1</text>
+            <text x="587" y="142" text-anchor="middle" class="s-acc" font-size="12">ทองที่เหลือทั้งหมด</text>
+          </g>
+          <text x="320" y="178" text-anchor="middle" class="s-muted" font-size="12">ซื้อแล้ว ของชิ้นนั้นหายไปทั้งรอบ (ยกเว้นมหาสิ่ง เปิดใบใหม่แทนทันที)</text>
+        </svg></div>
+        <figcaption>วงทองคือราคา (ทอง) · ซื้อมหาสิ่ง = จ่ายทองที่เหลือทั้งหมด รอบของคุณจึงจบทันที</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><div class="body"><h3>ซื้อของ 1 อย่าง <span class="en">Action · Purchase</span></h3>
+          <ul>
+            <li>เดินตัวนับทองบนกระดานทรัพยากรไปตามราคาที่จ่าย (ทองนับขึ้นจาก 0 ไปถึง 7 ไม่ใช่นับลง)</li>
+            <li>ไทล์อาคาร: ราคา<b>พิมพ์ไว้ใต้กองบนกระดาน</b> จากภาพในคู่มือ กองบนกระดานหลักราคา 2 · 3 · 3 · 4 · 4 · 5 ส่วนต่อคนที่ 4 = 2 และคนที่ 5 = 5 <span class="unverified">ยังไม่ยืนยัน</span> ให้ดูเลขบนกระดานจริง</li>
+            <li>ของที่ซื้อไปแล้ว<b>ไม่เติมระหว่างรอบ</b> มีแต่การ์ดมหาสิ่งที่เปิดใบใหม่แทนทันที</li>
+          </ul></div></li>
+        <li><div class="body"><h3>วางทันที <span class="en">Place pieces on the map</span></h3><p>ของที่ซื้อต้องวางลงแผนที่ของตัวเอง<b>ทันที</b> บนช่องว่าง ตาม <a href="#place">กติกาการวาง</a> · ตาแรกของเกมวางถนนยาวที่แจกตอนเตรียมเกมไปพร้อมกันด้วย</p></div></li>
+        <li><div class="body"><h3>เพิ่มผลผลิต <span class="en">Increase production</span></h3><p>ถ้าซื้ออาคารหรือมหาสิ่ง เดินตัวนับทรัพยากรตามสัญลักษณ์ที่พิมพ์ไว้ทันที ดู <a href="#produce">ผลผลิต & ประชากร</a></p></div></li>
+        <li><div class="body"><h3>แอ็กชันฟรี: กู้ / คืนเงินกู้ <span class="en">Loan (free action)</span></h3><p>ทำเพิ่มได้ในตาเดียวกัน แต่ยังต้องซื้อของ 1 อย่างตามปกติ ดู <a href="#loan">เงินกู้</a></p></div></li>
+      </ol>
+      <div class="callout blue">
+        <h3>ทองหมด = รอบของคุณจบ</h3>
+        <ul>
+          <li>ตัวนับทองถึง <b>7</b> (หรือ <b>9</b> ถ้ากู้) = จบรอบของคุณ ย้ายตัวผู้เล่นออกข้างแถวลำดับตาให้รู้ว่าใครยังเล่นอยู่</li>
+          <li>ยังเหลือทองแต่<b>ซื้ออะไรไม่ได้เลย</b> ก็จบรอบเหมือนกัน</li>
+          <li>คนที่ยังมีทองเล่นวนต่อไปจนทุกคนจบ · <b>เคล็ดลับเร่งเกม:</b> คนถัดไปเริ่มตาได้เลยระหว่างคนก่อนยังวางของ</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PLACE -->
+    <section id="place">
+      <div class="sec-head"><span class="tag">ถูกหรือผิด</span><h2>กติกาการวาง <span class="en">Placing pieces on the map</span></h2></div>
+      <p class="prose">ทุกชิ้นวางบน<b>ช่องว่าง</b>เท่านั้น ห้ามทับของเดิม (ยกเว้นมหาสิ่ง EUROPA บางอันที่การ์ดสั่งให้วางทับอาคาร) แต่ละชนิดมีเงื่อนไขของตัวเอง:</p>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 270" role="img" aria-label="ตัวอย่างแผนที่ ถนนต่อทางเท้า อาคารแตะถนน อาคารสีเดียวกันต่อกัน หอคอยเป็นจุดเริ่มถนนใหม่ และอาคารลอยที่วางไม่ได้">
+          <!-- grid 12x7, cell 28, origin 20,20 -->
+          <rect x="20" y="20" width="336" height="196" class="s-land"/>
+          <rect x="216" y="20" width="28" height="196" class="s-water"/>
+          <rect x="20" y="216" width="336" height="16" class="s-side"/>
+          <text x="188" y="228" text-anchor="middle" class="s-fg tagf" font-size="10">ทางเท้า Sidewalk</text>
+          <!-- natural resources -->
+          <g><rect x="48" y="160" width="28" height="28" class="s-land"/><path d="M54 182 l8 -16 l8 16z" fill="#2f5d27"/><path d="M60 184 l6 -10 l6 10z" fill="#3f7a2f"/></g>
+          <g><rect x="300" y="160" width="28" height="28" class="s-land"/><path d="M306 182 l8 -16 l8 16z" fill="#2f5d27"/></g>
+          <!-- road vertical col2 rows3-6 -->
+          <rect x="76" y="104" width="28" height="112" class="s-road s-stroke-muted" stroke-width="1"/>
+          <!-- tower col2 row2 -->
+          <rect x="80" y="78" width="20" height="24" fill="#bfae8c" stroke="#6b604e"/><path d="M78 80 h24 v-6 h-4 v3 h-4 v-3 h-4 v3 h-4 v-3 h-4 v3 h-4z" fill="#a8977a"/>
+          <!-- short road from tower cols3-4 row2 -->
+          <rect x="104" y="76" width="56" height="28" class="s-road s-stroke-muted" stroke-width="1"/>
+          <!-- market 1 -->
+          <rect x="104" y="132" width="28" height="28" class="b-mkt"/><rect x="104" y="160" width="56" height="28" class="b-mkt"/>
+          <!-- market 2 -->
+          <rect x="160" y="160" width="28" height="28" class="b-mkt"/><rect x="160" y="132" width="56" height="28" class="b-mkt"/>
+          <!-- farm floating -->
+          <rect x="272" y="48" width="56" height="28" class="b-farm"/>
+          <path d="M290 54 l20 16 M310 54 l-20 16" stroke="#bb3326" stroke-width="4"/>
+          <!-- grid lines -->
+          <g class="s-stroke-fg" stroke-width=".4" opacity=".25" fill="none"><path d="M48 20V216M76 20V216M104 20V216M132 20V216M160 20V216M188 20V216M216 20V216M244 20V216M272 20V216M300 20V216M328 20V216M20 48H356M20 76H356M20 104H356M20 132H356M20 160H356M20 188H356"/></g>
+          <!-- markers -->
+          <g class="tagf" font-size="13">
+            <circle cx="90" cy="150" r="10" class="s-good"/><text x="90" y="155" text-anchor="middle" fill="#fff">1</text>
+            <circle cx="90" cy="64" r="10" class="s-good"/><text x="90" y="69" text-anchor="middle" fill="#fff">2</text>
+            <circle cx="146" cy="90" r="10" class="s-good"/><text x="146" y="95" text-anchor="middle" fill="#fff">3</text>
+            <circle cx="118" cy="146" r="10" class="s-good"/><text x="118" y="151" text-anchor="middle" fill="#fff">4</text>
+            <circle cx="202" cy="146" r="10" class="s-good"/><text x="202" y="151" text-anchor="middle" fill="#fff">5</text>
+            <circle cx="300" cy="96" r="10" class="s-bad"/><text x="300" y="101" text-anchor="middle" fill="#fff">6</text>
+            <circle cx="62" cy="150" r="10" class="s-blue"/><text x="62" y="155" text-anchor="middle" fill="#fff">7</text>
+          </g>
+          <!-- legend -->
+          <g font-size="13" class="s-fg">
+            <text x="380" y="40"><tspan class="tagf">1</tspan> ถนนแตะทางเท้า (ถนนแรกต้องแตะทางเท้า)</text>
+            <text x="380" y="68"><tspan class="tagf">2</tspan> หอคอยแตะของที่วางแล้ว และอยู่บนบก</text>
+            <text x="380" y="96"><tspan class="tagf">3</tspan> ถนนสั้นต่อจากหอคอยได้</text>
+            <text x="380" y="124"><tspan class="tagf">4</tspan> อาคารตลาดแตะถนน</text>
+            <text x="380" y="152"><tspan class="tagf">5</tspan> ตลาดอีกแผ่นแตะ<tspan font-weight="700">ตลาดด้วยกัน</tspan> ไม่ต้องแตะถนน</text>
+            <text x="380" y="180" class="s-bad"><tspan class="tagf">6</tspan> ฟาร์มลอย ไม่แตะถนนหรือฟาร์ม = วางไม่ได้</text>
+            <text x="380" y="208"><tspan class="tagf">7</tspan> ทรัพยากรธรรมชาติที่ไม่ทับ แตะเมือง</text>
+            <text x="394" y="226" class="s-muted" font-size="12">= ได้แต้มตอนจบเกม</text>
+          </g>
+          <text x="20" y="256" class="s-muted" font-size="12">แถบฟ้า = น้ำ · อาคารและหอคอยวางบนน้ำไม่ได้ · ถนนยาวข้ามน้ำได้โดยพลิกเป็นด้านสะพาน</text>
+        </svg></div>
+        <figcaption>ภาพวาดใหม่เพื่ออธิบาย ไม่ใช่แผนที่จริง ขนาดถนนในภาพเป็นตัวอย่าง</figcaption>
+      </figure>
+      <div class="types">
+        <div class="type"><h3>ถนน <span class="en">Road Tile</span></h3><p>ต้องแตะ<b>ถนน</b> หรือ<b>ทางเท้า</b>ขอบล่างแผนที่ หรือ<b>หอคอย</b> · ถนนสั้นที่ซื้อเป็นชุดเดียวกัน วางแยกกันได้ถ้าแต่ละชิ้นถูกกติกา</p></div>
+        <div class="type"><h3>สะพาน <span class="en">Bridge</span></h3><p>ถนน<b>ยาว</b>วางข้ามน้ำได้ แต่<b>ต้องเริ่มและจบบนบก</b> พลิกเป็นด้านภาพสะพาน · สะพานนับเป็นถนนทุกเรื่อง</p></div>
+        <div class="type"><h3>หอคอย <span class="en">Tower</span></h3><p>ต้องแตะ<b>อะไรก็ได้ที่วางไว้แล้ว</b>บนแผนที่ และอยู่บนบก · ใช้เป็นจุดเริ่มถนนสายใหม่ไปอีกฝั่งของเมือง</p></div>
+        <div class="type"><h3>อาคาร <span class="en">Building Tile</span></h3><p>ต้องแตะ<b>ถนน</b> หรือแตะ<b>อาคารสีเดียวกัน</b> · หมุนได้ตามใจ · ต้องอยู่บนบกทั้งแผ่น</p></div>
+        <div class="type"><h3>ทรัพยากรธรรมชาติ <span class="en">Natural Resources</span></h3><p>นับเป็นช่องบก วางทับได้ แต่ถ้า<b>ปล่อยให้เห็นและแตะเมือง</b> ได้ 1 แต้มต่อช่องตอนจบเกม</p></div>
+        <div class="type"><h3>มหาสิ่ง <span class="en">Monument</span></h3><p>มีกติกาเฉพาะใบ ดูที่การ์ด อ่านวิธีอ่านการ์ดที่ <a href="#monument">มหาสิ่ง</a></p></div>
+      </div>
+    </section>
+
+    <!-- PRODUCE -->
+    <section id="produce">
+      <div class="sec-head"><span class="tag">เมืองโต</span><h2>ผลผลิต และประชากร <span class="en">Resources · Population</span></h2></div>
+      <p class="prose">ทรัพยากรมี 3 แบบ: <b>อาหาร</b> <span class="en">Food</span> · <b>เซรามิก</b> <span class="en">Ceramics</span> · <b>เฟือง</b> <span class="en">Gears</span> ซื้ออาคารหรือมหาสิ่งเมื่อไร เดินตัวนับของทรัพยากรที่เป็นภาพบนไทล์/การ์ด <b>1 ช่องต่อ 1 สัญลักษณ์</b> ทันที ตัวนับเดินไปข้างหน้าอย่างเดียว ไม่มีการใช้ทรัพยากรจ่ายของ</p>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 200" role="img" aria-label="ซื้ออาคารที่มีอาหาร 2 สัญลักษณ์ ตัวนับอาหารเดิน 2 ช่องผ่านสัญลักษณ์คน ประชากรเพิ่ม 1">
+          <!-- tile -->
+          <rect x="16" y="40" width="44" height="44" class="b-farm"/><rect x="60" y="40" width="44" height="44" class="b-farm"/>
+          <g><circle cx="46" cy="96" r="8" fill="#e0802f" stroke="#6b3a0f"/><circle cx="66" cy="96" r="8" fill="#e0802f" stroke="#6b3a0f"/></g>
+          <text x="60" y="128" text-anchor="middle" class="s-fg" font-size="12">ฟาร์มที่ซื้อ</text>
+          <text x="60" y="144" text-anchor="middle" class="s-muted" font-size="11">อาหาร 2 สัญลักษณ์</text>
+          <path d="M116 70 h40" class="s-stroke-acc" stroke-width="3" marker-end="url(#ar1)"/>
+          <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#c45c2c"/></marker></defs>
+          <!-- track -->
+          <g font-size="11" class="tagf">
+            <rect x="170" y="52" width="38" height="36" rx="4" class="s-surface2"/><text x="189" y="75" text-anchor="middle" class="s-muted">3</text>
+            <rect x="210" y="52" width="38" height="36" rx="4" class="s-surface2"/><text x="229" y="75" text-anchor="middle" class="s-muted">4</text>
+            <rect x="250" y="52" width="38" height="36" rx="4" class="s-surface2"/><text x="269" y="75" text-anchor="middle" class="s-muted">5</text>
+            <rect x="290" y="52" width="38" height="36" rx="4" class="s-acc" opacity=".25"/><text x="309" y="75" text-anchor="middle" class="s-fg">6</text>
+            <rect x="330" y="52" width="38" height="36" rx="4" class="s-surface2"/><text x="349" y="75" text-anchor="middle" class="s-muted">7</text>
+          </g>
+          <!-- population symbol at 5 -->
+          <g transform="translate(269 40)"><circle r="9" class="s-blue"/><circle cy="-3" r="3" fill="#fff"/><path d="M-5 5 a5 5 0 0 1 10 0z" fill="#fff"/></g>
+          <circle cx="229" cy="104" r="9" fill="#e0802f" stroke="#6b3a0f" opacity=".45"/>
+          <circle cx="309" cy="104" r="9" fill="#e0802f" stroke="#6b3a0f"/>
+          <path d="M238 118 Q269 138 300 118" fill="none" class="s-stroke-acc" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="269" y="152" text-anchor="middle" class="s-fg" font-size="12">อาหาร 4 → 6 ผ่านสัญลักษณ์คนที่ช่อง 5</text>
+          <!-- population -->
+          <path d="M384 70 h40" class="s-stroke-acc" stroke-width="3" marker-end="url(#ar1)"/>
+          <g font-size="11" class="tagf">
+            <rect x="436" y="52" width="38" height="36" rx="4" class="s-surface2"/><text x="455" y="75" text-anchor="middle" class="s-muted">2</text>
+            <rect x="476" y="52" width="38" height="36" rx="4" class="s-blue" opacity=".25"/><text x="495" y="75" text-anchor="middle" class="s-fg">3</text>
+            <rect x="516" y="52" width="38" height="36" rx="4" class="s-surface2"/>
+            <circle cx="535" cy="70" r="11" fill="none" class="s-stroke-fg" stroke-width="2"/>
+            <rect x="556" y="52" width="38" height="36" rx="4" fill="#8a55b0" opacity=".7"/><text x="575" y="75" text-anchor="middle" fill="#fff">END</text>
+          </g>
+          <circle cx="495" cy="104" r="9" class="s-blue"/>
+          <text x="515" y="130" text-anchor="middle" class="s-fg" font-size="12">ประชากร +1</text>
+          <text x="515" y="148" text-anchor="middle" class="s-muted" font-size="11">วงแหวน = 1 แต้มตอนจบ · ช่องม่วง = เกมจบเมื่อจบรอบ</text>
+          <text x="320" y="186" text-anchor="middle" class="s-muted" font-size="11">ตำแหน่งสัญลักษณ์คนและวงแหวนในภาพเป็นตัวอย่าง ดูตำแหน่งจริงบนกระดานทรัพยากรของคุณ</text>
+        </svg></div>
+        <figcaption>ตัวนับทรัพยากรตัวไหนก็ได้ <b>ตกหรือผ่าน</b>สัญลักษณ์คน ประชากรเดิน 1 ช่อง ถ้าข้ามสัญลักษณ์หลายอันในทีเดียว ก็เดินตามจำนวนที่ข้าม</figcaption>
+      </figure>
+      <div class="callout">
+        <h3>ทำไมผลผลิตสำคัญ</h3>
+        <ul>
+          <li>ประชากรให้แต้มตาม<b>วงแหวน</b>ที่ถึง และยังตัดสินลำดับตา (ประชากรน้อยได้เล่นก่อน)</li>
+          <li>แต้มหมวดที่ 2 ดู<b>ทรัพยากรที่น้อยที่สุด</b> ปั๊มอย่างเดียวไม่คุ้ม ต้องไล่ให้ 3 แถวพอ ๆ กัน</li>
+          <li>ใครแตะ<b>ช่องม่วงสุดท้าย</b>ของแถวประชากร เกมจะจบเมื่อจบรอบนั้น ทุกคนได้เล่นครบรอบ</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MONUMENT -->
+    <section id="monument">
+      <div class="sec-head"><span class="tag">ของชิ้นใหญ่</span><h2>มหาสิ่ง <span class="en">Monuments</span></h2></div>
+      <p class="prose">การ์ดมหาสิ่งเปิดไว้ <b>3 ใบ</b>ตลอดเวลาเท่าที่ยังมีการ์ด ซื้อแล้วได้ทั้งการ์ดและตัวไม้ เปิดใบใหม่แทนทันที · ราคาคือ<b>ทองที่เหลือทั้งหมด</b> (จะเหลือ 1 หรือ 6 ก็จ่ายหมด) และต้องวางได้ครบเงื่อนไขบนการ์ด</p>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 230" role="img" aria-label="การ์ดมหาสิ่งแบ่ง 3 ส่วน A ผลที่ได้ B ช่องที่ต้องวาง C สิ่งที่ต้องแตะ">
+          <rect x="30" y="14" width="150" height="206" rx="12" fill="#e9dcc0" stroke="#a8977a" stroke-width="2"/>
+          <text x="105" y="36" text-anchor="middle" font-size="12" fill="#3b2f1e" class="disp">ชื่อมหาสิ่ง</text>
+          <!-- A -->
+          <rect x="44" y="46" width="122" height="38" rx="6" fill="#fff8e6" stroke="#c9a774"/>
+          <circle cx="66" cy="65" r="9" fill="none" stroke="#b8862a" stroke-width="3"/><circle cx="90" cy="65" r="9" fill="none" stroke="#b8862a" stroke-width="3"/>
+          <circle cx="118" cy="65" r="7" fill="#e0802f"/><circle cx="140" cy="65" r="7" fill="#3f8fb5"/>
+          <!-- B -->
+          <rect x="44" y="92" width="122" height="70" rx="6" fill="#fff8e6" stroke="#c9a774"/>
+          <rect x="70" y="102" width="24" height="24" fill="#86bfe0"/><rect x="94" y="102" width="24" height="24" fill="#a9cf7a"/><rect x="94" y="126" width="24" height="24" fill="#a9cf7a"/><rect x="118" y="126" width="24" height="24" fill="#86bfe0"/>
+          <!-- C -->
+          <rect x="44" y="170" width="122" height="38" rx="6" fill="#fff8e6" stroke="#c9a774"/>
+          <rect x="62" y="180" width="30" height="16" fill="#efe6d2" stroke="#6b604e"/><rect x="112" y="178" width="20" height="20" fill="#3f8fb5"/><text x="122" y="193" text-anchor="middle" fill="#fff" font-size="12" class="tagf">B</text>
+          <!-- labels -->
+          <g class="tagf" font-size="14">
+            <circle cx="186" cy="65" r="12" class="s-acc"/><text x="186" y="70" text-anchor="middle" fill="#fff">A</text>
+            <circle cx="186" cy="127" r="12" class="s-acc"/><text x="186" y="132" text-anchor="middle" fill="#fff">B</text>
+            <circle cx="186" cy="189" r="12" class="s-acc"/><text x="186" y="194" text-anchor="middle" fill="#fff">C</text>
+          </g>
+          <g font-size="13" class="s-fg">
+            <text x="210" y="58"><tspan font-weight="700">A ผลที่ได้</tspan> ทรัพยากร / ประชากร / แต้ม</text>
+            <text x="210" y="76" class="s-muted" font-size="12">วงแหวน 1 วง = 1 แต้มตอนจบเกม · สัญลักษณ์ทรัพยากรเดินแถวทันที</text>
+            <text x="210" y="120"><tspan font-weight="700">B ช่องที่ต้องวาง</tspan> ชนิดพื้น (บก / น้ำ / บกหรือน้ำ)</text>
+            <text x="210" y="138" class="s-muted" font-size="12">และทิศทางของชิ้นส่วน · ตัวอย่างนี้ทับน้ำ 2 ช่อง บก 2 ช่อง</text>
+            <text x="210" y="182"><tspan font-weight="700">C ต้องแตะ</tspan> ทุกอย่างในช่องนี้ต้องแตะด้านใดด้านหนึ่ง</text>
+            <text x="210" y="200" class="s-muted" font-size="12">ของมหาสิ่ง · ตัวอย่างนี้ต้องแตะถนน และอาคารห้องสมุด (B)</text>
+          </g>
+        </svg></div>
+        <figcaption>การ์ดในภาพวาดขึ้นเพื่ออธิบาย ไม่ใช่การ์ดจริง แต้มและเงื่อนไขของแต่ละใบดูจากการ์ดของคุณ</figcaption>
+      </figure>
+      <div class="callout green">
+        <h3>มหาสิ่งหลายชิ้น และมหาสิ่งบนน้ำ</h3>
+        <ul>
+          <li>มหาสิ่งหลายชิ้น ใช้<b>ชิ้นไหนก็ได้</b>แตะสิ่งที่การ์ดต้องการ</li>
+          <li>ชิ้นส่วนจัดวางได้ตามใจตราบที่<b>ติดกัน</b> บางอันการ์ดให้<b>เว้นช่อง</b>ระหว่างชิ้นได้ (ช่องว่างหรือของอะไรก็ได้)</li>
+          <li>บางอัน<b>วางบนน้ำได้หรือต้องวางบนน้ำ</b> ดูว่าการ์ดบังคับให้เริ่มและจบบนบกไหม · ท่อส่งน้ำ <span class="en">Aqueduct</span> ต้องแตะน้ำด้วย</li>
+        </ul>
+      </div>
+      <p class="note">มหาสิ่งในเกมหลัก 21 แบบ เช่น พีระมิดกิซา ประตูอิชทาร์ วิหารพาร์เธนอน กำแพงเมืองจีน โคลอสเซียม มาชูปิกชู โมอาย นครวัด</p>
+    </section>
+
+    <!-- ROUND -->
+    <section id="round">
+      <div class="sec-head"><span class="tag">ระหว่างรอบ</span><h2>จบรอบ และลำดับตารอบใหม่ <span class="en">New round · Turn Order</span></h2></div>
+      <ol class="steps">
+        <li><div class="body"><h3>ทิ้งไทล์อาคารที่ไม่มีใครซื้อ <span class="en">Discard</span></h3><p>ไทล์ที่เปิดค้างจากรอบก่อนออกจากเกม</p></div></li>
+        <li><div class="body"><h3>เปิดไทล์ใหม่ทุกกอง <span class="en">Reveal</span></h3><p>กองละ 1 แผ่น (แต่ละกองมี 10 แผ่น จึงเล่นได้สูงสุด 10 รอบ)</p></div></li>
+        <li><div class="body"><h3>เติมถนน <span class="en">Replace Road Tiles</span></h3><p>เติมถนนที่ถูกซื้อให้ครบตามจำนวนผู้เล่น (ตารางใน <a href="#setup">เตรียมเกม</a>)</p></div></li>
+        <li><div class="body"><h3>เติมหอคอย <span class="en">Replace the Tower</span></h3><p>ถ้าถูกซื้อ วางอันใหม่</p></div></li>
+        <li><div class="body"><h3>จัดลำดับตาใหม่ <span class="en">Rearrange Player Markers</span></h3>
+          <ul>
+            <li>คนที่ซื้อ<b>แท่นที่ 1 และ 2</b> ได้ลำดับนั้น แล้วคืนแท่นไปที่ช่องบนกระดาน</li>
+            <li>คนที่เหลือเรียงตาม<b>ประชากรน้อย → มาก</b> (น้อยได้เล่นก่อน)</li>
+            <li>ประชากรเท่ากัน: <b>มหาสิ่งน้อยกว่า</b>ได้ก่อน · ยังเท่าอีก: คงลำดับเดิมระหว่างกัน</li>
+            <li>ซื้อแท่นแล้ววางไว้ใต้ตัวผู้เล่นทันทีให้รู้ว่าเป็นของใคร · อย่าเพิ่งย้ายตัวผู้เล่นจนกว่าจะรู้ตำแหน่งใหม่</li>
+          </ul></div></li>
+        <li><div class="body"><h3>ทองกลับเป็น 0 <span class="en">Reset Gold</span></h3><p>ตัวนับทองทุกคนกลับช่อง 0 · ประชากรและทรัพยากร<b>อยู่ที่เดิม</b></p></div></li>
+      </ol>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 150" role="img" aria-label="ตัวอย่างลำดับตา เหลืองซื้อแท่นที่ 1 ขาวกับแดงประชากรต่ำสุดแต่ขาวมหาสิ่งน้อยกว่า น้ำเงินกับเขียวเท่ากันทุกอย่างคงลำดับเดิม">
+          <g class="tagf" font-size="12">
+            <g transform="translate(20 20)"><rect width="110" height="70" rx="10" fill="#e8c43a"/><text x="55" y="30" text-anchor="middle" fill="#3a2a00" font-size="14">เหลือง</text><text x="55" y="52" text-anchor="middle" fill="#3a2a00">ซื้อแท่นที่ 1</text></g>
+            <g transform="translate(144 20)"><rect width="110" height="70" rx="10" fill="#f2f0ea" stroke="#999"/><text x="55" y="26" text-anchor="middle" fill="#222" font-size="14">ขาว</text><text x="55" y="46" text-anchor="middle" fill="#222">คน 3 · มหาสิ่ง 0</text></g>
+            <g transform="translate(268 20)"><rect width="110" height="70" rx="10" fill="#c9362c"/><text x="55" y="26" text-anchor="middle" fill="#fff" font-size="14">แดง</text><text x="55" y="46" text-anchor="middle" fill="#fff">คน 3 · มหาสิ่ง 1</text></g>
+            <g transform="translate(392 20)"><rect width="110" height="70" rx="10" fill="#2f5fb0"/><text x="55" y="26" text-anchor="middle" fill="#fff" font-size="14">น้ำเงิน</text><text x="55" y="46" text-anchor="middle" fill="#fff">คน 4 · มหาสิ่ง 1</text></g>
+            <g transform="translate(516 20)"><rect width="110" height="70" rx="10" fill="#3a8a3e"/><text x="55" y="26" text-anchor="middle" fill="#fff" font-size="14">เขียว</text><text x="55" y="46" text-anchor="middle" fill="#fff">คน 4 · มหาสิ่ง 1</text></g>
+            <text x="75" y="112" text-anchor="middle" class="s-fg">ที่ 1</text><text x="199" y="112" text-anchor="middle" class="s-fg">ที่ 2</text><text x="323" y="112" text-anchor="middle" class="s-fg">ที่ 3</text><text x="447" y="112" text-anchor="middle" class="s-fg">ที่ 4</text><text x="571" y="112" text-anchor="middle" class="s-fg">ที่ 5</text>
+          </g>
+          <text x="320" y="138" text-anchor="middle" class="s-muted" font-size="12">น้ำเงินกับเขียวเท่ากันทุกอย่าง → ใครอยู่หน้าในรอบก่อนก็ยังอยู่หน้า</text>
+        </svg></div>
+        <figcaption>ตัวอย่างจากคู่มือ (ตัวเลขประชากรในภาพสมมติขึ้นเพื่อให้เห็นการเรียง) · ไม่มีใครซื้อแท่นที่ 2 ขาวจึงได้ที่ 2 ต่อจากเหลือง</figcaption>
+      </figure>
+      <p class="note">ใช้ <a href="#t-round">ตัวนับรอบ</a> ช่วยเช็ก 6 ขั้นนี้ทุกรอบ</p>
+    </section>
+
+    <!-- LOAN -->
+    <section id="loan">
+      <div class="sec-head"><span class="tag">ทองไม่พอ</span><h2>เงินกู้ <span class="en">Loans</span></h2></div>
+      <div class="formula">
+        <div class="fm"><small>กู้ (แอ็กชันฟรี)</small><b>+2 ทอง รอบนี้ใช้ได้ 9</b></div>
+        <div class="fm"><small>คืน (แอ็กชันฟรี รอบหลัง)</small><b>จ่าย 3 ทอง</b></div>
+        <div class="fm zero"><small>ค้างตอนจบเกม</small><b>−2 แต้ม</b></div>
+      </div>
+      <ul class="prose">
+        <li>กู้ได้ตาไหนก็ได้<b>ก่อนทองหมด</b> รับแผ่นเงินกู้คว่ำไว้หน้าตัว · คืนแล้วหงายแผ่นคืนกอง</li>
+        <li>มีเงินกู้ได้<b>ทีละ 1 แผ่น</b> จะกู้ใหม่ต้องคืนอันเก่าก่อน</li>
+        <li>คืนเงินกู้ได้ใน<b>รอบถัด ๆ ไป</b> ถ้าคืนแล้วยังเหลือทอง ตานั้นยังต้องซื้อของ 1 อย่าง · ถ้าคืนแล้วทองหมดพอดี ก็จบรอบไปเลย</li>
+        <li>ตัวอย่าง: รอบที่ 3 กู้แล้วซื้อมหาสิ่งราคาสูงได้ · รอบที่ 5 จ่าย 3 คืน เหลือ 4 ทองใช้ต่อ · ถ้าไม่คืนเลย ตอนจบหัก 2 แต้ม</li>
+      </ul>
+    </section>
+
+    <!-- END -->
+    <section id="end">
+      <div class="sec-head"><span class="tag">ตัดสินผล</span><h2>จบเกม และนับแต้ม <span class="en">End of Game and Scoring</span></h2></div>
+      <p class="prose">เกมจบ<b>เมื่อจบรอบ</b>ที่มีคนแตะช่องสุดท้าย (สีม่วง) ของแถวประชากร หรือจบหลัง<b>รอบที่ 10</b> (ไทล์อาคารหมด) แล้วพลิกกระดานหลักไปด้านนับแต้ม ใช้ตัวผู้เล่นเดินแต้ม 6 หมวด:</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>หมวด</th><th>แต้ม</th><th>ตัวอย่าง</th></tr></thead>
+          <tbody>
+            <tr><td><b>1 ประชากร</b><br><span class="en">Population</span></td><td>1 ต่อ<b>วงแหวน</b>ที่ตัวนับประชากรถึงหรือผ่าน</td><td>ผ่านวงแหวน 4 วง = 4</td></tr>
+            <tr><td><b>2 ทรัพยากรที่ผลิตน้อยสุด</b><br><span class="en">Least Produced Resource</span></td><td>ค่าที่ต่ำที่สุดใน 3 แถว</td><td>อาหาร 8 เซรามิก 9 เฟือง 11 = <b>8</b> (ตัวอย่างในคู่มือ)</td></tr>
+            <tr><td><b>3 มหาสิ่ง</b><br><span class="en">Monuments</span></td><td>1 ต่อวงแหวนบนการ์ดมหาสิ่งที่มี</td><td>การ์ด 3 + 2 วง = 5</td></tr>
+            <tr><td><b>4 ทรัพยากรธรรมชาติ</b><br><span class="en">Natural Resources</span></td><td>1 ต่อช่องที่<b>ยังมองเห็น</b> และแตะของที่เราวางอย่างน้อย 1 ชิ้น</td><td>เห็น 5 ช่อง แตะเมือง 3 = 3</td></tr>
+            <tr><td><b>5 ย่านเมือง</b><br><span class="en">City Districts</span></td><td>1 ต่อไทล์อาคารที่<b>ทุกด้าน</b>ติดกับอะไรก็ได้ที่<b>ไม่ใช่ช่องเขียว</b></td><td>อาคารล้อมครบ 6 แผ่น = 6</td></tr>
+            <tr><td><b>6 เงินกู้</b><br><span class="en">Loans</span></td><td>−2 ถ้ายังมีเงินกู้ค้าง</td><td>ค้าง 1 แผ่น = −2</td></tr>
+            <tr><td><b>เป้าหมายสาธารณะ</b> (ถ้าเล่นแบบขั้นสูง)</td><td>ตามการ์ด ดู <a href="#advanced">เป้าหมายสาธารณะ</a></td><td>–</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 200" role="img" aria-label="ย่านเมือง อาคารที่ล้อมด้วยถนน อาคาร น้ำ ทางเท้าได้แต้ม อาคารที่มีช่องเขียวด้านหนึ่งไม่ได้แต้ม">
+          <!-- left good example -->
+          <g transform="translate(30 20)">
+            <rect width="168" height="140" class="s-land"/>
+            <rect x="0" y="0" width="168" height="28" class="s-road s-stroke-muted" stroke-width="1"/>
+            <rect x="0" y="28" width="56" height="84" class="b-tem"/>
+            <rect x="56" y="28" width="56" height="84" class="b-hab"/>
+            <rect x="112" y="28" width="56" height="84" class="s-water"/>
+            <rect x="0" y="112" width="168" height="28" class="s-side"/>
+            <rect x="56" y="28" width="56" height="84" fill="none" stroke="#2f7d3d" stroke-width="4"/>
+            <text x="84" y="76" text-anchor="middle" class="tagf" font-size="22" fill="#2f2010">✓</text>
+          </g>
+          <text x="114" y="182" text-anchor="middle" class="s-fg" font-size="12">บ้านพักล้อมด้วย ถนน · วิหาร · น้ำ · ทางเท้า = 1 แต้ม</text>
+          <!-- right bad example -->
+          <g transform="translate(360 20)">
+            <rect width="168" height="140" class="s-land"/>
+            <rect x="0" y="0" width="168" height="28" class="s-road s-stroke-muted" stroke-width="1"/>
+            <rect x="0" y="28" width="56" height="84" class="b-lib"/>
+            <rect x="56" y="28" width="56" height="84" class="b-mkt"/>
+            <rect x="0" y="112" width="168" height="28" class="s-side"/>
+            <rect x="56" y="28" width="56" height="84" fill="none" stroke="#bb3326" stroke-width="4"/>
+            <text x="140" y="76" text-anchor="middle" class="tagf" font-size="12" fill="#1f3a12">ช่องเขียว</text>
+            <text x="84" y="76" text-anchor="middle" class="tagf" font-size="22" fill="#fff">✗</text>
+          </g>
+          <text x="444" y="182" text-anchor="middle" class="s-fg" font-size="12">ตลาดมีด้านขวาเป็นช่องเขียว = 0 (ห้องสมุดก็ 0 ถ้าซ้ายสุดเป็นทุ่ง)</text>
+        </svg></div>
+        <figcaption>ด้านที่ใช้ล้อมได้: อาคาร ถนน มหาสิ่ง หอคอย ช่องทรัพยากรธรรมชาติ น้ำ ทางเท้า หรือขอบแผนที่ · ไม่นับแนวทแยง</figcaption>
+      </figure>
+      <div class="callout blue"><h3>เสมอกัน <span class="en">Tiebreaker</span></h3><p>คนที่มี<b>มหาสิ่งมากกว่า</b>ชนะ</p></div>
+      <p class="note">แต้มของมหาสิ่งแต่ละใบพิมพ์บนการ์ด คู่มือนี้จึงไม่ได้ระบุทีละใบ · ถ้ากล่องพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง · จดแต้มด้วย <a href="#t-pad">สมุดคะแนน</a></p>
+    </section>
+
+    <!-- MODES -->
+    <section id="modes">
+      <div class="sec-head"><span class="tag">ภาคเสริม</span><h2>เลือกวิธีเล่นมหาสิ่ง</h2></div>
+      <p class="prose">ทั้ง MUNDO และ EUROPA มีมหาสิ่งพร้อม<b>การ์ด 2 แบบ</b>: การ์ดมหาสิ่งแบบปกติ กับการ์ดโหมดพิเศษ ทำให้เล่นได้ 2 วิธี และ<b>วิธีที่ "เอามหาสิ่งไปเพิ่มในกองเฉย ๆ" เป็นกติกาทางการ</b>ของทั้งสองภาค ไม่ใช่กฎบ้าน</p>
+      <div class="types">
+        <div class="type"><h3>เกมหลักล้วน</h3><p>การ์ดมหาสิ่ง 21 ใบ เปิด 3 ใบ เหมาะกับเกมแรก</p></div>
+        <div class="type"><h3>ผสมมหาสิ่งเพิ่ม <span class="en">Normal game</span></h3><p>เอา<b>การ์ดมหาสิ่งปกติ</b> 9 ใบจาก MUNDO และ/หรือ 10 ใบจาก EUROPA สับรวมกับ 21 ใบของเกมหลัก (รวมได้สูงสุด 40 ใบ) แล้วเล่นตามกติกาเดิมทุกอย่าง · มหาสิ่งหลากหลายขึ้น ไม่มีกติกาใหม่ให้จำ</p></div>
+        <div class="type"><h3 style="color:var(--x-a)">โหมด MUNDO <span class="en">MUNDO Mode</span></h3><p>ใช้การ์ด MUNDO ที่มี<b>เป้าหมายโบนัส</b>ท้ายเกม เปิดกองหลัก 2 + กอง MUNDO 2 · ดู <a href="#x-mundo">MUNDO</a></p></div>
+        <div class="type"><h3 style="color:var(--x-b)">โหมด EUROPA <span class="en">EUROPA Mode</span></h3><p>ทุกคนได้การ์ด EUROPA <b>ลับคนละ 2 ใบ</b> สร้างได้คนเดียว แต่ละใบมีพลังพิเศษ · ดู <a href="#x-europa">EUROPA</a></p></div>
+      </div>
+      <div class="callout">
+        <h3>ใช้ทั้งสองโหมดพร้อมกัน <span class="house">กฎบ้าน</span></h3>
+        <p>คู่มือทางการของแต่ละภาคเขียนแยกกัน ไม่ได้บอกวิธีรวมสองโหมด ถ้าอยากลอง: เปิดกองหลัก 2 + กอง MUNDO 2 ตามโหมด MUNDO แล้วแจกการ์ด EUROPA ลับคนละ 2 ใบตามโหมด EUROPA ส่วนกติกาอื่นเหมือนเดิม ตกลงกันก่อนเริ่มเกม</p>
+      </div>
+      <p class="note">ห้ามใช้การ์ดปกติกับการ์ดโหมดพิเศษของมหาสิ่งตัวเดียวกันพร้อมกัน เพราะมีตัวไม้แค่ชุดเดียว</p>
+    </section>
+
+    <!-- MUNDO -->
+    <section id="x-mundo">
+      <div class="xhead" style="--c:var(--x-a)"><span class="tag">ภาคเสริม · MUNDO WONDERS PACK</span><h2>MUNDO มหาสิ่งทั่วโลก</h2><p>มหาสิ่งใหม่ 9 อันจากทั่วโลก ในโหมด MUNDO แต่ละอันได้แต้มพื้นฐานอย่างน้อย 1 และได้โบนัสสูงสุด 3 แต้มถ้าทำเป้าหมายของมันสำเร็จก่อนจบเกม</p><div class="xmeta"><span>มหาสิ่งไม้ 9</span><span>การ์ดมหาสิ่ง 9</span><span>การ์ด MUNDO 9</span><span>แต้มโบนัสท้ายเกม</span></div></div>
+      <ol class="steps">
+        <li><div class="body"><h3>เตรียม <span class="en">Setup</span></h3><p>ใช้การ์ดมหาสิ่ง<b>ของเกมหลักเท่านั้น</b>เป็นกองหนึ่ง และการ์ด MUNDO 9 ใบเป็นอีกกอง เปิด<b>กองละ 2 ใบ</b> วางตัวไม้บนการ์ด รักษาให้เปิดกองละ 2 ใบตลอด · ถ้ากองไหนหมด เปิดอีกกองเพิ่มให้มีให้เลือก 3 ใบ</p></div></li>
+        <li><div class="body"><h3>อ่านการ์ด MUNDO <span class="en">MUNDO Cards</span></h3><p>A = ช่องที่ต้องวาง · B = สิ่งที่ต้องแตะ · C = แต้มที่ได้ทันทีที่สร้าง + แต้มเพิ่มถ้าทำเป้าหมายบนการ์ดได้ตอนจบเกม · สัญลักษณ์ "4 หรือมากกว่า" และเครื่องหมายถูก = ทำเป้าหมายสำเร็จ</p></div></li>
+        <li><div class="body"><h3>แต้ม <span class="en">Scoring</span></h3><p>นับรวมในหมวด <b>3 มหาสิ่ง</b> · ตัวอย่าง: การ์ดให้ 1 แต้มพื้นฐาน + โบนัส 2 แต้มเมื่อทำเป้าหมายได้ = มหาสิ่งใบนี้ให้ 3 แต้ม (ตัวเลขจริงดูบนการ์ด สูงสุดรวมไม่เกิน 1 + 3)</p></div></li>
+      </ol>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>มหาสิ่ง</th><th>เป้าหมายโบนัสตอนจบเกม / ข้อควรรู้ตอนวาง</th></tr></thead>
+          <tbody>
+            <tr><td><b>สฟิงซ์</b><br><span class="en">Great Sphinx</span></td><td>มีมหาสิ่งอื่น (อันไหนก็ได้) อย่างน้อย 1 อันแตะสฟิงซ์</td></tr>
+            <tr><td><b>สโตนเฮนจ์</b><br><span class="en">Stonehenge</span></td><td>ประชากรมาก · กระดานทรัพยากรด้าน A: 10 ขึ้นไป = 2 แต้ม, 12 = 3 แต้ม · ด้าน B: 12 ขึ้นไป = 2 แต้ม, 14 = 3 แต้ม</td></tr>
+            <tr><td><b>หัวยักษ์โอลเมก</b><br><span class="en">Olmec Colossal Heads</span></td><td>มีไทล์อาคารมากระหว่างหัวทั้งสอง · ตอนวางต้องเว้นระยะ 2–6 ช่องระหว่างสองชิ้น</td></tr>
+            <tr><td><b>สวนลอยบาบิโลน</b><br><span class="en">Hanging Gardens of Babylon</span></td><td>ล้อมทุกด้านเหมือนย่านเมือง · ปลายด้านหนึ่งวางบนบกหรือน้ำก็ได้ตามภาพการ์ด</td></tr>
+            <tr><td><b>ประตูแห่งทุกชาติ</b><br><span class="en">Gate of All Nations</span></td><td>ถนนยาวต่อเนื่องที่ลอดกลางมหาสิ่ง · ช่องกลางต้องมีถนน และนับเป็นความยาวถนนด้วย</td></tr>
+            <tr><td><b>เทพรูปปั้นโรดส์</b><br><span class="en">Colossus of Rhodes</span></td><td>มีไทล์อาคารแตะน้ำหลายแผ่น · ใต้จุดกลางมหาสิ่งต้องเป็นช่องน้ำ</td></tr>
+            <tr><td><b>กองทัพทหารดินเผา</b><br><span class="en">Terracotta Army</span></td><td>เติมของอะไรก็ได้ให้เต็ม 5 ช่องระหว่างชิ้นของมหาสิ่ง</td></tr>
+            <tr><td><b>ประตูชัยเคทีซิฟอน</b><br><span class="en">Arch of Ctesiphon</span></td><td>ตั้งโดดเดี่ยว ไม่มีด้านไหนแตะชิ้นอื่น ทรัพยากรธรรมชาติ น้ำ หรือขอบแผนที่ (แนวทแยงไม่นับ)</td></tr>
+            <tr><td><b>ปราสาทฮิเมจิ</b><br><span class="en">Himeji Castle</span></td><td>มีทรัพยากรธรรมชาติแตะส่วนไหนของเมืองก็ได้จำนวนมาก</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">คำว่า "มาก" ในตารางคือเกณฑ์ที่พิมพ์เป็นสัญลักษณ์บนการ์ดแต่ละใบ ให้ดูตัวเลขบนการ์ด · ชื่อไทยของมหาสิ่งแปลเอง อาจไม่ตรงกับคู่มือไทยในกล่อง</p>
+    </section>
+
+    <!-- EUROPA -->
+    <section id="x-europa">
+      <div class="xhead" style="--c:var(--x-b)"><span class="tag">ภาคเสริม · EUROPA WONDERS PACK</span><h2>EUROPA มหาสิ่งยุโรป</h2><p>มหาสิ่งยุโรป 10 อัน ในโหมด EUROPA ทุกคนถือการ์ดลับ 2 ใบที่สร้างได้คนเดียว แต่ละใบมีกติกาการวาง ความสามารถ หรือโบนัสใหม่</p><div class="xmeta"><span>มหาสิ่งไม้ 10</span><span>การ์ดมหาสิ่ง 10</span><span>การ์ด EUROPA 10</span><span>วงแหวนแต้ม 3</span></div></div>
+      <ol class="steps">
+        <li><div class="body"><h3>เตรียม <span class="en">Setup</span></h3><p>เปิดการ์ดมหาสิ่ง<b>ของเกมหลัก</b> 3 ใบตามปกติ แล้ว<b>แจกการ์ด EUROPA คว่ำคนละ 2 ใบ</b> ไม่มีใครรู้ว่าคนอื่นได้อะไร ที่เหลือเก็บกล่อง</p></div></li>
+        <li><div class="body"><h3>สร้าง <span class="en">Construct</span></h3><p>พร้อมเมื่อไร ในตาของคุณ<b>เปิดการ์ด</b>แล้ว<b>จ่ายทองที่เหลือทั้งหมด</b>เหมือนซื้อมหาสิ่งปกติ วางตามเงื่อนไขบนการ์ด · มหาสิ่งอื่นจากกลางโต๊ะก็ยังซื้อได้ตามปกติ</p></div></li>
+        <li><div class="body"><h3>อ่านการ์ด EUROPA <span class="en">EUROPA Cards</span></h3><p>A = ช่องที่ต้องวาง · B = สิ่งที่ต้องแตะ <b>หรือ</b>ชนิดอาคารที่ต้องวาง<b>ทับ</b> · C = โบนัสและ/หรือแต้ม · มหาสิ่งที่วางทับอาคาร <b>ไม่เปลี่ยน</b>พื้นที่หรือการแตะของอาคารนั้น (อาคารยังนับเป็นอาคาร เช่น ตอนนับย่านเมือง)</p></div></li>
+      </ol>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>มหาสิ่ง</th><th>กติกา / ความสามารถ</th><th class="num">แต้ม</th></tr></thead>
+          <tbody>
+            <tr><td><b>อาลัมบรา</b><br><span class="en">Alhambra</span></td><td>ต้องแตะไทล์อาคาร<b>สีเดียวกันอย่างน้อย 2 แผ่น</b> · ชิ้นส่วนนับเป็นถนน วางของต่อได้</td><td class="num">+1</td></tr>
+            <tr><td><b>ประตูชัยฝรั่งเศส</b><br><span class="en">Arc de Triomphe</span></td><td>วางเสร็จหยิบถนนยาว 1 แผ่นหรือถนนสั้น 1 ชุดจากกลางโต๊ะรอบนี้มาวาง<b>ฟรี</b>ทันที (ถ้ายังมี)</td><td class="num">+1</td></tr>
+            <tr><td><b>เรือคาราเวล</b><br><span class="en">Caravel</span></td><td>นับเป็นหอคอย ถนนต่อได้ · <b>ครั้งเดียวต่อเกม</b> เป็นแอ็กชันฟรี ย้ายไปที่อื่นในแหล่งน้ำเดียวกัน ผ่านได้เฉพาะช่องน้ำว่างที่ต่อกัน</td><td class="num">+1</td></tr>
+            <tr><td><b>มหาวิหารเซนต์บาซิล</b><br><span class="en">Saint Basil's Cathedral</span></td><td>วางเสร็จ<b>ยกเลิกเงินกู้</b>ที่มีอยู่ฟรีทันที</td><td class="num">+1</td></tr>
+            <tr><td><b>กังหันลม</b><br><span class="en">Windmills</span></td><td>วาง<b>ทับไทล์ฟาร์ม</b> สองชิ้นต้องติดกันและฐานต้องอยู่บนฟาร์มทั้งหมด</td><td class="num">≤ 3 ตามจำนวนไทล์ที่ทับ</td></tr>
+            <tr><td><b>นอเทรอดาม</b><br><span class="en">Notre-Dame</span></td><td>วาง<b>ทับไทล์วิหาร</b> ฐานต้องอยู่บนวิหารทั้งหมด</td><td class="num">≤ 3 ตามจำนวนไทล์ที่ทับ</td></tr>
+            <tr><td><b>พระราชวังเวสต์มินสเตอร์</b><br><span class="en">Palace of Westminster</span></td><td><b>ครั้งเดียวต่อเกม</b> ย้ายไทล์อาคาร 1 แผ่น และ/หรือ ถนน 1 ชิ้น ในแอ็กชันเดียว · ห้ามย้ายอาคารที่มีมหาสิ่ง EUROPA ทับ · ของที่ย้ายและที่โดนผลต้องถูกกติกาการวาง ยกเว้นเงื่อนไขแตะของมหาสิ่งที่วางไปแล้ว</td><td class="num">+1</td></tr>
+            <tr><td><b>ประตูบรันเดินบวร์ก</b><br><span class="en">Brandenburg Gate</span></td><td>ได้แต้มตาม<b>ทองที่จ่าย</b>ตอนสร้าง ใช้วงแหวนในภาคเสริมแสดงแต้ม</td><td class="num">≤ 3</td></tr>
+            <tr><td><b>หอคอยเบเลง</b><br><span class="en">Belém Tower</span></td><td>ไม่มีแต้ม แต่เพิ่มผลผลิต <b>3</b> ทันที เลือกผสมทรัพยากรได้</td><td class="num">0</td></tr>
+            <tr><td><b>หอเอนปิซา</b><br><span class="en">Tower of Pisa</span></td><td>นับเป็นหอคอย ถนนต่อได้</td><td class="num">+1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">อัตราทองต่อแต้มของ Brandenburg Gate และเกณฑ์จำนวนไทล์ของ Windmills / Notre-Dame พิมพ์อยู่บนการ์ด คู่มือทางการไม่ได้เขียนตัวเลขไว้ <span class="unverified">ยังไม่ยืนยัน</span> ให้ดูบนการ์ด · ถ้ากล่องพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <!-- SOLO -->
+    <section id="solo">
+      <div class="sec-head"><span class="tag">1 คน</span><h2>เล่นคนเดียว <span class="en">Solo Play</span></h2></div>
+      <ol class="steps">
+        <li><div class="body"><h3>เตรียมแบบ 2 คน <span class="en">Setup</span></h3><p>เตรียมเหมือนเล่น 2 คน แต่เปิดการ์ดมหาสิ่ง<b>แค่ 2 ใบ</b> สับการ์ดเล่นคนเดียว 14 ใบคว่ำไว้ · แท่นลำดับตาเก็บกล่องได้</p></div></li>
+        <li><div class="body"><h3>ออโตมาตาเล่นก่อนทุกรอบ <span class="en">Automaton</span></h3><p>ทุกรอบออโตมาตาเล่นตาแรกเสมอ และคุณเล่นตาสุดท้ายเสมอ · ตาออโตมาตา: เปิดการ์ด 1 ใบ ไล่จากส่วนบนสุด <b>ทิ้ง</b>ของที่การ์ดระบุถ้ายังมีขาย ถ้าไม่มีดูส่วนถัดลงไป (ลูกศรซ้าย/ขวาบอกว่าหยิบการ์ดมหาสิ่งใบไหน)</p></div></li>
+        <li><div class="body"><h3>จบรอบพร้อมกัน <span class="en">End of round</span></h3><p>รอบของคุณจบเมื่อไร รอบของออโตมาตาก็จบด้วย</p></div></li>
+        <li><div class="body"><h3>ชนะไหม <span class="en">Winning</span></h3><p>นับแต้มคุณตามปกติ แล้วเทียบกับเป้า · <b>ง่าย:</b> ผลรวมค่าทรัพยากร 3 แถว<b>ของคุณเอง</b> · <b>ยาก:</b> ผลรวมนั้น + แต้มบนการ์ดมหาสิ่งที่ออโตมาตาเก็บไป · แต้มคุณ<b>มากกว่า</b>เป้า = ชนะ</p></div></li>
+      </ol>
+      <p class="note">ตัวอย่าง: ทรัพยากร 9 · 10 · 12 = เป้าแบบง่าย 31 · ออโตมาตาได้การ์ดมหาสิ่งรวม 7 วง = เป้าแบบยาก 38 · ใช้ <a href="#t-calc">ตัวช่วยคิด</a> คำนวณได้ · คู่มือไม่ได้เขียนวิธีใช้โหมด MUNDO/EUROPA กับการเล่นคนเดียว ถ้าจะใช้ให้ผสมมหาสิ่งแบบปกติ</p>
+    </section>
+
+    <!-- ADVANCED -->
+    <section id="advanced">
+      <div class="sec-head"><span class="tag">เล่นแบบขั้นสูง</span><h2>เป้าหมายสาธารณะ <span class="en">Advanced Play · Public Objectives</span></h2></div>
+      <p class="prose">ตอนเตรียมเกม สับการ์ดเป้าหมายสาธารณะ 15 ใบ เปิด <b>3 ใบ</b> วางข้างกระดานหลัก ที่เหลือเก็บกล่อง ตอนจบเกมใครทำได้ดีที่สุดได้แต้มตามการ์ด</p>
+      <div class="formula">
+        <div class="fm end"><small>ที่ 1</small><b>ค่าแรกบนการ์ด</b></div>
+        <div class="fm end"><small>ที่ 2</small><b>ค่าที่สองบนการ์ด</b></div>
+        <div class="fm end"><small>เสมอที่ 1</small><b>(ที่ 1 + ที่ 2) ÷ คนที่เสมอ ปัดขึ้น</b></div>
+        <div class="fm end"><small>เสมอที่ 2</small><b>คนละ 1</b></div>
+      </div>
+      <p class="note">ตัวอย่าง: การ์ดให้ 5 / 2 แต้ม สองคนเสมอที่ 1 → (5 + 2) ÷ 2 = 3.5 ปัดขึ้น = คนละ 4 · ทำเป้าหมายไม่ได้เลยไม่ได้แต้ม</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th class="num">#</th><th>เป้าหมาย (10 แบบ บนการ์ด 15 ใบ)</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td>พื้นที่เขียวใหญ่สุดที่ถูกล้อมด้วยของที่วาง ทรัพยากรธรรมชาติ หรือน้ำ (ขอบแผนที่และทางเท้าไม่นับ)</td></tr>
+            <tr><td class="num">2</td><td>ถนนต่อเนื่องยาวที่สุด (นับจำนวนช่องที่ต่อกัน)</td></tr>
+            <tr><td class="num">3</td><td>มหาสิ่งมากที่สุด</td></tr>
+            <tr><td class="num">4</td><td>ไทล์อาคารที่แตะทรัพยากรธรรมชาติมากที่สุด</td></tr>
+            <tr><td class="num">5</td><td>ไทล์อาคารที่แตะน้ำมากที่สุด</td></tr>
+            <tr><td class="num">6</td><td>ไทล์อาคารชนิดที่การ์ดระบุมากที่สุด</td></tr>
+            <tr><td class="num">7</td><td>ค่าทรัพยากรชนิดที่การ์ดระบุสูงที่สุด</td></tr>
+            <tr><td class="num">8</td><td>ไทล์อาคารชนิดที่ระบุ ที่ติดกันเป็นกลุ่มมากที่สุด</td></tr>
+            <tr><td class="num">9</td><td>ไทล์อาคารที่แตะขอบแผนที่มากที่สุด (ทางเท้าไม่นับ)</td></tr>
+            <tr><td class="num">10</td><td>มีย่านเมืองครบทุกชนิดอาคาร · ทำได้หลายคนแบ่ง 4 แต้มกัน</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="tools">
+      <div class="sec-head"><span class="tag">เครื่องมือ</span><h2>เครื่องมือกลางโต๊ะ</h2></div>
+
+      <div class="tool" id="t-setup">
+        <h3>ตัวช่วยเตรียมเกม</h3>
+        <div><span class="field-l">จำนวนผู้เล่น</span><div class="seg" id="su-n" role="group" aria-label="จำนวนผู้เล่น"></div></div>
+        <div><span class="field-l">มหาสิ่ง</span><div class="seg" id="su-m" role="group" aria-label="วิธีเล่นมหาสิ่ง"></div></div>
+        <label class="chk"><input type="checkbox" id="su-adv"> เล่นแบบขั้นสูง (เป้าหมายสาธารณะ)</label>
+        <div class="out" id="su-out" aria-live="polite"></div>
+      </div>
+
+      <div class="tool" id="t-round">
+        <h3>ตัวนับรอบ + เช็กลิสต์เริ่มรอบใหม่</h3>
+        <div class="rnd">
+          <button type="button" class="btn" id="rd-prev" aria-label="ย้อนรอบ">− ย้อน</button>
+          <b id="rd-n" aria-live="polite">1 / 10</b>
+          <button type="button" class="btn" id="rd-next">เริ่มรอบถัดไป +</button>
+          <button type="button" class="btn" id="rd-reset">เริ่มเกมใหม่</button>
+        </div>
+        <p class="note" id="rd-msg">ก่อนกด "เริ่มรอบถัดไป" ไล่ติ๊กให้ครบ 6 ข้อ</p>
+        <ul class="checklist" id="rd-list"></ul>
+      </div>
+
+      <div class="tool" id="t-calc">
+        <h3>ตัวช่วยคิด: ทรัพยากรต่ำสุด (หมวด 2) และเป้าเล่นคนเดียว</h3>
+        <div class="inrow">
+          <label><span class="field-l">อาหาร</span><input type="number" id="cc-f" min="0" inputmode="numeric" value="0"></label>
+          <label><span class="field-l">เซรามิก</span><input type="number" id="cc-c" min="0" inputmode="numeric" value="0"></label>
+          <label><span class="field-l">เฟือง</span><input type="number" id="cc-g" min="0" inputmode="numeric" value="0"></label>
+          <label><span class="field-l">แต้มการ์ดออโตมาตา</span><input type="number" id="cc-a" min="0" inputmode="numeric" value="0"></label>
+        </div>
+        <div class="result"><b id="cc-min">0</b><span>แต้มหมวด 2 (ค่าต่ำสุด)</span><small id="cc-solo">เล่นคนเดียว · เป้าง่าย 0 · เป้ายาก 0</small></div>
+      </div>
+
+      <div class="tool" id="t-pad">
+        <h3>สมุดคะแนน</h3>
+        <p class="note">ใส่ชื่อผู้เล่นและแต้มแต่ละหมวด ระบบรวมให้เองและไฮไลต์คนนำ เงินกู้ค้างใส่ −2 · เบราว์เซอร์จำไว้ให้จนกว่าจะกดล้าง · เสมอกันให้ดูจำนวนมหาสิ่ง</p>
+        <div class="inrow">
+          <label><span class="field-l">จำนวนผู้เล่น</span><input type="number" id="pad-n" min="1" max="5" value="2"></label>
+          <button type="button" class="btn" id="pad-clear">ล้างสมุด</button>
+        </div>
+        <div class="tbl-wrap pad"><table id="pad"></table></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="sec-head"><span class="tag">จบดราม่า</span><h2>ข้อที่ชอบเถียงกัน</h2></div>
+      <div class="faq">
+        <details open><summary>เอามหาสิ่งจากภาคเสริมไปเพิ่มในกองเฉย ๆ ไม่เล่นกติกาพิเศษ ได้ไหม</summary><p><span class="verdict">ได้ เป็นกติกาทางการ</span> คู่มือ MUNDO และ EUROPA เขียนไว้ทั้งคู่ว่า ถ้าอยากใช้มหาสิ่งใหม่ในเกมปกติ ให้เอา<b>การ์ดมหาสิ่งปกติ</b> (9 และ 10 ใบ) สับรวมกับกองเกมหลักได้เลย ใช้การ์ดแบบปกติ ไม่ใช่การ์ด MUNDO/EUROPA</p></details>
+        <details><summary>เหลือ 1 ทอง ซื้อมหาสิ่งได้ไหม</summary><p><span class="verdict">ได้</span> ราคามหาสิ่งคือ "ทองที่เหลือทั้งหมด" ไม่ได้กำหนดขั้นต่ำ ขอแค่วางได้ครบเงื่อนไขบนการ์ด · กลับกัน ถ้าเหลือ 6 ทองแล้วซื้อมหาสิ่ง ก็ต้องจ่ายทั้ง 6 (มหาสิ่ง EUROPA อย่าง Brandenburg Gate ยิ่งจ่ายมากยิ่งได้แต้มมาก)</p></details>
+        <details><summary>ยังมีทองเหลือ แต่ไม่มีอะไรที่ซื้อแล้ววางได้</summary><p><span class="verdict">จบรอบของคุณ</span> คู่มือเขียนว่าถ้ายังมีทองแต่ซื้ออะไรจากโต๊ะไม่ได้ รอบของคุณจบ ทองที่เหลือไม่สะสมไปรอบหน้า (ทองกลับเป็น 0 ทุกรอบ)</p></details>
+        <details><summary>ซื้อแล้วค่อยวางทีหลังได้ไหม</summary><p><span class="verdict">ไม่ได้</span> ของที่ซื้อต้องวางลงแผนที่ทันทีตามกติกา จึงควรดูให้แน่ก่อนว่ามีที่วาง</p></details>
+        <details><summary>วางอาคารทับทรัพยากรธรรมชาติได้ไหม</summary><p><span class="verdict">ได้</span> นับเป็นช่องบก แต่ช่องที่ถูกทับจะไม่ได้แต้มหมวด 4 ตอนจบเกม</p></details>
+        <details><summary>ถนนสั้นชุดเดียวกัน ต้องวางติดกันไหม</summary><p><span class="verdict">ไม่ต้อง</span> แยกวางคนละที่ได้ ถ้าแต่ละชิ้นแตะถนน ทางเท้า หรือหอคอยตามกติกา</p></details>
+        <details><summary>อาคารแตะอาคารสีอื่นอย่างเดียว ไม่แตะถนน วางได้ไหม</summary><p><span class="verdict">ไม่ได้</span> อาคารต้องแตะถนน หรือแตะอาคาร<b>สีเดียวกัน</b> การแตะสีอื่นไม่ช่วย</p></details>
+        <details><summary>ย่านเมือง: ขอบแผนที่ ทางเท้า น้ำ นับเป็นด้านที่ล้อมไหม</summary><p><span class="verdict">นับ</span> ทุกอย่างนับได้หมดยกเว้น<b>ช่องเขียวว่าง</b> (อาคาร ถนน มหาสิ่ง หอคอย ทรัพยากรธรรมชาติ น้ำ ทางเท้า ขอบแผนที่)</p></details>
+        <details><summary>กู้สองครั้งในเกมเดียว หรือกู้แล้วคืนในรอบเดียวกันได้ไหม</summary><p><span class="verdict">กู้ซ้ำได้หลังคืน แต่ถือได้ทีละแผ่น</span> คู่มือให้คืนได้ "ในรอบถัดไป" และต้องคืนอันเก่าก่อนจึงจะกู้ใหม่ได้</p></details>
+        <details><summary>เกมจบทันทีที่มีคนถึงช่องม่วงของประชากรไหม</summary><p><span class="verdict">ไม่ทันที</span> เล่นรอบนั้นจนทุกคนใช้ทองหมด แล้วจึงนับแต้ม</p></details>
+        <details><summary>ใช้โหมด MUNDO กับ EUROPA พร้อมกันได้ไหม</summary><p><span class="verdict">ทางการไม่ได้เขียนไว้</span> ทำเป็น <span class="house">กฎบ้าน</span> ได้ ดูวิธีใน <a href="#modes">เลือกวิธีเล่นมหาสิ่ง</a> และตกลงกันก่อนเริ่ม</p></details>
+      </div>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section id="glossary">
+      <div class="sec-head"><span class="tag">คำศัพท์</span><h2>ศัพท์</h2></div>
+      <dl class="gl">
+        <dt>ทอง <span class="en">Gold</span></dt><dd>เงินที่ได้ 7 ต่อรอบ (9 ถ้ากู้) นับขึ้นบนแถวทอง ถึงสุดแถว = จบรอบของคุณ</dd>
+        <dt>แอ็กชัน <span class="en">Action</span></dt><dd>ซื้อของ 1 อย่างต่อตา บังคับทำ</dd>
+        <dt>ไทล์อาคาร <span class="en">Building Tile</span></dt><dd>5 ชนิด: ห้องสมุด (B) ฟาร์ม (F) บ้านพัก (H) ตลาด (M) วิหาร (T)</dd>
+        <dt>ถนนยาว / ถนนสั้น <span class="en">Long / Short Road</span></dt><dd>ถนนยาวพลิกเป็นสะพาน <span class="en">Bridge</span> ข้ามน้ำได้ · ถนนสั้นขายเป็นชุด</dd>
+        <dt>ทางเท้า <span class="en">Sidewalk</span></dt><dd>แถบขอบล่างของแผนที่ ถนนแรกต้องแตะ</dd>
+        <dt>หอคอย <span class="en">Tower</span></dt><dd>จุดเริ่มถนนใหม่ ต้องแตะของที่วางแล้ว</dd>
+        <dt>มหาสิ่ง <span class="en">Monument</span></dt><dd>สิ่งก่อสร้างใหญ่ ราคา = ทองที่เหลือทั้งหมด</dd>
+        <dt>ทรัพยากร <span class="en">Resources</span></dt><dd>อาหาร <span class="en">Food</span> · เซรามิก <span class="en">Ceramics</span> · เฟือง <span class="en">Gears</span></dd>
+        <dt>ประชากร <span class="en">Population</span></dt><dd>เพิ่มเมื่อทรัพยากรผ่านสัญลักษณ์คน ใช้นับแต้มและเรียงลำดับตา</dd>
+        <dt>วงแหวน <span class="en">Ring</span></dt><dd>สัญลักษณ์ 1 แต้มบนแถวประชากรและการ์ดมหาสิ่ง</dd>
+        <dt>ทรัพยากรธรรมชาติ <span class="en">Natural Resource</span></dt><dd>ช่องพิเศษบนแผนที่ ปล่อยให้เห็นและแตะเมือง = 1 แต้ม</dd>
+        <dt>ย่านเมือง <span class="en">City District</span></dt><dd>อาคารที่ทุกด้านไม่ติดช่องเขียว</dd>
+        <dt>เงินกู้ <span class="en">Loan</span></dt><dd>+2 ทอง คืน 3 ค้างตอนจบ −2</dd>
+        <dt>แท่นลำดับตา <span class="en">Turn Order Pedestal</span></dt><dd>ซื้อ 1 ทองเพื่อได้เล่นที่ 1 หรือ 2 รอบหน้า</dd>
+        <dt>ออโตมาตา <span class="en">Automaton</span></dt><dd>คู่แข่งจำลองในการเล่นคนเดียว</dd>
+        <dt>เป้าหมายสาธารณะ <span class="en">Public Objective</span></dt><dd>การ์ดแต้มเพิ่มของการเล่นแบบขั้นสูง</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>คู่มือฉบับนี้เรียบเรียงเป็นภาษาไทยจาก<b>คู่มือภาษาอังกฤษทางการของ World Wonders (เกมหลัก rev 1), MUNDO และ EUROPA</b> ออกแบบโดย Zé Mendes ผลิตโดย MeepleBR / Mundus ฉบับอังกฤษโดย Arcane Wonders (กล่องที่ใช้ทำมีคู่มือไทยของ WDG แต่หาไฟล์มาเทียบไม่ได้) ภาพประกอบทั้งหมดวาดใหม่เพื่ออธิบายกติกา ไม่ใช่ภาพจากเกมจริง ถ้าตรงไหนต่างจากคู่มือในกล่องของคุณ ให้ยึดคู่มือในกล่อง</p>
+    <ul>
+      <li><a href="https://www.arcanewonders.com/wp-content/uploads/2023/06/ENGLISH-rule-book-AW-rev-1-web.pdf" target="_blank" rel="noopener">World Wonders Rulebook (English) · Arcane Wonders</a></li>
+      <li><a href="https://www.arcanewonders.com/wp-content/uploads/2024/03/MUNDO-ENGLISH_Rules_AW_web.pdf" target="_blank" rel="noopener">MUNDO Rules (English) · Arcane Wonders / MeepleBR</a></li>
+      <li><a href="https://www.arcanewonders.com/wp-content/uploads/2026/08/Europa-Rulebook_web.pdf" target="_blank" rel="noopener">EUROPA Rulebook · Arcane Wonders</a></li>
+      <li><a href="https://www.arcanewonders.com/product/world-wonders/" target="_blank" rel="noopener">หน้าสินค้า World Wonders · Arcane Wonders</a></li>
+      <li><a href="https://rulespal.com/world-wonders/rulebook" target="_blank" rel="noopener">World Wonders rulebook · rulespal.com</a> (แหล่งรองใช้ตรวจตัวเลข)</li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+/* ---------- ตัวช่วยเตรียมเกม ---------- */
+const SU_KEY='world_wonders-setup-v1';
+const ROADS={1:[1,1],2:[1,1],3:[2,1],4:[2,2],5:[3,2]};
+const MODES=[['base','เกมหลักล้วน'],['mix','ผสมมหาสิ่งทุกภาค'],['mundo','โหมด MUNDO'],['europa','โหมด EUROPA'],['both','MUNDO + EUROPA (กฎบ้าน)']];
+let su=load(SU_KEY)||{};
+su={n:[1,2,3,4,5].includes(su.n)?su.n:3,m:MODES.some(x=>x[0]===su.m)?su.m:'base',adv:!!su.adv};
+const suN=document.getElementById('su-n'),suM=document.getElementById('su-m'),suAdv=document.getElementById('su-adv'),suOut=document.getElementById('su-out');
+suN.innerHTML=[1,2,3,4,5].map(n=>'<button type="button" data-n="'+n+'">'+n+' คน</button>').join('');
+suM.innerHTML=MODES.map(m=>'<button type="button" data-m="'+m[0]+'">'+m[1]+'</button>').join('');
+function suRender(){
+  suN.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.n)===su.n)));
+  suM.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===su.m)));
+  suAdv.checked=su.adv;
+  const n=su.n,solo=n===1,r=ROADS[n],face=solo?2:3,L=[];
+  L.push('<b>กระดาน:</b> '+(n<=3?'กระดานหลักอย่างเดียว':n===4?'กระดานหลัก + ส่วนต่อคนที่ 4 (พร้อมไทล์ของส่วนต่อ)':'กระดานหลัก + ส่วนต่อคนที่ 4 และ 5 (พร้อมไทล์ของส่วนต่อ)'));
+  L.push('<b>ไทล์อาคาร:</b> แยกตามรูปทรง สับ คว่ำตามตำแหน่ง แล้วเปิดแผ่นบนสุดทุกกอง');
+  L.push('<b>ถนนต่อรอบ:</b> ถนนยาว '+r[0]+' แผ่น + ถนนสั้น '+r[1]+' ชุด · หอคอย 1 อัน');
+  L.push(solo?'<b>ลำดับตา:</b> ไม่ใช้แท่นลำดับ ออโตมาตาเล่นก่อน คุณเล่นท้ายทุกรอบ':'<b>ลำดับตา:</b> วางแท่นที่ 1 และ 2 · สุ่มเรียงตัวผู้เล่น ('+n+' สี)');
+  const m=su.m;
+  if(m==='base')L.push('<b>มหาสิ่ง:</b> สับการ์ดเกมหลัก 21 ใบ เปิด '+face+' ใบ วางตัวไม้บนการ์ด');
+  if(m==='mix')L.push('<b>มหาสิ่ง:</b> การ์ดเกมหลัก 21 + การ์ดมหาสิ่งปกติ MUNDO 9 + EUROPA 10 = 40 ใบ สับรวม เปิด '+face+' ใบ (ไม่ใช้การ์ด MUNDO/EUROPA แบบพิเศษ)');
+  if(m==='mundo'||m==='both')L.push('<b>มหาสิ่ง (MUNDO):</b> กองเกมหลัก 21 ใบ เปิด 2 + กองการ์ด MUNDO 9 ใบ เปิด 2 · กองไหนหมด เปิดอีกกองให้ครบ 3');
+  if(m==='europa')L.push('<b>มหาสิ่ง:</b> สับการ์ดเกมหลัก 21 ใบ เปิด '+face+' ใบ');
+  if(m==='europa'||m==='both')L.push('<b>EUROPA:</b> สับการ์ด EUROPA 10 ใบ แจกคว่ำคนละ 2 ใบ (ลับ) ที่เหลือเก็บกล่อง · เตรียมวงแหวนแต้ม 3 อันไว้ใช้กับ Brandenburg Gate');
+  if(solo&&(m==='mundo'||m==='europa'||m==='both'))L.push('<b>หมายเหตุ:</b> คู่มือไม่ได้เขียนวิธีใช้โหมดนี้กับการเล่นคนเดียว แนะนำ "ผสมมหาสิ่งทุกภาค" แทน');
+  if(m==='both')L.push('<span class="house">กฎบ้าน</span> รวมสองโหมดไม่ได้อยู่ในคู่มือทางการ ตกลงกันก่อน');
+  L.push('<b>เงินกู้:</b> วางแผ่นเงินกู้ 5 แผ่นหงายข้างกระดาน');
+  L.push('<b>ผู้เล่นแต่ละคน:</b> แผนที่ + กระดานทรัพยากรด้านเดียวกันทุกคน · ถนนยาว 1 แผ่น (วางฟรีตาแรก ต้องแตะทางเท้า) · ตัวนับทอง ประชากร ทรัพยากร 3 ตัวที่ช่อง 0');
+  if(solo)L.push('<b>เล่นคนเดียว:</b> สับการ์ดเล่นคนเดียว 14 ใบคว่ำไว้ เลือกระดับง่ายหรือยาก');
+  if(su.adv)L.push('<b>ขั้นสูง:</b> สับการ์ดเป้าหมายสาธารณะ 15 ใบ เปิด 3 ใบข้างกระดานหลัก ที่เหลือเก็บกล่อง');
+  suOut.innerHTML='<ul>'+L.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+}
+suN.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;su.n=Number(b.dataset.n);store(SU_KEY,su);suRender();});
+suM.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;su.m=b.dataset.m;store(SU_KEY,su);suRender();});
+suAdv.addEventListener('change',()=>{su.adv=suAdv.checked;store(SU_KEY,su);suRender();});
+suRender();
+
+/* ---------- ตัวนับรอบ ---------- */
+const RD_KEY='world_wonders-round-v1';
+const STEPS=['ทิ้งไทล์อาคารที่ไม่มีใครซื้อ','เปิดไทล์ใหม่ทุกกอง กองละ 1 แผ่น','เติมถนนที่ถูกซื้อตามจำนวนผู้เล่น','เติมหอคอยถ้าถูกซื้อ','จัดลำดับตาใหม่ (แท่น 1/2 → ประชากรน้อย → มหาสิ่งน้อย) แล้วคืนแท่น','ตัวนับทองทุกคนกลับ 0'];
+let rd=load(RD_KEY)||{};
+rd={r:Math.min(10,Math.max(1,Number(rd.r)||1)),c:Array.isArray(rd.c)?rd.c.slice(0,6).map(Boolean):[]};
+const rdN=document.getElementById('rd-n'),rdList=document.getElementById('rd-list'),rdMsg=document.getElementById('rd-msg');
+function rdRender(){
+  rdN.textContent=rd.r+' / 10';
+  rdList.innerHTML=STEPS.map((s,i)=>'<li><label class="chk"><input type="checkbox" data-i="'+i+'"'+(rd.c[i]?' checked':'')+'> '+(i+1)+'. '+esc(s)+'</label></li>').join('');
+  rdMsg.textContent=rd.r===10?'รอบที่ 10 คือรอบสุดท้าย จบรอบนี้แล้วนับแต้ม (หรือจบก่อนถ้ามีคนถึงช่องม่วงของประชากร)':(rd.r===1?'รอบแรก: ทุกคนวางถนนยาวที่แจกไว้ฟรีในตาแรก · จบรอบแล้วไล่ติ๊ก 6 ข้อก่อนกดรอบถัดไป':'จบรอบแล้วไล่ติ๊กให้ครบ 6 ข้อ ก่อนกด "เริ่มรอบถัดไป"');
+}
+rdList.addEventListener('change',e=>{const i=Number(e.target.dataset.i);if(Number.isNaN(i))return;rd.c[i]=e.target.checked;store(RD_KEY,rd);});
+document.getElementById('rd-next').addEventListener('click',()=>{if(rd.r<10){rd.r++;rd.c=[];store(RD_KEY,rd);rdRender();}});
+document.getElementById('rd-prev').addEventListener('click',()=>{if(rd.r>1){rd.r--;rd.c=[];store(RD_KEY,rd);rdRender();}});
+document.getElementById('rd-reset').addEventListener('click',()=>{rd={r:1,c:[]};store(RD_KEY,rd);rdRender();});
+rdRender();
+
+/* ---------- ตัวช่วยคิด ---------- */
+const cc=['cc-f','cc-c','cc-g','cc-a'].map(id=>document.getElementById(id));
+function ccCalc(){
+  const v=cc.map(el=>Math.max(0,Number(el.value)||0));
+  const mn=Math.min(v[0],v[1],v[2]),sum=v[0]+v[1]+v[2];
+  document.getElementById('cc-min').textContent=mn;
+  document.getElementById('cc-solo').textContent='เล่นคนเดียว · เป้าง่าย '+sum+' · เป้ายาก '+(sum+v[3])+' (แต้มคุณต้องมากกว่าเป้า)';
+}
+cc.forEach(el=>el.addEventListener('input',ccCalc));ccCalc();
+
+/* ---------- สมุดคะแนน ---------- */
+const KEY='world_wonders-pad-v1';   /* ห้ามซ้ำกับเล่มอื่น */
+const CATS=['1 ประชากร (วงแหวน)','2 ทรัพยากรต่ำสุด','3 มหาสิ่ง (วงแหวนบนการ์ด)','4 ทรัพยากรธรรมชาติ','5 ย่านเมือง','เป้าหมายสาธารณะ','เงินกู้ค้าง (−2)'];
+const MIN=Number(document.getElementById('pad-n').min)||1, MAX=Number(document.getElementById('pad-n').max)||6;
+let st=load(KEY);
+if(!st||!Array.isArray(st.names)||!Array.isArray(st.v)){st={n:Number(document.getElementById('pad-n').value)||MIN,names:[],v:[]};}
+st.n=Math.min(MAX,Math.max(MIN,Number(st.n)||MIN));
+function save(){store(KEY,st);}
+const padN=document.getElementById('pad-n'), tbl=document.getElementById('pad');
+function val(r,p){return Number((st.v[r]||[])[p])||0;}
+function render(){
+  padN.value=st.n;
+  let h='<thead><tr><th>หมวด</th>';
+  for(let p=0;p<st.n;p++)h+='<th><input type="text" data-name="'+p+'" value="'+esc(st.names[p]||'ผู้เล่น '+(p+1))+'" aria-label="ชื่อผู้เล่น '+(p+1)+'"></th>';
+  h+='</tr></thead><tbody>';
+  CATS.forEach((c,r)=>{
+    h+='<tr><td>'+esc(c)+'</td>';
+    for(let p=0;p<st.n;p++){const v=(st.v[r]||[])[p];h+='<td><input type="number" inputmode="numeric" data-r="'+r+'" data-p="'+p+'" value="'+(v===undefined||v===''?'':esc(v))+'" aria-label="'+esc(c)+' ผู้เล่น '+(p+1)+'"></td>';}
+    h+='</tr>';
+  });
+  h+='</tbody><tfoot><tr><td>รวม</td>';
+  for(let p=0;p<st.n;p++)h+='<td class="num" data-total="'+p+'"></td>';
+  tbl.innerHTML=h+'</tr></tfoot>';
+  totals();
+}
+function totals(){
+  const t=[];for(let p=0;p<st.n;p++){let s=0;CATS.forEach((c,r)=>{s+=val(r,p);});t.push(s);}
+  const best=Math.max.apply(null,t);
+  t.forEach((s,p)=>{const el=tbl.querySelector('[data-total="'+p+'"]');el.textContent=s;el.classList.toggle('win',s===best&&s!==0);});
+}
+tbl.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset.name!==undefined){st.names[Number(el.dataset.name)]=el.value;}
+  else if(el.dataset.r!==undefined){const r=Number(el.dataset.r),p=Number(el.dataset.p);st.v[r]=st.v[r]||[];st.v[r][p]=el.value;totals();}
+  save();
+});
+padN.addEventListener('change',()=>{st.n=Math.min(MAX,Math.max(MIN,Number(padN.value)||MIN));save();render();});
+document.getElementById('pad-clear').addEventListener('click',()=>{st={n:st.n,names:st.names,v:[]};save();render();});
+render();
+})();
+</script>
+</body></html>
