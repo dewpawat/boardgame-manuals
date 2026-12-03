@@ -145,6 +145,8 @@ python tools/check_manual.py --all
   ส่วนรวมโหมด MUNDO กับ EUROPA พร้อมกันเป็นกฎบ้าน · ราคาไทล์อาคารแต่ละกองยังไม่ยืนยัน (เห็นจากภาพในคู่มือแหล่งเดียว)
 - **Who Did It?:** กล่องเป็นฉบับไทยรุ่นเก่าของ Siam Board Games ชื่อ "นี่อึใคร?" (รุ่นหลังชื่อ "อึนี้ของใคร?") 3–6 คน 15 นาที ไม่มีภาคเสริม
   หาคู่มือไทย PDF ไม่ได้ คู่มืออิงคู่มืออังกฤษ Blue Orange (6 ใบต่อคน ไม่ใช่ Print & Play 4 ใบ) · ข้อที่คู่มือไม่ระบุ (ลงพร้อมกัน ลงผิดตัว คนเริ่มรอบถัดไป) เขียนเป็นข้อเสนอ ไม่ใช่กติกาทางการ
+- **UNO + UNO Flip:** รวมเป็นเล่มเดียว `uno.html` (Flip เล่นเหมือน UNO ต่างแค่การ์ดสองด้าน) กล่องเป็น Mattel ภาษาอังกฤษ
+  UNO เป็นฉบับ 108 ใบ (ไม่มี Wild Shuffle Hands / การ์ดเขียนเอง) กล่องหายแล้ว · การ์ดเปิดแรกของ Flip ใบกติกา 2024 กับฉบับ 2019 เขียนต่างกัน
 
 ## รายชื่อคู่มือ
 
@@ -176,5 +178,6 @@ python tools/check_manual.py --all
 | `ticket_to_ride_europe.html` | Ticket to Ride: Europe |
 | `tower_up.html` | Tower Up |
 | `twisted_cryptids.html` | Twisted Cryptids |
+| `uno.html` | UNO + UNO Flip |
 | `who_did_it.html` | Who Did It? (นี่อึใคร?) |
 | `world_wonders.html` | World Wonders + MUNDO + EUROPA |

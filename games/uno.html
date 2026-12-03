@@ -1,0 +1,786 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- web-icons: favicon + ไอคอนหน้าจอโฮม (มาตรฐานทุกหน้า) --><link rel="icon" href="../icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="theme-color" content="#5f3c1f"></head><body>
+<title>UNO + UNO Flip ฉบับไทย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Chakra+Petch:wght@500;600&display=swap">
+<style>
+/* Layout: hero band (สีประจำเกม) + คอลัมน์อ่านพร้อมสารบัญด้านข้างแบบ sticky · เปลี่ยนเฉพาะค่าสีใน :root ให้เข้ากับกล่องเกม */
+:root{
+  --bg:#f6f1ea;
+  --surface:#fffdf9;
+  --surface-2:#efe5d9;
+  --fg:#231a16;
+  --muted:#6e5f55;
+  --line:#e0d2c2;
+  --accent:#c42200;          /* แดง UNO */
+  --accent-strong:#d72600;
+  --accent-soft:#fbe1d6;
+  --blue:#0956bf;
+  --blue-soft:#dde8f7;
+  --green:#2f8410;
+  --green-soft:#e1efd5;
+  --band-1:#5a0c03;          /* hero ไล่สีจาก band-1 → band-2 */
+  --band-2:#c42200;
+  --band-fg:#fff7ea;
+  --gold:#ffd60a;            /* เหลือง UNO */
+  --good:#2f7d3d;
+  --bad:#bb3326;
+  --x-flip:#5b2a91; --x-var:#0d6a7a;
+  --c-r:#d72600; --c-y-text:#a88600; --c-g:#379711; --c-b:#0956bf;
+  --font-display:"Mali","Leelawadee UI","Tahoma",sans-serif;
+  --font-body:"Sarabun","Leelawadee UI","Tahoma",sans-serif;
+  --font-tag:"Chakra Petch","Sarabun","Tahoma",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16100e;--surface:#211815;--surface-2:#2e221d;--fg:#f3e9df;--muted:#bba99a;--line:#40312a;
+    --accent:#ff8a6a;--accent-strong:#ff7452;--accent-soft:#3d1d14;--blue:#8db4f0;--blue-soft:#18243a;
+    --green:#8fcf6a;--green-soft:#1d2a15;--band-1:#2a0602;--band-2:#7a1503;--band-fg:#fff7ea;--gold:#ffd84a;
+    --good:#6fd086;--bad:#ff6f61;--x-flip:#5b2a91;--x-var:#0d6a7a;--c-r:#ff6a4a;--c-y-text:#f2d43a;--c-g:#7bd05a;--c-b:#7fb0ff;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16100e;--surface:#211815;--surface-2:#2e221d;--fg:#f3e9df;--muted:#bba99a;--line:#40312a;
+  --accent:#ff8a6a;--accent-strong:#ff7452;--accent-soft:#3d1d14;--blue:#8db4f0;--blue-soft:#18243a;
+  --green:#8fcf6a;--green-soft:#1d2a15;--band-1:#2a0602;--band-2:#7a1503;--band-fg:#fff7ea;--gold:#ffd84a;
+  --good:#6fd086;--bad:#ff6f61;--x-flip:#5b2a91;--x-var:#0d6a7a;--c-r:#ff6a4a;--c-y-text:#f2d43a;--c-g:#7bd05a;--c-b:#7fb0ff;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+a{color:var(--accent)}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.3;text-wrap:balance;margin:0}
+h2{font-size:1.8rem}
+h3{font-size:1.2rem}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{background:linear-gradient(175deg,var(--band-1) 0%,var(--band-2) 100%);color:var(--band-fg);overflow:hidden}
+.hero .wrap{padding-block:40px 36px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.eyebrow{font-family:var(--font-tag);font-size:.82rem;letter-spacing:.08em;opacity:.85}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.4rem);margin-top:6px}
+.hero h1 span{display:block;font-size:.46em;color:var(--gold);margin-top:4px;font-weight:500}
+.hero .lede{margin-top:14px;font-size:1.06rem;max-width:34em;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 14px;min-width:0}
+.fact b{display:block;font-family:var(--font-tag);font-size:1.3rem;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.fact small{font-size:.84rem;opacity:.85}
+.hero-art svg{width:100%;height:auto;display:block}
+.exp-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.xb{font-family:var(--font-tag);font-size:.76rem;font-weight:600;border-radius:999px;padding:2px 10px;color:#fff;text-decoration:none}
+
+/* layout */
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;padding-block:36px 64px}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;font-size:.92rem;max-height:calc(100vh - 32px);overflow:auto}
+.toc p{font-family:var(--font-tag);color:var(--muted);font-size:.78rem;letter-spacing:.08em;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.toc a{display:flex;gap:8px;align-items:center;padding:3px 10px;border-radius:8px;color:var(--fg);text-decoration:none}
+.toc a:hover,.toc a:focus-visible{background:var(--surface-2)}
+.toc a i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c,var(--muted))}
+.toc .sep{font-family:var(--font-tag);font-size:.72rem;color:var(--muted);letter-spacing:.08em;padding:10px 10px 2px}
+main{min-width:0;display:grid;gap:60px}
+section{display:grid;gap:16px;min-width:0;scroll-margin-top:16px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-head .tag{font-family:var(--font-tag);font-size:.78rem;color:var(--accent);letter-spacing:.08em}
+.prose{max-width:46em;display:grid;gap:12px}
+p.prose{display:block} /* <p> ที่มีตัวหนาข้างใน ห้ามเป็น grid ไม่งั้นข้อความแตกบรรทัด */
+.prose ul,.prose ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.en{font-family:var(--font-body);font-size:.85em;color:var(--muted);font-style:normal}
+
+.callout{background:var(--accent-soft);border-radius:14px;padding:16px 18px;max-width:48em}
+.callout.blue{background:var(--blue-soft)}
+.callout.green{background:var(--green-soft)}
+.callout h3{font-size:1.12rem;margin-bottom:6px}
+.callout ul,.callout ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.note{font-size:.9rem;color:var(--muted);max-width:48em}
+.unverified{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--bad);color:#fff;vertical-align:2px}
+.house{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--blue);color:#fff;vertical-align:2px}
+
+/* score formula chips */
+.formula{display:flex;flex-wrap:wrap;gap:10px;max-width:52em}
+.fm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px;min-width:0;flex:1 1 200px}
+.fm small{font-family:var(--font-tag);font-size:.74rem;letter-spacing:.06em;color:var(--muted)}
+.fm b{font-family:var(--font-tag);font-weight:600;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.fm.zero b{color:var(--bad)}
+.fm.end{background:var(--surface-2)}
+
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;margin:0}
+.figure figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.figure .scroll{overflow-x:auto}
+.figure svg{display:block;width:100%;height:auto}
+.figure svg.wide{min-width:560px}
+
+/* svg tokens: ใช้ class เหล่านี้ใน SVG เพื่อให้สีเปลี่ยนตามโหมดมืด */
+.s-fg{fill:var(--fg)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent-strong)} .s-good{fill:var(--good)} .s-bad{fill:var(--bad)} .s-blue{fill:var(--blue)}
+.s-surface{fill:var(--surface)} .s-surface2{fill:var(--surface-2)}
+.s-stroke-fg{stroke:var(--fg)} .s-stroke-muted{stroke:var(--muted)} .s-stroke-acc{stroke:var(--accent-strong)} .s-stroke-bad{stroke:var(--bad)}
+svg text{font-family:var(--font-body)}
+svg .disp{font-family:var(--font-display);font-weight:600}
+svg .tagf{font-family:var(--font-tag);font-weight:600}
+
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.type{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
+.type h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.08rem}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;counter-reset:s;max-width:52em}
+/* child combinators only: lists nested inside a step stay normal bullet lists */
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;position:relative;padding-bottom:20px}
+.steps>li::before{content:counter(s);font-family:var(--font-tag);font-weight:600;font-size:1.05rem;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--band-1);color:var(--gold);z-index:1}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.steps h3{font-size:1.12rem;margin-top:8px}
+.steps .body{display:grid;gap:6px;min-width:0}
+.steps .body ul{margin:0;padding-left:1.2em;display:grid;gap:4px;list-style:disc}
+.steps .body li{display:list-item;padding:0}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-tag);font-weight:600;background:var(--surface-2);font-size:.88rem;letter-spacing:.02em}
+tr:last-child td{border-bottom:0}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--font-tag);font-weight:600;text-align:center}
+tr.grp td{background:var(--surface-2);font-family:var(--font-display);font-size:1.02rem;padding-block:6px}
+td .zero{color:var(--bad);font-weight:600}
+
+.xhead{border-radius:16px;padding:18px;display:grid;gap:8px;color:#fff;background:var(--c)}
+.xhead h2{color:#fff}
+.xhead p{opacity:.95;max-width:46em}
+.xhead .tag{font-family:var(--font-tag);font-size:.78rem;letter-spacing:.08em;opacity:.9}
+.xmeta{display:flex;flex-wrap:wrap;gap:6px}
+.xmeta span{background:rgba(255,255,255,.16);border-radius:999px;padding:0 10px;font-family:var(--font-tag);font-size:.78rem}
+
+/* tools */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:inherit;font-family:var(--font-tag);font-weight:600;font-size:.9rem;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--band-1);border-color:var(--band-1);color:var(--gold)}
+.field-l{font-family:var(--font-tag);font-size:.78rem;color:var(--muted);letter-spacing:.05em;display:block;margin-bottom:4px}
+.inrow{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.inrow input[type=number]{font:inherit;font-family:var(--font-tag);font-weight:600;width:84px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;text-align:center;font-variant-numeric:tabular-nums}
+.chk{display:flex;align-items:center;gap:8px;font-size:.95rem;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--accent-strong)}
+.result{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--accent-soft);border-radius:12px;padding:12px 16px}
+.result b{font-family:var(--font-tag);font-size:2.4rem;font-weight:600;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums;grid-row:span 2}
+.result span{font-family:var(--font-tag);font-size:.95rem}
+.result small{color:var(--muted);font-size:.86rem}
+.pad input{font:inherit;width:100%;min-width:64px;height:38px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:0 8px}
+.pad input[type=number]{font-family:var(--font-tag);font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.pad td,.pad th{padding:6px 8px}
+.pad tfoot td{font-family:var(--font-tag);font-weight:600;font-size:1.1rem;background:var(--surface-2)}
+.pad .win{color:var(--good)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-width:52em}
+details summary{cursor:pointer;font-family:var(--font-display);font-size:1.05rem;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.faq{display:grid;gap:8px}
+.verdict{font-family:var(--font-tag);font-weight:600;color:var(--good)}
+dl.gl{display:grid;grid-template-columns:minmax(130px,max-content) minmax(0,1fr);gap:8px 18px;margin:0;max-width:52em}
+dl.gl dt{font-family:var(--font-display);font-weight:600}
+dl.gl dd{margin:0}
+
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted);font-size:.9rem}
+footer ul{margin:6px 0 0;padding-left:1.2em}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  .toc{position:static;max-height:none}
+  .toc ol{display:flex;flex-wrap:wrap;gap:6px}
+  .toc .sep{display:none}
+  .toc a{background:var(--surface-2);font-size:.84rem;padding:2px 10px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-art{max-width:400px}
+  dl.gl{grid-template-columns:minmax(0,1fr)}
+  dl.gl dd{margin-bottom:6px}
+}
+/* UNO: ปุ่มการ์ดในเครื่องคิดแต้ม */
+.cardpad{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
+.cardpad .btn{border-radius:10px;display:grid;gap:0;line-height:1.2;padding:6px 4px;font-size:.88rem}
+.cardpad .btn small{font-size:.72rem;color:var(--muted);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:8px}
+.chip{font:inherit;font-family:var(--font-tag);font-size:.8rem;border:0;border-radius:999px;padding:3px 10px;background:var(--surface-2);color:var(--fg);cursor:pointer}
+.tool select{font:inherit;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:0 8px;max-width:200px}
+.inrow input#pad-goal{width:96px}
+section>h3{margin-top:6px}
+</style>
+<!-- shelf-home: ปุ่มกลับชั้นคู่มือ (มาตรฐานทุกเล่ม) -->
+<a class="shelf-home" href="../index.html" aria-label="กลับไปชั้นคู่มือบอร์ดเกม"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="5" height="10" rx="1"/><rect x="9.5" y="9" width="5" height="7" rx="1"/><rect x="16" y="4" width="5" height="12" rx="1" transform="rotate(8 18.5 10)"/><rect x="1" y="17" width="22" height="3" rx="1"/></svg><span>ชั้นคู่มือ</span></a>
+<style>.shelf-home{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:#5f3c1f;color:#f6ecd9;font:600 14px/1 "Chakra Petch","Sarabun","Leelawadee UI","Tahoma",sans-serif;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:transform .15s ease,background .15s ease}.shelf-home svg{width:20px;height:20px;fill:currentColor;flex:none}.shelf-home:hover{background:#7a4f2c;transform:translateY(-2px)}.shelf-home:focus-visible{outline:3px solid #f0c869;outline-offset:3px}body{padding-bottom:72px}@media (prefers-reduced-motion:reduce){.shelf-home{transition:none}.shelf-home:hover{transform:none}}</style>
+<!-- to-top: ปุ่มกลับบนสุด (มาตรฐานทุกเล่ม ลอยเหนือปุ่มชั้นคู่มือ) -->
+<a class="to-top is-hidden" href="#" aria-label="กลับไปบนสุด" title="กลับไปบนสุด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 4.5 12h5v7.5h5V12h5z"/></svg></a>
+<style>.to-top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:50;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#5f3c1f;color:#f6ecd9;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:opacity .2s ease,visibility .2s ease,transform .15s ease,background .15s ease}.to-top svg{width:22px;height:22px;fill:currentColor}.to-top:hover{background:#7a4f2c;transform:translateY(-2px)}.to-top:focus-visible{outline:3px solid #f0c869;outline-offset:3px}.to-top.is-hidden{opacity:0;visibility:hidden;pointer-events:none}@media (prefers-reduced-motion:reduce){.to-top{transition:none}.to-top:hover{transform:none}}</style>
+<script>(function(){var b=document.querySelector(".to-top");if(!b)return;var r=matchMedia("(prefers-reduced-motion: reduce)");function u(){b.classList.toggle("is-hidden",scrollY<400)}addEventListener("scroll",u,{passive:true});u();b.addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:r.matches?"auto":"smooth"})})})();</script>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">คู่มือภาษาไทย · UNO 108 ใบ + UNO Flip · อิงคู่มือทางการ (Mattel)</div>
+      <h1>UNO + UNO Flip<span>อูโน่ · อูโน่ ฟลิป · ลงไพ่ให้สีหรือเลขตรงกัน ใครหมดมือก่อนชนะ</span></h1>
+      <p class="lede">ทุกตาลงไพ่ 1 ใบให้<b>สี เลข หรือสัญลักษณ์</b>ตรงกับใบบนกองทิ้ง ถ้าลงไม่ได้ก็จั่ว เหลือใบเดียวต้องร้อง <b>"UNO!"</b> ใครหมดมือก่อนชนะมือนั้นและได้แต้มจากไพ่ที่ค้างในมือคนอื่น สะสมถึง 500 ชนะเกม เล่มนี้สอน UNO ธรรมดาก่อน แล้วค่อยบอกว่า <b>UNO Flip</b> ต่างตรงไหน (การ์ดสองด้าน พลิกทั้งโต๊ะ) เน้นกติกาที่คนชอบเล่นผิด เช่น การซ้อน +2 และการท้า +4</p>
+      <div class="facts">
+        <div class="fact"><b>2–10</b><small>ผู้เล่น</small></div>
+        <div class="fact"><b>7</b><small>ใบ แจกต่อคน</small></div>
+        <div class="fact"><b>500</b><small>แต้ม ชนะเกม</small></div>
+        <div class="fact"><b>108 / 112</b><small>ใบ (UNO / Flip)</small></div>
+      </div>
+      <div class="exp-badges">
+        <a class="xb" href="#flip" style="background:var(--x-flip)">UNO Flip · การ์ดสองด้าน</a>
+        <a class="xb" href="#variants" style="background:var(--x-var)">กติกาเสริมในใบกติกา</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 250">
+        <ellipse cx="170" cy="236" rx="150" ry="10" fill="rgba(0,0,0,.25)"/>
+        <g stroke="#1b1b1b" stroke-width="2">
+          <g transform="rotate(-24 170 250)"><rect x="70" y="70" width="84" height="126" rx="12" fill="#fff"/><rect x="76" y="76" width="72" height="114" rx="9" fill="#0956bf" stroke="none"/><ellipse cx="112" cy="133" rx="30" ry="42" fill="#fff" stroke="none" transform="rotate(-30 112 133)"/><text x="112" y="150" text-anchor="middle" font-size="46" font-weight="700" fill="#0956bf" stroke="none" font-family="Chakra Petch,sans-serif">7</text></g>
+          <g transform="rotate(-8 170 250)"><rect x="100" y="56" width="84" height="126" rx="12" fill="#fff"/><rect x="106" y="62" width="72" height="114" rx="9" fill="#379711" stroke="none"/><ellipse cx="142" cy="119" rx="30" ry="42" fill="#fff" stroke="none" transform="rotate(-30 142 119)"/><text x="142" y="134" text-anchor="middle" font-size="40" font-weight="700" fill="#379711" stroke="none" font-family="Chakra Petch,sans-serif">+2</text></g>
+          <g transform="rotate(8 170 250)"><rect x="156" y="56" width="84" height="126" rx="12" fill="#fff"/><rect x="162" y="62" width="72" height="114" rx="9" fill="#ecd407" stroke="none"/><ellipse cx="198" cy="119" rx="30" ry="42" fill="#fff" stroke="none" transform="rotate(-30 198 119)"/><text x="198" y="136" text-anchor="middle" font-size="44" font-weight="700" fill="#b38f00" stroke="none" font-family="Chakra Petch,sans-serif">⇄</text></g>
+          <g transform="rotate(24 170 250)"><rect x="186" y="70" width="84" height="126" rx="12" fill="#fff"/><rect x="192" y="76" width="72" height="114" rx="9" fill="#1b1b1b" stroke="none"/><g stroke="none"><path d="M228 133 v-34 a34 34 0 0 1 24 10z" fill="#d72600"/><path d="M228 133 h34 a34 34 0 0 1 -10 24z" fill="#0956bf"/><path d="M228 133 v34 a34 34 0 0 1 -24 -10z" fill="#379711"/><path d="M228 133 h-34 a34 34 0 0 1 10 -24z" fill="#ecd407"/></g><text x="228" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" stroke="none" font-family="Chakra Petch,sans-serif">+4</text></g>
+        </g>
+        <g transform="translate(36 30)"><path d="M0 0 h92 a14 14 0 0 1 14 14 v30 a14 14 0 0 1 -14 14 h-56 l-18 16 v-16 h-18 a14 14 0 0 1 -14 -14 v-30 a14 14 0 0 1 14 -14z" fill="#ffd60a" stroke="#1b1b1b" stroke-width="2"/><text x="46" y="40" text-anchor="middle" font-size="26" font-weight="700" fill="#b81c0c" font-family="Chakra Petch,sans-serif">UNO!</text></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="สารบัญ">
+    <p>สารบัญ</p>
+    <ol>
+      <li><a href="#summary">สรุป 1 นาที</a></li>
+      <li><a href="#box">ในกล่องมีอะไร</a></li>
+      <li><a href="#setup">เตรียมเกม</a></li>
+      <li><a href="#turn">ในตาของคุณ</a></li>
+      <li><a href="#actions">การ์ดแอ็กชัน</a></li>
+      <li><a href="#wild4">ไวลด์ +4 และการท้า</a></li>
+      <li><a href="#uno-call">ร้อง UNO & บทลงโทษ</a></li>
+      <li><a href="#players">2 คน / เล่นคู่</a></li>
+      <li><a href="#end">จบมือ & นับแต้ม</a></li>
+      <li class="sep">อีกกล่อง</li>
+      <li><a href="#flip" style="--c:var(--x-flip)"><i></i>UNO Flip</a></li>
+      <li><a href="#flip-card" style="--c:var(--x-flip)"><i></i>Flip · การ์ดพลิก</a></li>
+      <li><a href="#flip-actions" style="--c:var(--x-flip)"><i></i>Flip · แอ็กชันสองด้าน</a></li>
+      <li><a href="#flip-score" style="--c:var(--x-flip)"><i></i>Flip · แต้ม</a></li>
+      <li><a href="#variants" style="--c:var(--x-var)"><i></i>กติกาเสริมทางการ</a></li>
+      <li class="sep">ใช้ตอนเล่น</li>
+      <li><a href="#tools">คิดแต้ม & สมุดคะแนน</a></li>
+      <li><a href="#faq">ข้อที่ชอบเถียงกัน</a></li>
+      <li><a href="#glossary">ศัพท์</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- SUMMARY -->
+    <section id="summary">
+      <div class="sec-head"><span class="tag">เริ่มที่นี่</span><h2>สรุปทั้งเกมใน 1 นาที</h2></div>
+      <div class="callout">
+        <h3>ในตาของคุณ ทำอย่างใดอย่างหนึ่ง</h3>
+        <ol>
+          <li><b>ลงไพ่ 1 ใบ</b> ที่<b>สีตรง</b> หรือ<b>เลข/สัญลักษณ์ตรง</b>กับใบบนสุดของกองทิ้ง หรือลง<b>ไวลด์</b> (ลงได้เกือบทุกเมื่อ) แล้วเลือกสีต่อ</li>
+          <li><b>จั่ว 1 ใบ</b> ถ้าไม่มีไพ่ลง (หรือไม่อยากลง) ใบที่จั่วมาลงได้ก็ลงทันที ลงไม่ได้ก็จบตา</li>
+          <li>ลงใบรองสุดท้ายแล้วเหลือ 1 ใบ ต้อง<b>ร้อง "UNO!"</b> ลืมแล้วโดนจับได้ จั่ว 2</li>
+        </ol>
+      </div>
+      <div class="formula" aria-label="แต้มของไพ่ที่ค้างในมือคนอื่น">
+        <div class="fm"><small>การ์ดเลข 0–9</small><b>ตามเลขบนการ์ด</b></div>
+        <div class="fm"><small>ข้าม · กลับทิศ · +2</small><b>20 แต้ม</b></div>
+        <div class="fm"><small>ไวลด์ · ไวลด์ +4</small><b>50 แต้ม</b></div>
+        <div class="fm end"><small>ชนะเกม</small><b>คนแรกที่ถึง 500</b></div>
+      </div>
+      <p class="note">คนหมดมือ<b>ได้แต้ม</b>ของไพ่ที่ค้างในมือ<b>ทุกคนรวมกัน</b> · UNO Flip ใช้ค่าแต้มอีกชุด ดู <a href="#flip-score">แต้ม UNO Flip</a></p>
+    </section>
+
+    <!-- BOX -->
+    <section id="box">
+      <div class="sec-head"><span class="tag">อุปกรณ์</span><h2>ในกล่องมีอะไร</h2></div>
+      <p class="prose">กล่อง UNO ที่คู่มือนี้อิงเป็น<b>ฉบับ 108 ใบ</b> (ฉบับใหม่ปี 2015 ขึ้นไปมี 112 ใบ เพิ่มการ์ดสับมือกับการ์ดเปล่าเขียนกติกาเอง ถ้ามีก็แยกออกได้เลย) การ์ดมี 4 สี: <b style="color:var(--c-r)">แดง</b> <b style="color:var(--c-y-text)">เหลือง</b> <b style="color:var(--c-g)">เขียว</b> <b style="color:var(--c-b)">น้ำเงิน</b></p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>การ์ด UNO</th><th class="num">ต่อสี</th><th class="num">รวม</th><th>ทำอะไร</th></tr></thead>
+          <tbody>
+            <tr><td><b>การ์ดเลข 0</b><br><span class="en">Number card 0</span></td><td class="num">1</td><td class="num">4</td><td>ไพ่ธรรมดา แต้ม 0</td></tr>
+            <tr><td><b>การ์ดเลข 1–9</b><br><span class="en">Number cards 1–9</span></td><td class="num">เลขละ 2</td><td class="num">72</td><td>ไพ่ธรรมดา แต้มตามเลข</td></tr>
+            <tr><td><b>ข้าม</b><br><span class="en">Skip</span></td><td class="num">2</td><td class="num">8</td><td>คนถัดไปเสียตา</td></tr>
+            <tr><td><b>กลับทิศ</b><br><span class="en">Reverse</span></td><td class="num">2</td><td class="num">8</td><td>กลับทิศการเล่น</td></tr>
+            <tr><td><b>จั่วสอง (+2)</b><br><span class="en">Draw Two</span></td><td class="num">2</td><td class="num">8</td><td>คนถัดไปจั่ว 2 และเสียตา</td></tr>
+            <tr><td><b>ไวลด์</b><br><span class="en">Wild</span></td><td class="num">–</td><td class="num">4</td><td>ลงได้ทุกเมื่อ เลือกสีต่อ</td></tr>
+            <tr><td><b>ไวลด์จั่วสี่ (+4)</b><br><span class="en">Wild Draw Four</span></td><td class="num">–</td><td class="num">4</td><td>เลือกสี + คนถัดไปจั่ว 4 และเสียตา (มีเงื่อนไขการลง)</td></tr>
+            <tr class="grp"><td colspan="4">รวม 19 การ์ดเลข + 6 การ์ดแอ็กชัน = 25 ใบต่อสี × 4 สี + ไวลด์ 8 ใบ = <b>108 ใบ</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">กล่อง UNO Flip มีการ์ดสองด้าน 112 ใบ ดูตารางที่ <a href="#flip">UNO Flip</a> · ถ้ากล่องของคุณพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <!-- SETUP -->
+    <section id="setup">
+      <div class="sec-head"><span class="tag">ก่อนเริ่ม</span><h2>เตรียมเกม</h2></div>
+      <ol class="steps">
+        <li><div class="body"><h3>เลือกคนแจก <span class="en">Choose a dealer</span></h3><p>ทุกคนจั่วคนละใบ ใครได้<b>เลขสูงสุด</b>เป็นคนแจก (การ์ดแอ็กชันนับเป็น 0)</p></div></li>
+        <li><div class="body"><h3>แจกคนละ 7 ใบ <span class="en">Deal 7 cards</span></h3><p>สับให้ทั่วแล้วแจกคนละ <b>7 ใบ</b> ถือไว้ไม่ให้คนอื่นเห็น</p></div></li>
+        <li><div class="body"><h3>ตั้งกองจั่ว เปิดกองทิ้ง <span class="en">Draw pile &amp; Discard pile</span></h3><p>ไพ่ที่เหลือคว่ำเป็น<b>กองจั่ว</b> เปิดใบบนสุด 1 ใบวางข้าง ๆ เป็น<b>กองทิ้ง</b> ถ้าใบที่เปิดเป็นการ์ดแอ็กชัน ดูตารางด้านล่าง</p></div></li>
+        <li><div class="body"><h3>คนเล่นก่อน <span class="en">First player</span></h3><p>คน<b>ซ้ายมือคนแจก</b>เริ่ม แล้ววนตามเข็มนาฬิกา</p></div></li>
+      </ol>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ใบแรกที่เปิดบนกองทิ้งเป็น…</th><th>ทำอย่างไร (UNO ธรรมดา)</th></tr></thead>
+          <tbody>
+            <tr><td><b>+2</b> <span class="en">Draw Two</span></td><td>คนแรก (ซ้ายมือคนแจก) จั่ว 2 และเสียตา</td></tr>
+            <tr><td><b>ข้าม</b> <span class="en">Skip</span></td><td>คนแรกโดนข้าม คนถัดไปทางซ้ายเริ่มแทน</td></tr>
+            <tr><td><b>กลับทิศ</b> <span class="en">Reverse</span></td><td><b>คนแจกเริ่ม</b> แล้วเล่นไปทางขวา (ทวนเข็ม)</td></tr>
+            <tr><td><b>ไวลด์</b> <span class="en">Wild</span></td><td>คนแรกเป็นคนเลือกสี แล้วลงไพ่ตามสีนั้น</td></tr>
+            <tr><td><b>ไวลด์ +4</b> <span class="en">Wild Draw Four</span></td><td>คืนเข้ากอง แล้วเปิดใบใหม่</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TURN -->
+    <section id="turn">
+      <div class="sec-head"><span class="tag">หัวใจของเกม</span><h2>ในตาของคุณ</h2></div>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" data-fig="match" viewBox="0 0 640 230" role="img" aria-label="ใบบนกองเป็นแดง 7 ลงแดง 2 ได้ ลงน้ำเงิน 7 ได้ ลงไวลด์ได้ เขียว 4 ลงไม่ได้"></svg></div>
+        <figcaption>ใบบนกองเป็น <b>แดง 7</b>: ลงการ์ด<b>สีแดง</b>ใบไหนก็ได้ · ลง<b>เลข 7</b> สีไหนก็ได้ · ลง<b>ไวลด์</b>ได้ · เขียว 4 ไม่ตรงอะไรเลย ลงไม่ได้ · การ์ดแอ็กชันตรงกันด้วยสัญลักษณ์ก็ได้ เช่น +2 แดงต่อด้วย +2 เขียว</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><div class="body"><h3>ลงไพ่ที่ตรงกัน <span class="en">Match by number, colour or symbol</span></h3><p>ลงได้ <b>1 ใบต่อตา</b> ต้องตรงกับใบบนสุดของกองทิ้งอย่างน้อย 1 อย่าง: สี เลข หรือสัญลักษณ์ ถ้าใบบนสุดเป็นไวลด์ ให้ดู<b>สีที่คนลงไวลด์เลือก</b>ไว้</p></div></li>
+        <li><div class="body"><h3>ลงไม่ได้ ต้องจั่ว <span class="en">Draw a card</span></h3>
+          <ul>
+            <li>จั่วจากกองจั่ว <b>1 ใบ</b> ถ้าใบนั้นลงได้ จะลง<b>ทันทีในตานี้</b>ก็ได้</li>
+            <li>ลงไม่ได้ ตาก็จบ ส่งต่อคนถัดไป (ไม่ต้องจั่วจนกว่าจะเจอ)</li>
+          </ul></div></li>
+        <li><div class="body"><h3>มีไพ่ลงได้ แต่ไม่อยากลง <span class="en">Choose not to play</span></h3><p>ทำได้ แต่ต้อง<b>จั่ว 1 ใบ</b> และหลังจั่วแล้วลงได้<b>เฉพาะใบที่เพิ่งจั่ว</b> ห้ามกลับไปลงใบในมือ</p></div></li>
+        <li><div class="body"><h3>เหลือ 1 ใบ ร้อง UNO <span class="en">Call "UNO"</span></h3><p>ลงใบรองสุดท้ายแล้วต้องร้อง <b>"UNO!"</b> ดูรายละเอียดที่ <a href="#uno-call">ร้อง UNO & บทลงโทษ</a> · ลงใบสุดท้ายหมดมือ มือนั้นจบ</p></div></li>
+      </ol>
+      <p class="note">กองจั่วหมดแต่ยังไม่มีใครหมดมือ ให้เก็บกองทิ้ง (เว้นใบบนสุดไว้) มาสับเป็นกองจั่วใหม่แล้วเล่นต่อ</p>
+    </section>
+
+    <!-- ACTION CARDS -->
+    <section id="actions">
+      <div class="sec-head"><span class="tag">การ์ดพิเศษ</span><h2>การ์ดแอ็กชัน <span class="en">Action Cards</span></h2></div>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" data-fig="actions" viewBox="0 0 640 210" role="img" aria-label="การ์ดแอ็กชัน 5 แบบ ข้าม กลับทิศ จั่วสอง ไวลด์ ไวลด์จั่วสี่"></svg></div>
+        <figcaption>การ์ดสีลงได้เมื่อ<b>สีตรง</b>หรือ<b>สัญลักษณ์เดียวกัน</b> · ไวลด์ (การ์ดดำ) ไม่ต้องตรงอะไร</figcaption>
+      </figure>
+      <div class="types">
+        <div class="type"><h3>ข้าม <span class="en">Skip</span></h3><p>คนถัดไป<b>เสียตา</b> ถ้ามี 4 คน A ลงข้าม → B เสียตา → C เล่นต่อ</p></div>
+        <div class="type"><h3>กลับทิศ <span class="en">Reverse</span></h3><p>เปลี่ยนทิศการเล่น จากตามเข็มเป็นทวนเข็ม หรือกลับกัน · <b>เล่น 2 คน</b> กลับทิศเท่ากับข้าม</p></div>
+        <div class="type"><h3>จั่วสอง +2 <span class="en">Draw Two</span></h3><p>คนถัดไป<b>จั่ว 2 ใบและเสียตา</b> ลงต่อ +2 ของตัวเองเพื่อส่งต่อ<b>ไม่ได้</b> (การซ้อนเป็นกติกาเสริม ดู <a href="#variants">Progressive UNO</a>)</p></div>
+        <div class="type"><h3>ไวลด์ <span class="en">Wild</span></h3><p>ลงได้<b>ทุกเมื่อ</b> แม้ในมือจะมีไพ่อื่นที่ลงได้ แล้วประกาศสีที่ใช้ต่อ (เลือกสีเดิมก็ได้)</p></div>
+        <div class="type"><h3>ไวลด์ +4 <span class="en">Wild Draw Four</span></h3><p>เลือกสี + คนถัดไป<b>จั่ว 4 ใบและเสียตา</b> แต่ลงได้เฉพาะเมื่อ<b>ไม่มีไพ่สีตรง</b>กับกองทิ้ง ดูหัวข้อถัดไป</p></div>
+      </div>
+    </section>
+
+    <!-- WILD DRAW FOUR -->
+    <section id="wild4">
+      <div class="sec-head"><span class="tag">ใบที่เถียงกันบ่อยสุด</span><h2>ไวลด์ +4 และการท้า <span class="en">Wild Draw Four &amp; Challenge</span></h2></div>
+      <p class="prose">ไวลด์ +4 ลงได้เมื่อในมือ<b>ไม่มีไพ่สีเดียวกับกองทิ้ง</b>เลย (มีเลขตรงหรือการ์ดแอ็กชันที่ตรงด้วยสัญลักษณ์ ยังลงได้) จะลงแบบ<b>บลัฟ</b>ทั้งที่มีสีตรงก็ได้ แต่ถ้าโดนท้าแล้วจับได้ต้องรับโทษ คนที่ท้าได้มีแค่<b>คนที่ต้องจั่ว 4</b></p>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" data-fig="wd4" viewBox="0 0 640 250" role="img" aria-label="ขั้นตอนการท้าไวลด์ +4 ผิดจริงคนลงจั่ว 4 ไม่ผิดคนท้าจั่ว 6"></svg></div>
+        <figcaption>คนลง +4 ต้องเปิดมือให้<b>คนท้าดูคนเดียว</b> · ไม่ท้าก็จั่ว 4 แล้วเสียตาตามปกติ</figcaption>
+      </figure>
+      <div class="formula">
+        <div class="fm"><small>ไม่ท้า</small><b>คนถัดไปจั่ว 4 + เสียตา</b></div>
+        <div class="fm zero"><small>ท้าแล้ว ลงผิดจริง</small><b>คนลง +4 จั่ว 4 แทน</b></div>
+        <div class="fm zero"><small>ท้าแล้ว ลงถูก</small><b>คนท้าจั่ว 4 + 2 = 6</b></div>
+      </div>
+      <p class="note">ตัวอย่าง: กองทิ้งเป็นน้ำเงิน 5 คุณมี เหลือง 5 กับ +4 → ลง +4 <b>ได้</b> (มีแค่เลขตรง ไม่มีสีน้ำเงิน) · ถ้ามีน้ำเงิน 2 อยู่ด้วย ลง +4 = ลงผิด</p>
+    </section>
+
+    <!-- UNO CALL -->
+    <section id="uno-call">
+      <div class="sec-head"><span class="tag">อย่าลืม!</span><h2>ร้อง UNO และบทลงโทษ <span class="en">Going Out &amp; Penalties</span></h2></div>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" data-fig="uno" viewBox="0 0 640 200" role="img" aria-label="ช่วงเวลาที่จับคนลืมร้อง UNO ได้ เริ่มเมื่อใบรองสุดท้ายแตะกอง จบเมื่อคนถัดไปเริ่มตา"></svg></div>
+        <figcaption>จับได้เฉพาะช่วง<b>แถบสีแดง</b>: ตั้งแต่ใบรองสุดท้ายแตะกองทิ้ง จนถึงคนถัดไป<b>เริ่มตา</b> (จั่วจากกอง หรือหยิบไพ่จากมือมาลง)</figcaption>
+      </figure>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ทำผิด</th><th>โทษ</th><th>หมายเหตุ</th></tr></thead>
+          <tbody>
+            <tr><td><b>ลืมร้อง UNO</b> <span class="en">Failure to say "UNO"</span></td><td>จั่ว <b>2</b></td><td>ร้องทันก่อนมีคนจับ = รอด · พ้นช่วงแล้วจับไม่ได้</td></tr>
+            <tr><td><b>ลงไพ่ผิด</b> <span class="en">Wrong card</span></td><td>เอาไพ่คืน + จั่ว <b>2</b></td><td>ต้องมีคนเห็น แล้วเล่นต่อที่คนถัดไป</td></tr>
+            <tr><td><b>บอกคนอื่นว่าควรลงอะไร</b> <span class="en">Card play suggestions</span></td><td>จั่ว <b>2</b></td><td>เล่นแบบคนละมือ ห้ามช่วยกัน</td></tr>
+            <tr><td><b>ลง +4 ผิดแล้วโดนท้า</b></td><td>จั่ว <b>4</b></td><td>ดู <a href="#wild4">ไวลด์ +4</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PLAYERS -->
+    <section id="players">
+      <div class="sec-head"><span class="tag">ตามจำนวนผู้เล่น</span><h2>เล่น 2 คน และเล่นเป็นคู่ <span class="en">Two-Handed Play &amp; Partners</span></h2></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>เรื่อง</th><th>2 คน</th><th>3–10 คน</th></tr></thead>
+          <tbody>
+            <tr><td><b>กลับทิศ</b> <span class="en">Reverse</span></td><td>เท่ากับ<b>ข้าม</b> คนลงได้ลงต่ออีกใบทันที</td><td>กลับทิศการเล่น</td></tr>
+            <tr><td><b>ข้าม</b> <span class="en">Skip</span></td><td>คนลงได้ลงต่ออีกใบทันที</td><td>คนถัดไปเสียตา</td></tr>
+            <tr><td><b>+2 / +4</b></td><td>อีกคนจั่วเสร็จ ตา<b>กลับมาที่คนลง</b></td><td>คนถัดไปจั่วแล้วเสียตา</td></tr>
+            <tr><td><b>แจก / แต้ม</b></td><td colspan="2">เหมือนกัน คนละ 7 ใบ ถึง 500 ชนะ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout green">
+        <h3>เล่นเป็นคู่ <span class="en">Partners</span> (4 คนขึ้นไป)</h3>
+        <ul>
+          <li>คู่เดียวกันนั่ง<b>ตรงข้าม</b>กัน ใครในคู่หมดมือก่อน มือนั้นจบ</li>
+          <li>คู่ที่ชนะได้แต้มจากไพ่ในมือ<b>ทั้งสองคนของคู่แพ้</b>รวมกัน</li>
+          <li>แบบสลับคู่: 4 คนเล่น 4 มือ เปลี่ยนคู่ทุกมือ จดแต้มเป็นรายคน · 8 คนแยก 2 โต๊ะ</li>
+        </ul>
+      </div>
+      <p class="note">UNO Flip ใช้กติกาเดียวกับ UNO ธรรมดา ใบกติกา Flip ไม่ได้เขียนกติกา 2 คนแยกไว้</p>
+    </section>
+
+    <!-- END -->
+    <section id="end">
+      <div class="sec-head"><span class="tag">ตัดสินผล</span><h2>จบมือ และนับแต้ม <span class="en">Scoring</span></h2></div>
+      <p class="prose">คนแรกที่<b>ลงไพ่หมดมือ</b>ชนะมือนั้น แล้วได้แต้มจาก<b>ไพ่ที่ค้างในมือคนอื่นทุกคนรวมกัน</b> ถ้าใบสุดท้ายที่ลงเป็น +2 หรือ +4 คนถัดไปต้องจั่วก่อน แล้วไพ่ที่จั่วมานับแต้มด้วย สะสมแต้มไปเรื่อย ๆ ใครถึง <b>500</b> ก่อนชนะเกม</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>การ์ดที่ค้างในมือ</th><th>แต้ม</th><th>ตัวอย่าง</th></tr></thead>
+          <tbody>
+            <tr><td><b>การ์ดเลข 0–9</b> <span class="en">Number cards</span></td><td>ตามเลข</td><td>เลข 7 = 7 · เลข 0 = 0</td></tr>
+            <tr><td><b>ข้าม · กลับทิศ · +2</b></td><td>20</td><td>+2 กับข้าม = 40</td></tr>
+            <tr><td><b>ไวลด์ · ไวลด์ +4</b></td><td>50</td><td>ไวลด์ 2 ใบ = 100</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" data-fig="score" viewBox="0 0 640 230" role="img" aria-label="ตัวอย่างนับแต้ม เพื่อนสองคนเหลือไพ่ 77 กับ 32 แต้ม คนหมดมือได้ 109"></svg></div>
+        <figcaption>คุณหมดมือ · เพื่อน A เหลือ 7 + (+2) + ไวลด์ = 7 + 20 + 50 = <b>77</b> · เพื่อน B เหลือ 3 + 9 + ข้าม = 3 + 9 + 20 = <b>32</b> → คุณได้ <b>109 แต้ม</b></figcaption>
+      </figure>
+      <div class="callout blue"><h3>อีกวิธีนับ (ในใบกติกาเหมือนกัน) <span class="en">Alternate scoring</span></h3><p>แต่ละคนจด<b>แต้มที่ค้างมือตัวเอง</b>ทุกมือ พอมีคนถึง 500 เกมจบ <b>คนแต้มน้อยสุดชนะ</b> · หรือเล่นแบบ <b>Challenge UNO</b>: ใครถึงแต้มที่ตกลง (เช่น 500) ตกรอบ เหลือ 2 คนเล่นตัวต่อตัวจนรู้ผล</p></div>
+      <p class="note">ใบกติกาไม่ได้เขียนวิธีตัดสินถ้าแต้มเท่ากัน · ไม่อยากนับแต้ม เล่นมือเดียวใครหมดก่อนชนะก็ได้ · ถ้ากล่องพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <!-- UNO FLIP -->
+    <section id="flip">
+      <div class="xhead" style="--c:var(--x-flip)"><span class="tag">อีกกล่อง · UNO FLIP (2019)</span><h2>UNO Flip</h2><p>เล่นเหมือน UNO ทุกอย่าง แต่การ์ดมี<b>สองด้าน</b> เริ่มที่<b>ด้านสว่าง</b> พอมีคนลงการ์ด <b>Flip</b> ทุกอย่างบนโต๊ะพลิกไปเล่น<b>ด้านมืด</b>ที่โทษหนักกว่ามาก จนกว่าจะมีคนลง Flip อีกใบ</p><div class="xmeta"><span>112 ใบ สองด้าน</span><span>ไม่มีเลข 0</span><span>แต้มต่างจาก UNO</span></div></div>
+      <p class="prose">ใบกติกาฉบับปี 2019 เรียกสองด้านว่า <b>Light / Dark</b> ฉบับพิมพ์ใหม่ (2024) เรียก <b>Mild / Wild</b> เป็นเกมเดียวกัน</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ด้านสว่าง <span class="en">Light / Mild</span></th><th class="num">จำนวน</th><th>ด้านมืด <span class="en">Dark / Wild</span></th><th class="num">จำนวน</th></tr></thead>
+          <tbody>
+            <tr class="grp"><td colspan="2">สี: แดง · เหลือง · เขียว · น้ำเงิน</td><td colspan="2">สี: ชมพู · ส้ม · เขียวอมฟ้า (teal) · ม่วง</td></tr>
+            <tr><td>การ์ดเลข 1–9 (เลขละ 2 ต่อสี)</td><td class="num">72</td><td>การ์ดเลข 1–9 (เลขละ 2 ต่อสี)</td><td class="num">72</td></tr>
+            <tr><td><b>จั่วหนึ่ง</b> <span class="en">Draw One</span></td><td class="num">8</td><td><b>จั่วห้า</b> <span class="en">Draw Five</span></td><td class="num">8</td></tr>
+            <tr><td><b>ข้าม</b> <span class="en">Skip</span></td><td class="num">8</td><td><b>ข้ามทุกคน</b> <span class="en">Skip Everyone</span></td><td class="num">8</td></tr>
+            <tr><td><b>กลับทิศ</b> <span class="en">Reverse</span></td><td class="num">8</td><td><b>กลับทิศ</b> <span class="en">Reverse</span></td><td class="num">8</td></tr>
+            <tr><td><b>พลิก</b> <span class="en">Flip</span></td><td class="num">8</td><td><b>พลิก</b> <span class="en">Flip</span></td><td class="num">8</td></tr>
+            <tr><td><b>ไวลด์</b> <span class="en">Wild</span></td><td class="num">4</td><td><b>ไวลด์</b> <span class="en">Wild</span></td><td class="num">4</td></tr>
+            <tr><td><b>ไวลด์จั่วสอง</b> <span class="en">Wild Draw Two</span></td><td class="num">4</td><td><b>ไวลด์จั่วจนเจอสี</b> <span class="en">Wild Draw Color</span></td><td class="num">4</td></tr>
+            <tr class="grp"><td>รวมด้านสว่าง</td><td class="num">112</td><td>รวมด้านมืด</td><td class="num">112</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">ใบกติกาฉบับพิมพ์ใหม่บอกว่าการ์ดมีสัญลักษณ์ช่วยคนตาบอดสีด้วย (กล่องรุ่นแรกอาจไม่มี) · จำนวนต่อชนิดตรวจจากแหล่งรองและผลรวม 112 ใบของใบกติกา Mattel (ใบกติกาไม่ได้แจกแจงเอง)</p>
+
+      <h3>ต่างจาก UNO ธรรมดาตรงไหน</h3>
+      <ol class="steps">
+        <li><div class="body"><h3>เตรียม: ทุกใบหันด้านเดียวกัน <span class="en">Set Up</span></h3><p>ก่อนสับ เช็กว่าการ์ด<b>ด้านสว่างหันทางเดียวกันทุกใบ</b> แจกคนละ 7 ใบ <b>ถือด้านสว่างเข้าหาตัว</b> (คนอื่นเห็นด้านมืดของไพ่คุณ!) กองจั่ววางด้านสว่างคว่ำ (ด้านมืดหงายขึ้น) เปิดใบแรกเป็นกองทิ้งด้านสว่าง</p></div></li>
+        <li><div class="body"><h3>จั่วไพ่เข้ามือ ต้องหันด้านให้ถูก</h3><p>ไพ่ที่จั่วเข้ามา หันด้านที่กำลังเล่นเข้าหาตัวเหมือนใบอื่นในมือเสมอ</p></div></li>
+        <li><div class="body"><h3>ใบแรกเป็นการ์ดแอ็กชัน <span class="unverified">ยังไม่ยืนยัน</span></h3><p>ใบกติกาฉบับพิมพ์ 2024 เขียนว่า<b>ไม่ต้องสนใจ ให้เปิดใบถัดไป</b> แต่คู่มือฉบับ 2019 ที่แหล่งรองอ้าง ให้ทำผลแบบ UNO ธรรมดา ให้ดูใบกติกาในกล่องของคุณ</p></div></li>
+        <li><div class="body"><h3>เล่นตาตัวเอง <span class="en">Let's Play!</span></h3><p>เหมือน UNO: ลงไพ่สี/เลข/สัญลักษณ์ตรง หรือจั่ว 1 ใบ (ลงได้ก็ลงทันที) · มีไพ่ลงได้แต่เลือกจั่วก็ได้ · เหลือ 1 ใบร้อง UNO ลืมแล้วโดนจับ จั่ว 2</p></div></li>
+      </ol>
+    </section>
+
+    <section id="flip-card">
+      <div class="sec-head"><span class="tag">UNO Flip</span><h2>การ์ดพลิก <span class="en">Flip Card</span></h2></div>
+      <p class="prose">การ์ด Flip ลงได้เมื่อ<b>สีตรง</b>หรือลงทับการ์ด Flip ใบอื่น พอลงแล้วพลิก <b>3 อย่างตามลำดับ</b>:</p>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" data-fig="flip" viewBox="0 0 640 240" role="img" aria-label="ลงการ์ดพลิกแล้วพลิกกองทิ้ง กองจั่ว และไพ่ในมือทุกคน"></svg></div>
+        <figcaption>พลิกกองทิ้งทั้งกอง (ใบ Flip ที่เพิ่งลงจะไปอยู่ล่างสุด) → พลิกกองจั่ว → ทุกคนกลับไพ่ในมือ · ใบบนกองทิ้งใบใหม่<b>ไม่ต้องทำผล</b> แต่ถ้าเป็นไวลด์ <b>คนลง Flip เลือกสี</b></figcaption>
+      </figure>
+      <div class="callout"><h3>ด้านไหนเล่นอยู่ ใช้การ์ดด้านนั้นทั้งหมด</h3><p>เล่นด้านมืดอยู่ ก็ลงไพ่ด้วยหน้าด้านมืด จั่วเข้ามือด้วยด้านมืดหันเข้าหาตัว จนกว่าจะมีคนลง Flip ด้านมืดพลิกกลับ · ตอนนับแต้มใช้ด้านที่เล่นอยู่ตอนจบมือ</p></div>
+    </section>
+
+    <section id="flip-actions">
+      <div class="sec-head"><span class="tag">UNO Flip</span><h2>การ์ดแอ็กชันสองด้าน</h2></div>
+      <div class="types">
+        <div class="type"><h3>จั่วหนึ่ง <span class="en">Draw One</span> · สว่าง</h3><p>คนถัดไปจั่ว 1 และเสียตา</p></div>
+        <div class="type"><h3>จั่วห้า <span class="en">Draw Five</span> · มืด</h3><p>คนถัดไป<b>จั่ว 5</b> และเสียตา</p></div>
+        <div class="type"><h3>ข้าม <span class="en">Skip</span> · สว่าง</h3><p>คนถัดไปเสียตา</p></div>
+        <div class="type"><h3>ข้ามทุกคน <span class="en">Skip Everyone</span> · มืด</h3><p><b>ทุกคนเสียตา</b> ตากลับมาที่คนลง ได้ลงอีกใบทันที</p></div>
+        <div class="type"><h3>กลับทิศ · ไวลด์ · พลิก <span class="en">Reverse · Wild · Flip</span></h3><p>ทำงานเหมือนกันทั้งสองด้าน</p></div>
+        <div class="type"><h3>ไวลด์จั่วสอง <span class="en">Wild Draw Two</span> · สว่าง</h3><p>เลือกสี + คนถัดไป<b>จั่ว 2</b> และเสียตา · ลงได้เมื่อไม่มีไพ่สีตรงกองทิ้ง (<b>ไวลด์ในมือนับว่าตรง</b>)</p></div>
+        <div class="type"><h3>ไวลด์จั่วจนเจอสี <span class="en">Wild Draw Color</span> · มืด</h3><p>เลือกสี + คนถัดไป<b>จั่วไปเรื่อย ๆ จนได้สีที่เลือก</b> (กี่ใบก็ต้องจั่ว) แล้วเสียตา · เงื่อนไขการลงเหมือนไวลด์จั่วสอง</p></div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ท้าการลงไวลด์</th><th>ลงถูก (ไม่มีสีตรงจริง)</th><th>ลงผิด (มีสีตรง)</th></tr></thead>
+          <tbody>
+            <tr><td><b>ไวลด์จั่วสอง</b> <span class="en">Wild Draw Two</span></td><td>คนท้า<b>จั่ว 4</b> (แทน 2) และเสียตา</td><td>คนลง<b>จั่ว 2</b> คนท้าไม่ต้องจั่ว</td></tr>
+            <tr><td><b>ไวลด์จั่วจนเจอสี</b> <span class="en">Wild Draw Color</span></td><td>คนท้าจั่วจนเจอสี <b>+ อีก 2 ใบ</b></td><td>คนลงจั่วจนเจอสีเอง</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">ไม่ว่าผลท้าเป็นอย่างไร สีที่คนลงไวลด์เลือกไว้ยังใช้ต่อ · ห้ามซ้อนจั่วหนึ่ง/จั่วห้าส่งต่อเหมือน UNO ธรรมดา</p>
+    </section>
+
+    <section id="flip-score">
+      <div class="sec-head"><span class="tag">UNO Flip</span><h2>แต้ม UNO Flip <span class="en">Keeping Score</span></h2></div>
+      <p class="prose">คนหมดมือได้แต้มจากไพ่ในมือคนอื่น <b>นับด้านที่เล่นอยู่ตอนจบมือ</b> สะสมถึง 500 ชนะ (ใบกติกาฉบับใหม่ให้เป็นวิธีเสริม จะเล่นมือเดียวใครหมดก่อนชนะก็ได้)</p>
+      <div class="formula">
+        <div class="fm"><small>การ์ดเลข 1–9</small><b>ตามเลข</b></div>
+        <div class="fm"><small>จั่วหนึ่ง</small><b>10</b></div>
+        <div class="fm"><small>จั่วห้า · ข้าม · กลับทิศ · พลิก</small><b>20</b></div>
+        <div class="fm"><small>ข้ามทุกคน</small><b>30</b></div>
+        <div class="fm"><small>ไวลด์</small><b>40</b></div>
+        <div class="fm"><small>ไวลด์จั่วสอง</small><b>50</b></div>
+        <div class="fm"><small>ไวลด์จั่วจนเจอสี</small><b>60</b></div>
+      </div>
+      <p class="note">ตัวอย่าง: มือจบที่<b>ด้านมืด</b> เพื่อนเหลือ ข้ามทุกคน + จั่วห้า + เลข 6 = 30 + 20 + 6 = <b>56</b> อีกคนเหลือไวลด์จั่วจนเจอสี = <b>60</b> → คุณได้ <b>116</b> · ถ้ากล่องพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <!-- VARIANTS -->
+    <section id="variants">
+      <div class="xhead" style="--c:var(--x-var)"><span class="tag">ไม่บังคับ · HOUSE RULES ในใบกติกา Mattel</span><h2>กติกาเสริมทางการ</h2><p>ใบกติกา UNO พิมพ์ "กฎบ้าน" ให้ลองไว้ 3 แบบ ตกลงกันก่อนเริ่มว่าจะใช้แบบไหน ผสมหลายแบบก็ได้</p><div class="xmeta"><span>Progressive</span><span>Seven-O</span><span>Jump-In</span></div></div>
+      <div class="types">
+        <div class="type"><h3>ซ้อนการ์ดจั่ว <span class="en">Progressive UNO</span></h3><p>โดน +2 แล้วลง +2 ต่อได้ คนถัดไปจั่ว 4 · +4 ต่อ +4 ได้ จั่ว 8 · ซ้อนต่อไปเรื่อย ๆ คนที่ไม่มีจั่วทั้งหมด (4 คนซ้อน +2 → คนที่ 5 จั่ว 8) · ลงได้ตาละใบ · คนลง +4 ใบสุดท้ายเลือกสี</p></div>
+        <div class="type"><h3>เจ็ดศูนย์ <span class="en">Seven-O UNO</span></h3><p>ลง <b>0</b>: ทุกคนส่งไพ่ทั้งมือให้คนถัดไปตามทิศการเล่น · ลง <b>7</b>: คนลงเลือกแลกไพ่ทั้งมือกับใครก็ได้ 1 คน</p></div>
+        <div class="type"><h3>แทรกตา <span class="en">Jump-In UNO</span></h3><p>มีไพ่<b>เหมือนเป๊ะ</b> (สีและเลขเดียวกัน) กับใบบนกอง ลงแทรกได้ทันทีแม้ไม่ใช่ตาตัวเอง แล้วเล่นต่อจากคนที่แทรก · มีคู่เหมือนกัน 2 ใบต้องลงทีละใบ · แทรกด้วยข้าม/กลับทิศ/+2/+4 ใบที่สองยกเลิกผลใบแรก</p></div>
+      </div>
+      <p class="note">การซ้อน +2 / +4 ที่หลายบ้านเล่นจนชิน คือแบบ Progressive นี่เอง ไม่ใช่กติกาหลัก</p>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="tools">
+      <div class="sec-head"><span class="tag">เครื่องมือ</span><h2>เครื่องคิดแต้ม และสมุดคะแนน</h2></div>
+      <p class="prose">จบมือแล้วกดการ์ดที่ค้างในมือคนอื่นทีละใบ ระบบรวมแต้มให้ แล้วกดบันทึกเข้าสมุดคะแนนของคนที่หมดมือ เบราว์เซอร์จำสมุดไว้ให้จนกว่าจะกดล้าง</p>
+      <div class="tool" id="calc">
+        <div><span class="field-l">เล่นเกมไหน / จบมือที่ด้านไหน</span>
+          <div class="seg" id="calc-mode">
+            <button type="button" data-mode="uno" aria-pressed="true">UNO</button>
+            <button type="button" data-mode="fl" aria-pressed="false">Flip · ด้านสว่าง</button>
+            <button type="button" data-mode="fd" aria-pressed="false">Flip · ด้านมืด</button>
+          </div>
+        </div>
+        <div><span class="field-l">กดการ์ดที่ค้างในมือคนอื่น (กดซ้ำได้)</span><div class="cardpad" id="calc-keys"></div></div>
+        <div class="result"><b id="calc-total">0</b><span id="calc-count">ยังไม่มีการ์ด</span><small>กดชิปด้านล่างเพื่อลบทีละใบ</small></div>
+        <div class="chips" id="calc-list"></div>
+        <div class="inrow">
+          <label><span class="field-l">บันทึกให้คนหมดมือ</span><select id="calc-who"></select></label>
+          <button type="button" class="btn" id="calc-add">บันทึกเข้าสมุด</button>
+          <button type="button" class="btn" id="calc-clear">ล้างมือนี้</button>
+        </div>
+      </div>
+      <div class="tool">
+        <div class="inrow">
+          <label><span class="field-l">จำนวนผู้เล่น</span><input type="number" id="pad-n" min="2" max="10" value="4"></label>
+          <label><span class="field-l">เป้าหมาย</span><input type="number" id="pad-goal" min="50" max="2000" step="50" value="500"></label>
+          <button type="button" class="btn" id="pad-row">เพิ่มมือ</button>
+          <button type="button" class="btn" id="pad-clear">ล้างสมุด</button>
+        </div>
+        <div class="tbl-wrap pad"><table id="pad"></table></div>
+        <p class="note" id="pad-msg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="sec-head"><span class="tag">จบดราม่า</span><h2>ข้อที่ชอบเถียงกัน</h2></div>
+      <div class="faq">
+        <details open><summary>โดน +2 แล้วลง +2 ซ้อนส่งต่อได้ไหม</summary><p><span class="verdict">ไม่ได้ (กติกาหลัก)</span> คนถัดไปต้องจั่ว 2 และเสียตาเลย การซ้อนเป็นกติกาเสริม <a href="#variants">Progressive UNO</a> ใช้ได้ถ้าตกลงกันก่อนเริ่ม · +4 ก็เหมือนกัน</p></details>
+        <details><summary>จั่วมาแล้วลงใบนั้นได้เลยไหม</summary><p><span class="verdict">ได้</span> ใบที่จั่วมาลงได้ จะลงในตานั้นทันทีก็ได้ แต่ลงได้แค่ใบที่จั่ว ห้ามเปลี่ยนไปลงใบอื่นในมือ</p></details>
+        <details><summary>ไม่มีไพ่ลง ต้องจั่วจนกว่าจะเจอใบที่ลงได้ไหม</summary><p><span class="verdict">ไม่ต้อง</span> จั่ว 1 ใบ ลงไม่ได้ก็จบตา (ยกเว้นโดนไวลด์จั่วจนเจอสีใน UNO Flip)</p></details>
+        <details><summary>มีไพ่ลงได้ แต่อยากจั่วแทน ได้ไหม</summary><p><span class="verdict">ได้</span> ทั้ง UNO และ UNO Flip ต้องจั่ว 1 ใบ แล้วลงได้เฉพาะใบที่จั่วมาถ้ามันตรง</p></details>
+        <details><summary>มีเลขตรงแต่สีไม่ตรง ลง +4 ได้ไหม</summary><p><span class="verdict">ได้</span> ห้ามเฉพาะตอนมี<b>สีเดียวกับกองทิ้ง</b> มีเลขตรงหรือการ์ดแอ็กชันสัญลักษณ์ตรงยังลง +4 ได้ถูกกติกา</p></details>
+        <details><summary>ไวลด์ธรรมดาลงตอนมีไพ่อื่นที่ลงได้ ผิดไหม</summary><p><span class="verdict">ไม่ผิด</span> ไวลด์ธรรมดาลงได้ทุกเมื่อ เงื่อนไข "ห้ามมีสีตรง" มีแค่ไวลด์ +4 (และไวลด์จั่วสอง/จั่วจนเจอสีใน Flip)</p></details>
+        <details><summary>ลืมร้อง UNO แล้วมาจับทีหลัง ยังโดนไหม</summary><p><span class="verdict">ไม่โดน ถ้าคนถัดไปเริ่มตาแล้ว</span> ต้องจับให้ทันก่อนคนถัดไปจั่วหรือหยิบไพ่มาลง และถ้าคนลืมร้องขึ้นมาเองก่อนโดนจับ ก็รอด</p></details>
+        <details><summary>จบมือด้วยการ์ดแอ็กชันได้ไหม</summary><p><span class="verdict">ได้</span> ถ้าใบสุดท้ายเป็น +2 หรือ +4 คนถัดไปต้องจั่วตามจริง แล้วไพ่ที่จั่วมานับแต้มให้คนชนะด้วย</p></details>
+        <details><summary>เล่น 2 คน ลงกลับทิศแล้วเกิดอะไร</summary><p><span class="verdict">เท่ากับข้าม</span> อีกคนเสียตา คุณลงต่อได้อีกใบทันที · Skip Everyone ใน Flip ก็ได้ผลแบบเดียวกัน</p></details>
+        <details><summary>UNO Flip: ลง Flip เป็นใบสุดท้าย นับแต้มด้านไหน</summary><p><span class="verdict">ใบกติกาไม่ได้เขียน <span class="unverified">ยังไม่ยืนยัน</span></span> ใบกติกาบอกแค่ให้นับ "ด้านที่เกมจบ" ถ้าพลิกทั้งโต๊ะก่อนนับ ด้านที่เล่นอยู่จะเป็นอีกด้าน ตกลงกันให้ชัดก่อนเริ่มเกม</p></details>
+        <details><summary>UNO Flip: พลิกแล้วใบบนกองเป็นจั่วห้า คนถัดไปต้องจั่วไหม</summary><p><span class="verdict">ไม่ต้อง</span> ใบที่โผล่มาหลังพลิกไม่ต้องทำผล (ข้าม จั่ว กลับทิศ พลิก) แต่ถ้าเป็นไวลด์ คนลง Flip เป็นคนเลือกสี</p></details>
+      </div>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section id="glossary">
+      <div class="sec-head"><span class="tag">คำศัพท์</span><h2>ศัพท์</h2></div>
+      <dl class="gl">
+        <dt>กองจั่ว <span class="en">Draw pile</span></dt><dd>ไพ่คว่ำกลางโต๊ะ จั่วจากกองนี้</dd>
+        <dt>กองทิ้ง <span class="en">Discard pile</span></dt><dd>ไพ่หงายที่ทุกคนลงทับ ใบบนสุดคือใบที่ต้องลงให้ตรง</dd>
+        <dt>มือ <span class="en">Hand</span></dt><dd>ไพ่ที่ถืออยู่ หรือหนึ่งเกมย่อยตั้งแต่แจกจนมีคนหมดมือ</dd>
+        <dt>การ์ดแอ็กชัน <span class="en">Action card</span></dt><dd>การ์ดที่มีผลพิเศษ เช่น ข้าม กลับทิศ +2</dd>
+        <dt>ไวลด์ <span class="en">Wild</span></dt><dd>การ์ดดำ ลงได้ทุกเมื่อ คนลงเลือกสีต่อ</dd>
+        <dt>ร้อง UNO <span class="en">Call "UNO"</span></dt><dd>ประกาศตอนเหลือไพ่ 1 ใบ (UNO แปลว่า "หนึ่ง")</dd>
+        <dt>ท้า <span class="en">Challenge</span></dt><dd>ขอดูมือคนที่ลงไวลด์ +4 (หรือไวลด์จั่วใน Flip) ว่าลงถูกกติกาไหม</dd>
+        <dt>ด้านสว่าง / ด้านมืด <span class="en">Light (Mild) / Dark (Wild) side</span></dt><dd>สองหน้าของการ์ด UNO Flip เริ่มที่ด้านสว่างเสมอ</dd>
+        <dt>พลิก <span class="en">Flip</span></dt><dd>การ์ดที่ทำให้พลิกกองทิ้ง กองจั่ว และไพ่ในมือทุกคนไปอีกด้าน</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>คู่มือฉบับนี้เรียบเรียงเป็นภาษาไทยจาก<b>ใบกติกา UNO (108 ใบ) และใบกติกา UNO FLIP (GDR44) ของ Mattel ภาษาอังกฤษ</b> ตรวจตัวเลขกับแหล่งรองด้านล่าง ภาพประกอบทั้งหมดวาดใหม่เพื่ออธิบายกติกา ไม่ใช่ภาพจากเกมจริง เวลาเล่นประมาณ 30 นาทีมาจากข้อมูล BGG <span class="unverified">ยังไม่ยืนยัน</span> ไม่ได้พิมพ์ในใบกติกา ถ้าตรงไหนต่างจากคู่มือในกล่องของคุณ ให้ยึดคู่มือในกล่อง</p>
+    <ul>
+      <li><a href="https://service.mattel.com/instruction_sheets/53641.pdf" target="_blank" rel="noopener">UNO Instructions (108 ใบ) · Mattel</a></li>
+      <li><a href="https://service.mattel.com/instruction_sheets/GDR44_UNO%20Flip_4LB_Colorblind%20Symbols.pdf" target="_blank" rel="noopener">UNO FLIP Instructions (GDR44) · Mattel</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Uno_(card_game)" target="_blank" rel="noopener">Uno (card game) · Wikipedia</a> · <a href="https://en.wikipedia.org/wiki/Uno_Flip!" target="_blank" rel="noopener">Uno Flip! · Wikipedia</a></li>
+      <li><a href="https://www.geekyhobbies.com/uno-flip-2019-card-game-review-and-rules/" target="_blank" rel="noopener">UNO Flip! rules (2019) · Geeky Hobbies</a> · <a href="https://www.asmodee.co.uk/blogs/news/uno-flip-rules" target="_blank" rel="noopener">UNO Flip rules · Asmodee UK</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+/* ---------- ภาพประกอบ (วาดด้วย JS ให้สั้น) ---------- */
+const COL={r:'#d72600',y:'#ecd407',g:'#379711',b:'#0956bf',k:'#1b1b1b',p:'#e0218a',t:'#00a3a3',o:'#f47a20',v:'#6b2fa0'};
+const TXT={y:'#a88600'};
+function card(x,y,c,label,o){
+  o=o||{};const w=o.w||60,h=o.h||90,cx=x+w/2,cy=y+h/2;
+  const rot=o.rot?' transform="rotate('+o.rot+' '+cx+' '+cy+')"':'';
+  let s='<g'+rot+(o.dim?' opacity=".35"':'')+'><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="9" fill="#fff" stroke="#1b1b1b" stroke-width="1.5"/>';
+  s+='<rect x="'+(x+5)+'" y="'+(y+5)+'" width="'+(w-10)+'" height="'+(h-10)+'" rx="6" fill="'+COL[c]+'"/>';
+  if(c==='k'){
+    const r=w*.3;
+    s+='<path d="M'+cx+' '+cy+' v-'+r+' a'+r+' '+r+' 0 0 1 '+r+' '+r+'z" fill="'+COL.r+'"/><path d="M'+cx+' '+cy+' h'+r+' a'+r+' '+r+' 0 0 1 -'+r+' '+r+'z" fill="'+COL.b+'"/><path d="M'+cx+' '+cy+' v'+r+' a'+r+' '+r+' 0 0 1 -'+r+' -'+r+'z" fill="'+COL.y+'"/><path d="M'+cx+' '+cy+' h-'+r+' a'+r+' '+r+' 0 0 1 '+r+' -'+r+'z" fill="'+COL.g+'"/>';
+    if(label)s+='<text x="'+cx+'" y="'+(y+h-12)+'" text-anchor="middle" font-size="14" fill="#fff" class="tagf">'+label+'</text>';
+  }else{
+    s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(w*.34)+'" ry="'+(h*.32)+'" fill="#fff" transform="rotate(-28 '+cx+' '+cy+')"/>';
+    const fs=label.length>2?18:(label.length>1?24:30);
+    s+='<text x="'+cx+'" y="'+(cy+fs*.36)+'" text-anchor="middle" font-size="'+fs+'" fill="'+(TXT[c]||COL[c])+'" class="tagf">'+label+'</text>';
+  }
+  return s+'</g>';
+}
+function mark(x,y,ok){return '<circle cx="'+x+'" cy="'+y+'" r="13" class="'+(ok?'s-good':'s-bad')+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="15" fill="#fff" class="tagf">'+(ok?'✓':'✗')+'</text>';}
+function t(x,y,s,cls,fs,anchor){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(anchor||'middle')+'" font-size="'+(fs||14)+'" class="'+(cls||'s-fg')+'">'+s+'</text>';}
+function tw(x,y,s,fs){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(fs||14)+'" fill="#fff" class="tagf">'+s+'</text>';}
+function box(x,y,w,h,cls){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="12" class="'+(cls||'s-surface2')+'"/>';}
+function arrow(x1,y1,x2,y2){return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" class="s-stroke-muted" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>';}
+const DEFS='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" class="s-muted"/></marker></defs>';
+const FIG={
+  match(){
+    let s=box(10,10,170,210)+t(95,38,'ใบบนกองทิ้ง','s-muted',14)+card(65,60,'r','7',{w:64,h:96})+t(95,190,'แดง 7','s-fg disp',16);
+    s+=t(410,38,'ไพ่ในมือคุณ','s-muted',14);
+    const hand=[['r','2','สีตรง',1],['b','7','เลขตรง',1],['k','','ไวลด์',1],['g','4','ไม่ตรง',0]];
+    hand.forEach((h,i)=>{const x=220+i*105;s+=card(x,60,h[0],h[1],{w:64,h:96,dim:!h[3]})+mark(x+60,64,h[3])+t(x+32,190,h[2],h[3]?'s-fg':'s-bad',15);});
+    return s;
+  },
+  actions(){
+    const a=[['r','⊘','ข้าม','Skip'],['y','⇄','กลับทิศ','Reverse'],['g','+2','จั่วสอง','Draw Two'],['k','','ไวลด์','Wild'],['k','+4','ไวลด์ +4','Wild Draw Four']];
+    let s='';a.forEach((c,i)=>{const x=22+i*124;s+=card(x+18,16,c[0],c[1],{w:64,h:96})+t(x+50,140,c[2],'s-fg disp',16)+t(x+50,160,c[3],'s-muted',12);});
+    s+=t(320,195,'การ์ดสีละ 2 ใบ (ข้าม · กลับทิศ · +2) · ไวลด์และไวลด์ +4 อย่างละ 4 ใบ','s-muted',13);
+    return s;
+  },
+  wd4(){
+    let s=DEFS+card(20,70,'k','+4',{w:64,h:96})+t(52,190,'ลง +4','s-fg disp',15);
+    s+=arrow(92,118,140,118)+box(146,78,150,80,'s-surface2')+t(221,110,'คนถัดไป','s-fg disp',15)+t(221,132,'ยอมจั่ว 4 หรือ ท้า?','s-muted',13);
+    s+=arrow(296,100,350,56)+arrow(296,118,350,124)+arrow(296,136,350,196);
+    s+=box(356,26,270,56,'s-surface2')+t(491,50,'ไม่ท้า','s-fg disp',15)+t(491,70,'จั่ว 4 + เสียตา','s-muted',13);
+    s+=box(356,96,270,56,'s-surface2')+t(491,120,'ท้า → มีสีตรงจริง (บลัฟ)','s-fg disp',14)+t(491,140,'คนลง +4 จั่ว 4 แทน','s-bad',14);
+    s+=box(356,166,270,56,'s-surface2')+t(491,190,'ท้า → ไม่มีสีตรง (ลงถูก)','s-fg disp',14)+t(491,210,'คนท้าจั่ว 6 (4 + โทษ 2)','s-bad',14);
+    return s;
+  },
+  uno(){
+    let s=DEFS+'<path d="M40 110 H600" class="s-stroke-muted" stroke-width="3"/>';
+    s+='<rect x="170" y="98" width="270" height="24" rx="6" class="s-bad" opacity=".85"/>'+tw(305,115,'ช่วงที่จับได้ → จั่ว 2',14);
+    s+='<circle cx="80" cy="110" r="9" class="s-muted"/>'+t(80,80,'ลงไพ่ตามปกติ','s-muted',13);
+    s+='<circle cx="170" cy="110" r="10" class="s-acc"/>'+t(170,72,'ใบรองสุดท้าย','s-fg disp',14)+t(170,90,'แตะกองทิ้ง','s-fg',13);
+    s+='<circle cx="440" cy="110" r="10" class="s-acc"/>'+t(440,72,'คนถัดไปเริ่มตา','s-fg disp',14)+t(440,90,'(จั่ว / หยิบไพ่มาลง)','s-fg',13);
+    s+=t(560,150,'จับไม่ได้แล้ว','s-good',14);
+    s+='<g transform="translate(70 140)"><path d="M0 0 h150 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-110 l-14 12 v-12 h-26 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12z" fill="#ffd60a" stroke="#1b1b1b" stroke-width="1.5"/><text x="75" y="30" text-anchor="middle" font-size="16" fill="#1b1b1b" class="tagf">ร้องเองก่อน = รอด</text></g>';
+    return s;
+  },
+  flip(){
+    let s=DEFS;
+    const step=(x,n,title,sub)=>box(x,14,190,212)+'<circle cx="'+(x+22)+'" cy="36" r="13" class="s-acc"/>'+tw(x+22,41,n,14)+t(x+110,41,title,'s-fg disp',15)+t(x+95,214,sub,'s-muted',12);
+    s+=step(10,'1','พลิกกองทิ้ง','ใบ Flip ไปอยู่ล่างสุด')+step(225,'2','พลิกกองจั่ว','ด้านใหม่คว่ำลง')+step(440,'3','ทุกคนกลับไพ่','ด้านใหม่หันเข้าหาตัว');
+    s+=card(40,70,'g','⟲',{w:58,h:86})+arrow(102,113,120,113)+card(124,70,'p','5',{w:58,h:86});
+    s+=card(255,74,'t','',{w:58,h:86,rot:-6})+card(262,70,'b','',{w:58,h:86})+arrow(326,113,344,113)+card(348,70,'y','',{w:58,h:86});
+    s+=card(462,82,'r','3',{w:50,h:76,rot:-14})+card(492,76,'y','8',{w:50,h:76})+card(522,82,'b','+1',{w:50,h:76,rot:14});
+    return s;
+  },
+  score(){
+    let s=box(10,10,300,210)+t(160,36,'เพื่อน A เหลือ 3 ใบ','s-fg disp',15);
+    s+=card(40,52,'b','7',{w:56,h:84})+card(112,52,'r','+2',{w:56,h:84})+card(184,52,'k','',{w:56,h:84});
+    s+=t(68,158,'7','s-fg tagf',18)+t(140,158,'20','s-fg tagf',18)+t(212,158,'50','s-fg tagf',18)+t(160,198,'= 77 แต้ม','s-acc disp',20);
+    s+=box(330,10,300,210)+t(480,36,'เพื่อน B เหลือ 3 ใบ','s-fg disp',15);
+    s+=card(360,52,'y','3',{w:56,h:84})+card(432,52,'g','9',{w:56,h:84})+card(504,52,'r','⊘',{w:56,h:84});
+    s+=t(388,158,'3','s-fg tagf',18)+t(460,158,'9','s-fg tagf',18)+t(532,158,'20','s-fg tagf',18)+t(480,198,'= 32 แต้ม','s-acc disp',20);
+    return s;
+  }
+};
+document.querySelectorAll('svg[data-fig]').forEach(el=>{const f=FIG[el.dataset.fig];if(f)el.innerHTML=f();});
+
+/* ---------- เครื่องคิดแต้ม + สมุดคะแนน ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEYS={
+  uno:[...Array.from({length:10},(_,i)=>[String(i),i]),['ข้าม',20],['กลับทิศ',20],['+2',20],['ไวลด์',50],['ไวลด์ +4',50]],
+  fl:[...Array.from({length:9},(_,i)=>[String(i+1),i+1]),['จั่วหนึ่ง',10],['ข้าม',20],['กลับทิศ',20],['พลิก',20],['ไวลด์',40],['ไวลด์จั่วสอง',50]],
+  fd:[...Array.from({length:9},(_,i)=>[String(i+1),i+1]),['จั่วห้า',20],['ข้ามทุกคน',30],['กลับทิศ',20],['พลิก',20],['ไวลด์',40],['ไวลด์จั่วจนเจอสี',60]]
+};
+const KEY='uno-pad-v1';   /* ห้ามซ้ำกับเล่มอื่น */
+let st;
+try{st=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){st=null;}
+if(!st||!Array.isArray(st.names)||!Array.isArray(st.rows)){st={n:4,goal:500,names:[],rows:[[]],mode:'uno'};}
+st.n=Math.min(10,Math.max(2,Number(st.n)||4));st.goal=Number(st.goal)||500;if(!st.rows.length)st.rows=[[]];if(!KEYS[st.mode])st.mode='uno';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+let hand=[];
+const elKeys=document.getElementById('calc-keys'),elList=document.getElementById('calc-list'),elTot=document.getElementById('calc-total'),elCnt=document.getElementById('calc-count'),elWho=document.getElementById('calc-who');
+function renderKeys(){
+  document.querySelectorAll('#calc-mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===st.mode)));
+  elKeys.innerHTML=KEYS[st.mode].map((k,i)=>'<button type="button" class="btn" data-k="'+i+'">'+esc(k[0])+'<small>'+k[1]+'</small></button>').join('');
+}
+function renderHand(){
+  const sum=hand.reduce((a,h)=>a+h[1],0);
+  elTot.textContent=sum;
+  elCnt.textContent=hand.length?hand.length+' ใบ':'ยังไม่มีการ์ด';
+  elList.innerHTML=hand.map((h,i)=>'<button type="button" class="chip" data-i="'+i+'" aria-label="ลบ '+esc(h[0])+'">'+esc(h[0])+' · '+h[1]+' ✕</button>').join('');
+}
+document.getElementById('calc-mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.mode;hand=[];save();renderKeys();renderHand();});
+elKeys.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hand.push(KEYS[st.mode][Number(b.dataset.k)]);renderHand();});
+elList.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hand.splice(Number(b.dataset.i),1);renderHand();});
+document.getElementById('calc-clear').addEventListener('click',()=>{hand=[];renderHand();});
+document.getElementById('calc-add').addEventListener('click',()=>{
+  const sum=hand.reduce((a,h)=>a+h[1],0),p=Number(elWho.value)||0;
+  let r=st.rows[st.rows.length-1];
+  if(r.some(v=>v!==''&&v!==undefined&&v!==null))st.rows.push(r=[]);
+  r[p]=String(sum);hand=[];save();renderHand();render();
+});
+
+const padN=document.getElementById('pad-n'),padG=document.getElementById('pad-goal'),tbl=document.getElementById('pad'),msg=document.getElementById('pad-msg');
+function nm(p){return st.names[p]||('ผู้เล่น '+(p+1));}
+function render(){
+  padN.value=st.n;padG.value=st.goal;
+  let h='<thead><tr><th>มือ</th>';
+  for(let p=0;p<st.n;p++)h+='<th><input type="text" data-name="'+p+'" value="'+esc(nm(p))+'" aria-label="ชื่อผู้เล่น '+(p+1)+'"></th>';
+  h+='</tr></thead><tbody>';
+  st.rows.forEach((row,r)=>{
+    h+='<tr><td>มือ '+(r+1)+'</td>';
+    for(let p=0;p<st.n;p++){const v=row[p];h+='<td><input type="number" inputmode="numeric" data-r="'+r+'" data-p="'+p+'" value="'+(v===undefined||v===null||v===''?'':esc(v))+'" aria-label="มือ '+(r+1)+' '+esc(nm(p))+'"></td>';}
+    h+='</tr>';
+  });
+  h+='</tbody><tfoot><tr><td>รวม</td>';
+  for(let p=0;p<st.n;p++)h+='<td class="num" data-total="'+p+'"></td>';
+  tbl.innerHTML=h+'</tr></tfoot>';
+  elWho.innerHTML=Array.from({length:st.n},(_,p)=>'<option value="'+p+'">'+esc(nm(p))+'</option>').join('');
+  totals();
+}
+function totals(){
+  const t=[];for(let p=0;p<st.n;p++){let s=0;st.rows.forEach(row=>{s+=Number(row[p])||0;});t.push(s);}
+  const best=Math.max.apply(null,t);
+  t.forEach((s,p)=>{const el=tbl.querySelector('[data-total="'+p+'"]');el.textContent=s;el.classList.toggle('win',s===best&&s!==0);});
+  const won=t.map((s,p)=>[s,p]).filter(x=>x[0]>=st.goal).sort((a,b)=>b[0]-a[0]);
+  msg.textContent=won.length?(nm(won[0][1])+' ถึง '+st.goal+' แต้มแล้ว ชนะเกม! ('+won[0][0]+' แต้ม)'):('ยังไม่มีใครถึง '+st.goal+' · คนนำมี '+best+' แต้ม');
+}
+tbl.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset.name!==undefined){st.names[Number(el.dataset.name)]=el.value;elWho.innerHTML=Array.from({length:st.n},(_,p)=>'<option value="'+p+'">'+esc(nm(p))+'</option>').join('');}
+  else if(el.dataset.r!==undefined){const r=Number(el.dataset.r),p=Number(el.dataset.p);st.rows[r]=st.rows[r]||[];st.rows[r][p]=el.value;totals();}
+  save();
+});
+padN.addEventListener('change',()=>{st.n=Math.min(10,Math.max(2,Number(padN.value)||4));save();render();});
+padG.addEventListener('change',()=>{st.goal=Math.max(50,Number(padG.value)||500);save();totals();});
+document.getElementById('pad-row').addEventListener('click',()=>{st.rows.push([]);save();render();});
+document.getElementById('pad-clear').addEventListener('click',()=>{st.rows=[[]];save();render();});
+renderKeys();renderHand();render();
+})();
+</script>
+</body></html>
