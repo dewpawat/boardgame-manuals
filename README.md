@@ -147,6 +147,8 @@ python tools/check_manual.py --all
   หาคู่มือไทย PDF ไม่ได้ คู่มืออิงคู่มืออังกฤษ Blue Orange (6 ใบต่อคน ไม่ใช่ Print & Play 4 ใบ) · ข้อที่คู่มือไม่ระบุ (ลงพร้อมกัน ลงผิดตัว คนเริ่มรอบถัดไป) เขียนเป็นข้อเสนอ ไม่ใช่กติกาทางการ
 - **UNO + UNO Flip:** รวมเป็นเล่มเดียว `uno.html` (Flip เล่นเหมือน UNO ต่างแค่การ์ดสองด้าน) กล่องเป็น Mattel ภาษาอังกฤษ
   UNO เป็นฉบับ 108 ใบ (ไม่มี Wild Shuffle Hands / การ์ดเขียนเอง) กล่องหายแล้ว · การ์ดเปิดแรกของ Flip ใบกติกา 2024 กับฉบับ 2019 เขียนต่างกัน
+- **Castle Combo:** กล่องเป็นฉบับไทยของ Siam Board Games ชื่อ "คอมโบคนปราสาท" 2–5 คน 10–25 นาที + ภาคเสริมกล่องแยก "คนพ้นคุก" (Out of the Oubliette!)
+  หาคู่มือไทย PDF ไม่ได้ เกมหลักอิงคู่มือ EN ของ Catch Up Games · ชื่อโล่ 6 แบบภาษาไทยแปลเอง · ภาคเสริมไม่มี PDF ทางการ (อิง rulespal + รีวิว) จังหวะใช้กุญแจล็อกและแต้ม "3 ต่อราคาไม่ซ้ำ" ยังไม่ยืนยัน
 
 ## รายชื่อคู่มือ
 
@@ -158,6 +160,7 @@ python tools/check_manual.py --all
 | `bears_vs_babies.html` | Bears vs Babies |
 | `canvas.html` | Canvas |
 | `carcassonne_big_box.html` | Carcassonne Big Box (เล่มต้นแบบ) |
+| `castle_combo.html` | Castle Combo + คนพ้นคุก |
 | `cascadia.html` | Cascadia + Landmarks |
 | `cat_in_the_box.html` | Cat in the Box |
 | `coyote.html` | Coyote |
