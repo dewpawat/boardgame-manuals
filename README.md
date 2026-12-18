@@ -8,6 +8,7 @@
 - ลิงก์เก่า (Artifact): https://claude.ai/artifact/EPowWYh6rZfXzWXSsykk6C เป็นหน้าแจ้งย้าย ไม่ต้องอัปเดตอีก
 - ต้นฉบับ: repo นี้ (ใช้ร่วมกันทั้งเครื่องที่ทำงานและเครื่องที่บ้าน)
 - ประวัติการเพิ่มและแก้ไข: [CHANGELOG.md](CHANGELOG.md)
+- Releases (1 release ต่อ 1 เล่มใหม่ เริ่มตั้งแต่ Mycelia): https://github.com/dewpawat/boardgame-manuals/releases
 
 ## โครงไฟล์
 
@@ -56,6 +57,7 @@ python -m http.server 8765
 6. ตรวจ: `python tools/check_manual.py games/<ชื่อเกม>.html --strict` ต้องได้ ERROR 0 · WARN 0
    แล้วเปิดดูในเบราว์เซอร์ทั้งจอคอม จอมือถือ และโหมดมืด
 7. commit แล้ว push ขึ้น GitHub เว็บจะอัปเดตเอง แล้วเปิดเช็กที่ https://dewpawat.github.io/boardgame-manuals/
+8. ทำ GitHub Release ของเล่มนั้น tag `vYYYY.MM.DD` ตามวันที่ใน CHANGELOG (รายละเอียดใน skill `/new-manual` ขั้น 6) ดูทั้งหมดที่ https://github.com/dewpawat/boardgame-manuals/releases
 
 ### สคริปต์ตรวจ
 
