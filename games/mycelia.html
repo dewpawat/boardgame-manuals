@@ -1,0 +1,898 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- web-icons: favicon + ไอคอนหน้าจอโฮม (มาตรฐานทุกหน้า) --><link rel="icon" href="../icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="theme-color" content="#5f3c1f"></head><body>
+<title>Mycelia ฉบับไทย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Chakra+Petch:wght@500;600&display=swap">
+<style>
+/* Layout: hero band (สีประจำเกม) + คอลัมน์อ่านพร้อมสารบัญด้านข้างแบบ sticky · เปลี่ยนเฉพาะค่าสีใน :root ให้เข้ากับกล่องเกม */
+:root{
+  --bg:#eef0e7;
+  --surface:#fbfcf7;
+  --surface-2:#e1e6d5;
+  --fg:#22281f;
+  --muted:#5d6656;
+  --line:#ccd4bf;
+  --accent:#a8461f;          /* ส้มสนิมแบบหมวกเห็ดบนกล่อง */
+  --accent-strong:#c45a2c;
+  --accent-soft:#f6e1d3;
+  --blue:#2b6d8f;
+  --blue-soft:#dbe9ef;
+  --green:#4b7738;
+  --green-soft:#e1ebd4;
+  --band-1:#1f3529;          /* hero ไล่สีป่าเข้ม → เขียวเสจแบบพื้นกล่อง */
+  --band-2:#55806b;
+  --band-fg:#f7f1e3;
+  --gold:#f3b88a;            /* ส้มพีชแบบครีบเห็ด */
+  --good:#2f7d3d;
+  --bad:#bb3326;
+  /* สีไทล์สามเหลี่ยม 4 สี + ดำ และสีผู้เล่นในภาพ */
+  --t-red:#c9735c; --t-green:#88a46a; --t-brown:#9b7655; --t-yellow:#dcb85a; --t-black:#3a3935;
+  --p-blue:#2f86b9; --p-red:#c8372d; --spore-line:#ffffff;
+  --font-display:"Mali","Leelawadee UI","Tahoma",sans-serif;
+  --font-body:"Sarabun","Leelawadee UI","Tahoma",sans-serif;
+  --font-tag:"Chakra Petch","Sarabun","Tahoma",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10140f;--surface:#192017;--surface-2:#242c20;--fg:#e8eddf;--muted:#a7b199;--line:#353f2f;
+    --accent:#f29a6b;--accent-strong:#f29a6b;--accent-soft:#3a2418;--blue:#8fc0dc;--blue-soft:#172833;
+    --green:#a2c987;--green-soft:#1d2a16;--band-1:#0d1a12;--band-2:#2c4a3b;--band-fg:#f7f1e3;--gold:#f5bf94;
+    --good:#6fd086;--bad:#ff6f61;
+    --t-red:#a95f4b;--t-green:#6f8a55;--t-brown:#7e6045;--t-yellow:#b89a49;--t-black:#0b0b0a;
+    --p-blue:#4aa3d6;--p-red:#e5534a;--spore-line:#10140f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10140f;--surface:#192017;--surface-2:#242c20;--fg:#e8eddf;--muted:#a7b199;--line:#353f2f;
+  --accent:#f29a6b;--accent-strong:#f29a6b;--accent-soft:#3a2418;--blue:#8fc0dc;--blue-soft:#172833;
+  --green:#a2c987;--green-soft:#1d2a16;--band-1:#0d1a12;--band-2:#2c4a3b;--band-fg:#f7f1e3;--gold:#f5bf94;
+  --good:#6fd086;--bad:#ff6f61;
+  --t-red:#a95f4b;--t-green:#6f8a55;--t-brown:#7e6045;--t-yellow:#b89a49;--t-black:#0b0b0a;
+  --p-blue:#4aa3d6;--p-red:#e5534a;--spore-line:#10140f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+a{color:var(--accent)}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.3;text-wrap:balance;margin:0}
+h2{font-size:1.8rem}
+h3{font-size:1.2rem}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{background:linear-gradient(175deg,var(--band-1) 0%,var(--band-2) 100%);color:var(--band-fg);overflow:hidden}
+.hero .wrap{padding-block:40px 36px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.eyebrow{font-family:var(--font-tag);font-size:.82rem;letter-spacing:.08em;opacity:.85}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.4rem);margin-top:6px}
+.hero h1 span{display:block;font-size:.46em;color:var(--gold);margin-top:4px;font-weight:500}
+.hero .lede{margin-top:14px;font-size:1.06rem;max-width:34em;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 14px;min-width:0}
+.fact b{display:block;font-family:var(--font-tag);font-size:1.3rem;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.fact small{font-size:.84rem;opacity:.85}
+.hero-art svg{width:100%;height:auto;display:block}
+.exp-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.xb{font-family:var(--font-tag);font-size:.76rem;font-weight:600;border-radius:999px;padding:2px 10px;color:#fff;text-decoration:none}
+
+/* layout */
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;padding-block:36px 64px}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;font-size:.92rem;max-height:calc(100vh - 32px);overflow:auto}
+.toc p{font-family:var(--font-tag);color:var(--muted);font-size:.78rem;letter-spacing:.08em;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.toc a{display:flex;gap:8px;align-items:center;padding:3px 10px;border-radius:8px;color:var(--fg);text-decoration:none}
+.toc a:hover,.toc a:focus-visible{background:var(--surface-2)}
+.toc a i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c,var(--muted))}
+.toc .sep{font-family:var(--font-tag);font-size:.72rem;color:var(--muted);letter-spacing:.08em;padding:10px 10px 2px}
+main{min-width:0;display:grid;gap:60px}
+section{display:grid;gap:16px;min-width:0;scroll-margin-top:16px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-head .tag{font-family:var(--font-tag);font-size:.78rem;color:var(--accent);letter-spacing:.08em}
+.prose{max-width:46em;display:grid;gap:12px}
+p.prose{display:block} /* <p> ที่มีตัวหนาข้างใน ห้ามเป็น grid ไม่งั้นข้อความแตกบรรทัด */
+.prose ul,.prose ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.en{font-family:var(--font-body);font-size:.85em;color:var(--muted);font-style:normal}
+
+.callout{background:var(--accent-soft);border-radius:14px;padding:16px 18px;max-width:48em}
+.callout.blue{background:var(--blue-soft)}
+.callout.green{background:var(--green-soft)}
+.callout h3{font-size:1.12rem;margin-bottom:6px}
+.callout ul,.callout ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.note{font-size:.9rem;color:var(--muted);max-width:48em}
+.unverified{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--bad);color:#fff;vertical-align:2px}
+.house{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--blue);color:#fff;vertical-align:2px}
+
+/* score formula chips */
+.formula{display:flex;flex-wrap:wrap;gap:10px;max-width:52em}
+.fm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px;min-width:0;flex:1 1 200px}
+.fm small{font-family:var(--font-tag);font-size:.74rem;letter-spacing:.06em;color:var(--muted)}
+.fm b{font-family:var(--font-tag);font-weight:600;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.fm.zero b{color:var(--bad)}
+.fm.end{background:var(--surface-2)}
+
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;margin:0}
+.figure figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.figure .scroll{overflow-x:auto}
+.figure svg{display:block;width:100%;height:auto}
+.figure svg.wide{min-width:560px}
+
+/* svg tokens: ใช้ class เหล่านี้ใน SVG เพื่อให้สีเปลี่ยนตามโหมดมืด */
+.s-fg{fill:var(--fg)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent-strong)} .s-good{fill:var(--good)} .s-bad{fill:var(--bad)} .s-blue{fill:var(--blue)}
+.s-surface{fill:var(--surface)} .s-surface2{fill:var(--surface-2)}
+.s-stroke-fg{stroke:var(--fg)} .s-stroke-muted{stroke:var(--muted)} .s-stroke-acc{stroke:var(--accent-strong)} .s-stroke-bad{stroke:var(--bad)}
+svg text{font-family:var(--font-body)}
+svg .disp{font-family:var(--font-display);font-weight:600}
+svg .tagf{font-family:var(--font-tag);font-weight:600}
+
+/* เฉพาะเล่ม Mycelia: สีไทล์ สีผู้เล่น สปอร์ */
+.t-red{fill:var(--t-red)} .t-green{fill:var(--t-green)} .t-brown{fill:var(--t-brown)} .t-yellow{fill:var(--t-yellow)} .t-black{fill:var(--t-black)}
+.tile{stroke:var(--surface);stroke-width:2.5;stroke-linejoin:round}
+.p-blue{fill:var(--p-blue)} .p-red{fill:var(--p-red)}
+.spore{stroke:var(--spore-line);stroke-width:1.4}
+.s-stroke-line{stroke:var(--line)} .s-stroke-blue{stroke:var(--blue)} .s-stroke-good{stroke:var(--good)}
+.drift{animation:drift 4s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.drift{animation:none}}
+
+/* การ์ดแอ็กชัน 6 อย่าง */
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.act{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c,var(--accent));border-radius:12px;padding:12px 14px;display:grid;gap:4px;min-width:0}
+.act h3{font-size:1.08rem;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.act p{font-size:.95rem}
+.kbd{font-family:var(--font-tag);font-weight:600;background:var(--surface-2);border-radius:6px;padding:0 6px;font-size:.88em;white-space:nowrap}
+
+/* ตัวช่วยเตรียมเกม */
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-width:52em}
+.checklist li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;background:var(--surface-2);border-radius:10px;padding:8px 12px}
+.checklist li::before{content:"✓";font-family:var(--font-tag);font-weight:600;color:var(--good)}
+.checklist li.warn::before{content:"!";color:var(--bad)}
+.pad tr.calc td{background:var(--surface-2);font-family:var(--font-tag);font-size:.92rem}
+.pad .tie{display:block;font-size:.8rem;color:var(--muted);font-family:var(--font-body);font-weight:500}
+
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.type{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
+.type h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.08rem}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;counter-reset:s;max-width:52em}
+/* child combinators only: lists nested inside a step stay normal bullet lists */
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;position:relative;padding-bottom:20px}
+.steps>li::before{content:counter(s);font-family:var(--font-tag);font-weight:600;font-size:1.05rem;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--band-1);color:var(--gold);z-index:1}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.steps h3{font-size:1.12rem;margin-top:8px}
+.steps .body{display:grid;gap:6px;min-width:0}
+.steps .body ul{margin:0;padding-left:1.2em;display:grid;gap:4px;list-style:disc}
+.steps .body li{display:list-item;padding:0}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-tag);font-weight:600;background:var(--surface-2);font-size:.88rem;letter-spacing:.02em}
+tr:last-child td{border-bottom:0}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--font-tag);font-weight:600;text-align:center}
+tr.grp td{background:var(--surface-2);font-family:var(--font-display);font-size:1.02rem;padding-block:6px}
+td .zero{color:var(--bad);font-weight:600}
+
+.xhead{border-radius:16px;padding:18px;display:grid;gap:8px;color:#fff;background:var(--c)}
+.xhead h2{color:#fff}
+.xhead p{opacity:.95;max-width:46em}
+.xhead .tag{font-family:var(--font-tag);font-size:.78rem;letter-spacing:.08em;opacity:.9}
+.xmeta{display:flex;flex-wrap:wrap;gap:6px}
+.xmeta span{background:rgba(255,255,255,.16);border-radius:999px;padding:0 10px;font-family:var(--font-tag);font-size:.78rem}
+
+/* tools */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:inherit;font-family:var(--font-tag);font-weight:600;font-size:.9rem;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--band-1);border-color:var(--band-1);color:var(--gold)}
+.field-l{font-family:var(--font-tag);font-size:.78rem;color:var(--muted);letter-spacing:.05em;display:block;margin-bottom:4px}
+.inrow{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.inrow input[type=number]{font:inherit;font-family:var(--font-tag);font-weight:600;width:84px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;text-align:center;font-variant-numeric:tabular-nums}
+.chk{display:flex;align-items:center;gap:8px;font-size:.95rem;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--accent-strong)}
+.result{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--accent-soft);border-radius:12px;padding:12px 16px}
+.result b{font-family:var(--font-tag);font-size:2.4rem;font-weight:600;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums;grid-row:span 2}
+.result span{font-family:var(--font-tag);font-size:.95rem}
+.result small{color:var(--muted);font-size:.86rem}
+.pad input{font:inherit;width:100%;min-width:64px;height:38px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:0 8px}
+.pad input[type=number]{font-family:var(--font-tag);font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.pad td,.pad th{padding:6px 8px}
+.pad tfoot td{font-family:var(--font-tag);font-weight:600;font-size:1.1rem;background:var(--surface-2)}
+.pad .win{color:var(--good)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-width:52em}
+details summary{cursor:pointer;font-family:var(--font-display);font-size:1.05rem;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.faq{display:grid;gap:8px}
+.verdict{font-family:var(--font-tag);font-weight:600;color:var(--good)}
+dl.gl{display:grid;grid-template-columns:minmax(130px,max-content) minmax(0,1fr);gap:8px 18px;margin:0;max-width:52em}
+dl.gl dt{font-family:var(--font-display);font-weight:600}
+dl.gl dd{margin:0}
+
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted);font-size:.9rem}
+footer ul{margin:6px 0 0;padding-left:1.2em}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  .toc{position:static;max-height:none}
+  .toc ol{display:flex;flex-wrap:wrap;gap:6px}
+  .toc .sep{display:none}
+  .toc a{background:var(--surface-2);font-size:.84rem;padding:2px 10px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-art{max-width:400px}
+  dl.gl{grid-template-columns:minmax(0,1fr)}
+  dl.gl dd{margin-bottom:6px}
+}
+</style>
+<!-- shelf-home: ปุ่มกลับชั้นคู่มือ (มาตรฐานทุกเล่ม) -->
+<a class="shelf-home" href="../index.html" aria-label="กลับไปชั้นคู่มือบอร์ดเกม"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="5" height="10" rx="1"/><rect x="9.5" y="9" width="5" height="7" rx="1"/><rect x="16" y="4" width="5" height="12" rx="1" transform="rotate(8 18.5 10)"/><rect x="1" y="17" width="22" height="3" rx="1"/></svg><span>ชั้นคู่มือ</span></a>
+<style>.shelf-home{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:#5f3c1f;color:#f6ecd9;font:600 14px/1 "Chakra Petch","Sarabun","Leelawadee UI","Tahoma",sans-serif;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:transform .15s ease,background .15s ease}.shelf-home svg{width:20px;height:20px;fill:currentColor;flex:none}.shelf-home:hover{background:#7a4f2c;transform:translateY(-2px)}.shelf-home:focus-visible{outline:3px solid #f0c869;outline-offset:3px}body{padding-bottom:72px}@media (prefers-reduced-motion:reduce){.shelf-home{transition:none}.shelf-home:hover{transform:none}}</style>
+<!-- to-top: ปุ่มกลับบนสุด (มาตรฐานทุกเล่ม ลอยเหนือปุ่มชั้นคู่มือ) -->
+<a class="to-top is-hidden" href="#" aria-label="กลับไปบนสุด" title="กลับไปบนสุด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 4.5 12h5v7.5h5V12h5z"/></svg></a>
+<style>.to-top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:50;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#5f3c1f;color:#f6ecd9;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:opacity .2s ease,visibility .2s ease,transform .15s ease,background .15s ease}.to-top svg{width:22px;height:22px;fill:currentColor}.to-top:hover{background:#7a4f2c;transform:translateY(-2px)}.to-top:focus-visible{outline:3px solid #f0c869;outline-offset:3px}.to-top.is-hidden{opacity:0;visibility:hidden;pointer-events:none}@media (prefers-reduced-motion:reduce){.to-top{transition:none}.to-top:hover{transform:none}}</style>
+<script>(function(){var b=document.querySelector(".to-top");if(!b)return;var r=matchMedia("(prefers-reduced-motion: reduce)");function u(){b.classList.toggle("is-hidden",scrollY<400)}addEventListener("scroll",u,{passive:true});u();b.addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:r.matches?"auto":"smooth"})})})();</script>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">คู่มือภาษาไทย · เกมหลัก + โหมดเล่นกับบอท · อิงคู่มือทางการ (Split Stone Games · ฉบับไทย Tower Tactic Games)</div>
+      <h1>Mycelia<span>ไมซีเลีย · เกมกลยุทธ์เพาะเห็ด ปล่อยสปอร์ แย่งพื้นที่ แล้วปลูกเห็ดเก็บแต้ม</span></h1>
+      <p class="lede">กระดานเป็นไทล์สามเหลี่ยม 4 สีที่ต่อขยายไปเรื่อย ๆ ในตาหนึ่งทำ 2 แอ็กชันที่ไม่ซ้ำกัน: ปล่อยสปอร์ตามทิศลม ใช้สปอร์ที่เชื่อมกันเป็นเครือข่ายปลูกเห็ดจากการ์ดในมือ (ได้แต้มทันที) พอเห็ดปล่อยสปอร์ครบ 2 ครั้งก็ปล่อยให้ย่อยสลาย ได้พลังพิเศษ ใครย่อยสลายเห็ดได้ครบทั้ง 5 ช่องก่อน เกมจบทันที แล้วรวมแต้มเห็ด + แมลง + เหรียญจบเกม คู่มือนี้เน้นเรื่อง<b>สปอร์ไหลไปทางไหน</b> และ<b>สปอร์ก้อนไหนใช้ได้</b> ซึ่งเป็นสองเรื่องที่ผู้เล่นใหม่งงที่สุด</p>
+      <div class="facts">
+        <div class="fact"><b>1–4</b><small>ผู้เล่น (1 คน = เล่นกับบอท)</small></div>
+        <div class="fact"><b>40–90</b><small>นาที (ตามกล่อง)</small></div>
+        <div class="fact"><b>2</b><small>แอ็กชันต่อตา (ห้ามซ้ำ)</small></div>
+        <div class="fact"><b>69</b><small>การ์ดเห็ด · ไทล์ 50 แผ่น</small></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 250">
+        <g fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.14)" stroke-width="1.5">
+          <path d="M230 46 L260 98 H200Z M200 98 H260 L230 150Z M260 98 L290 150 H230Z M170 98 L200 150 H140Z M200 150 H260 L230 202Z M140 150 L170 202 L110 202Z"/>
+        </g>
+        <path d="M0 214 Q70 196 160 206 T340 200 V250 H0Z" fill="#3b2a1e"/>
+        <path d="M0 226 Q90 214 180 222 T340 218 V250 H0Z" fill="#2a1d14"/>
+        <!-- big mushroom -->
+        <path d="M160 128 Q154 176 150 214 H196 Q190 176 186 128Z" fill="#f0c6a2"/>
+        <g fill="#d98a5c" opacity=".55"><circle cx="164" cy="160" r="3"/><circle cx="178" cy="176" r="2.5"/><circle cx="168" cy="196" r="3.2"/><circle cx="183" cy="148" r="2"/></g>
+        <path d="M84 126 Q118 52 214 56 Q284 62 300 120 Q238 140 172 136 Q118 134 84 126Z" fill="#d8692f"/>
+        <path d="M84 126 Q130 140 186 138 Q250 136 300 120 Q270 128 190 130 Q120 130 84 126Z" fill="#f3b88a"/>
+        <g stroke="#b9542a" stroke-width="1.2" opacity=".7"><path d="M110 128 L150 104 M140 132 L170 102 M172 133 L190 102 M204 133 L214 102 M236 130 L238 102 M264 126 L258 100"/></g>
+        <path d="M120 80 Q170 58 230 66" stroke="#f6b081" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+        <!-- small mushroom -->
+        <path d="M70 168 Q67 192 64 216 H88 Q86 192 84 168Z" fill="#efc29c"/>
+        <path d="M34 170 Q52 134 86 136 Q118 140 124 168 Q96 178 76 176 Q52 176 34 170Z" fill="#cf6230"/>
+        <path d="M34 170 Q78 182 124 168 Q90 174 34 170Z" fill="#f0b083"/>
+        <!-- moss -->
+        <g stroke="#7da35d" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M120 214 Q118 196 128 186"/><path d="M212 214 Q216 194 230 190"/><path d="M226 214 Q240 200 236 180"/></g>
+        <!-- spores -->
+        <g class="drift" fill="#f7f1e3"><rect x="244" y="34" width="6" height="6" rx="1.2"/><rect x="276" y="52" width="5" height="5" rx="1"/><rect x="300" y="28" width="6" height="6" rx="1.2"/><rect x="40" y="96" width="5" height="5" rx="1"/></g>
+        <g class="drift" style="animation-delay:-2s" fill="#f3b88a"><rect x="262" y="18" width="5" height="5" rx="1"/><rect x="318" y="70" width="6" height="6" rx="1.2"/><rect x="24" y="128" width="6" height="6" rx="1.2"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="สารบัญ">
+    <p>สารบัญ</p>
+    <ol>
+      <li><a href="#summary">สรุป 1 นาที</a></li>
+      <li><a href="#box">ในกล่องมีอะไร</a></li>
+      <li><a href="#setup">เตรียมเกม</a></li>
+      <li><a href="#turn">ในตาของคุณ (6 แอ็กชัน)</a></li>
+      <li><a href="#spore">ปล่อยสปอร์ & ทิศลม</a></li>
+      <li><a href="#fruit">งอกเห็ด</a></li>
+      <li><a href="#network">เครือข่าย ยึดไทล์ บล็อก</a></li>
+      <li><a href="#decay">ย่อยสลาย</a></li>
+      <li><a href="#insects">แมลง</a></li>
+      <li><a href="#end">จบเกม & นับแต้ม</a></li>
+      <li class="sep">โหมดพิเศษ</li>
+      <li><a href="#solo" style="--c:var(--accent-strong)"><i></i>เล่นกับบอท Spore-tomata</a></li>
+      <li class="sep">ใช้ตอนเล่น</li>
+      <li><a href="#tools">ตัวช่วยเตรียมเกม & สมุดคะแนน</a></li>
+      <li><a href="#faq">ข้อที่ชอบเถียงกัน</a></li>
+      <li><a href="#glossary">ศัพท์</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- SUMMARY -->
+    <section id="summary">
+      <div class="sec-head"><span class="tag">เริ่มที่นี่</span><h2>สรุปทั้งเกมใน 1 นาที</h2></div>
+      <div class="callout">
+        <h3>ในตาของคุณ เลือกทำ 2 แอ็กชันที่ไม่ซ้ำกัน จาก 6 อย่าง</h3>
+        <ol>
+          <li><b>ย้าย</b> เดินเห็ดแม่ได้ไม่เกิน 2 ไทล์ (เดินผ่านไทล์ที่มีแมลงก็เก็บแมลงได้)</li>
+          <li><b>ปล่อยสปอร์</b> เลือกเห็ด 1 ดอก ทอยลูกเต๋าลม แล้ววางสปอร์ไหลไปทางนั้น</li>
+          <li><b>สำรวจ</b> เปิดไทล์สามเหลี่ยมใหม่ 1 แผ่น ต่อเข้ากระดาน</li>
+          <li><b>งอกเห็ด</b> จ่ายสปอร์ (ที่เชื่อมกัน) บนไทล์สีตรงตามการ์ด แล้ววางเห็ดลงกระดาน <b>ได้แต้มบนการ์ด</b></li>
+          <li><b>ย่อยสลาย</b> เห็ดที่ปล่อยสปอร์ครบ 2 ครั้งแล้ว เอาออกจากกระดาน สอดการ์ดใต้แผ่นผู้เล่น รับพลังพิเศษ</li>
+          <li><b>ค้นพบ</b> หยิบการ์ดเห็ด 1 ใบ จากตลาด 3 ใบหรือจากกอง</li>
+        </ol>
+        <p style="margin-top:8px">ใช้<b>แมลง</b>ได้ทุกเมื่อในตาของตัวเอง ไม่นับเป็นแอ็กชัน · เกมจบ<b>ทันที</b>เมื่อมีคนมีเห็ดย่อยสลายครบทั้ง 5 ช่องของแผ่นผู้เล่น</p>
+      </div>
+      <div class="formula" aria-label="สูตรแต้ม">
+        <div class="fm"><small>งอกเห็ด · ได้ทันที</small><b>เลขในเพชรทองบนการ์ด</b></div>
+        <div class="fm end"><small>ท้ายเกม · เห็ดทุกดอก</small><b>งอกอยู่ + ย่อยสลายแล้ว นับหมด</b></div>
+        <div class="fm end"><small>ท้ายเกม · แมลง</small><b>1 แต้ม / 2 ตัว</b></div>
+        <div class="fm end"><small>คนที่ทำให้เกมจบ</small><b>+5 (เหรียญจบเกม)</b></div>
+      </div>
+      <p class="note">กล่องสีเข้มคือแต้มที่นับ<b>หลังจบเกม</b> · แต้มเห็ดได้ตั้งแต่ตอนงอก จดไว้หรือรวมจากการ์ดตอนจบก็ได้ (เกมไม่มีกระดานแต้ม) · ไม่มีครึ่งแต้ม แมลง 3 ตัวได้ 1 แต้ม</p>
+    </section>
+
+    <!-- BOX -->
+    <section id="box">
+      <div class="sec-head"><span class="tag">อุปกรณ์</span><h2>ในกล่องมีอะไร</h2></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ของในกล่อง</th><th class="num">จำนวน</th><th>ใช้ทำอะไร</th></tr></thead>
+          <tbody>
+            <tr><td><b>ไทล์สามเหลี่ยม</b><br><span class="en">Triangle Tiles</span></td><td class="num">50</td><td>กระดานของเกม ต่อกันด้วยด้านเรียบ มี 4 สี (แดง เขียว น้ำตาล เหลือง) = สารอาหารที่เห็ดต้องใช้ กับ<b>ไทล์ดำพิเศษ</b> ใช้แทนสีไหนก็ได้ตอนงอกเห็ด · สีละ 11 แผ่น + ดำ 6 แผ่น <span class="unverified">ยังไม่ยืนยัน</span> · บางแผ่นมีรูปแมลง</td></tr>
+            <tr><td><b>การ์ดเห็ด</b><br><span class="en">Mushroom Cards</span></td><td class="num">69</td><td>ไพ่ในมือ บอกสปอร์ที่ต้องจ่าย แต้มที่ได้ จำนวนสปอร์ที่ปล่อย และผลตอนย่อยสลาย</td></tr>
+            <tr><td><b>เห็ดแม่</b><br><span class="en">Mother Mushrooms</span></td><td class="num">4</td><td>คนละ 1 ตัว ชิ้นเดียวที่เดินได้ ปล่อยสปอร์ได้ไม่จำกัดครั้ง</td></tr>
+            <tr><td><b>โทเคนเห็ด</b><br><span class="en">Mushroom Tokens</span></td><td class="num">20</td><td>คนละ 5 วางบนกระดานเมื่องอกเห็ด</td></tr>
+            <tr><td><b>สปอร์ (ก้อนสี)</b><br><span class="en">Spore Tokens</span></td><td class="num">120</td><td>คนละ 30 ก้อน หมดแล้วต้องจ่ายสปอร์ตอนงอกเห็ดถึงจะได้คืน</td></tr>
+            <tr><td><b>แผ่นผู้เล่น</b><br><span class="en">Player Mats</span></td><td class="num">20</td><td>คนละ 5 แผ่น (1–5 จุด) แผ่นละ 1 ช่องเห็ด มีรางตัวนับสปอร์ด้านบน</td></tr>
+            <tr><td><b>ตัวนับสปอร์</b><br><span class="en">Spore Counters</span></td><td class="num">20</td><td>คนละ 5 นับว่าเห็ดในช่องนั้นปล่อยสปอร์ไปกี่ครั้งแล้ว</td></tr>
+            <tr><td><b>โทเคนแมลง</b><br><span class="en">Insect Tokens</span></td><td class="num">20</td><td>เก็บด้วยเห็ดแม่ ใช้เป็นแอ็กชันฟรี หรือเก็บไว้ 2 ตัว = 1 แต้ม (ลายต่างกันแต่ค่าเท่ากัน)</td></tr>
+            <tr><td><b>ลูกเต๋าลม</b><br><span class="en">Wind Direction Die</span></td><td class="num">1</td><td>ทอยตอนปล่อยสปอร์ มี 3 สัญลักษณ์ จำง่าย ๆ ว่า O · U · A</td></tr>
+            <tr><td><b>เหรียญจบเกม</b><br><span class="en">End Game Token</span></td><td class="num">1</td><td>คนที่ทำให้เกมจบได้ไป มีค่า 5 แต้ม</td></tr>
+            <tr><td><b>แผ่นช่วยจำ</b><br><span class="en">Player Aids</span></td><td class="num">4</td><td>สรุป 6 แอ็กชัน</td></tr>
+            <tr><td><b>การ์ดบอท / การ์ดอ้างอิงบอท</b><br><span class="en">Automata Cards / Ref Cards</span></td><td class="num">10 / 2</td><td>ใช้กับ<a href="#solo">โหมดบอท</a>เท่านั้น</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">การ์ดเห็ดมีสัญลักษณ์เล็ก ๆ ตรงกับสัญลักษณ์บนไทล์แต่ละสี ช่วยคนที่แยกสียาก · ชื่อชิ้นส่วนภาษาไทยในคู่มือนี้แปลเอง กล่องไทยอาจใช้คำต่างไป · ถ้ากล่องของคุณพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <!-- SETUP -->
+    <section id="setup">
+      <div class="sec-head"><span class="tag">ก่อนเริ่ม</span><h2>เตรียมเกม</h2></div>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 270" role="img" aria-label="กระดานเริ่มเป็นรูปดาว 12 ไทล์ เห็ดแม่วางบนไทล์กลาง และแผ่นผู้เล่น 5 แผ่นเรียง 1 ถึง 5 จุด">
+          <g class="tile">
+            <path class="t-green" d="M170 135 L230 135 L200 187Z"/><path class="t-red" d="M170 135 L200 187 L140 187Z"/><path class="t-yellow" d="M170 135 L140 187 L110 135Z"/>
+            <path class="t-brown" d="M170 135 L110 135 L140 83Z"/><path class="t-green" d="M170 135 L140 83 L200 83Z"/><path class="t-red" d="M170 135 L200 83 L230 135Z"/>
+            <path class="t-brown" d="M230 135 L200 187 L260 187Z"/><path class="t-yellow" d="M200 187 L140 187 L170 239Z"/><path class="t-black" d="M140 187 L110 135 L80 187Z"/>
+            <path class="t-red" d="M110 135 L140 83 L80 83Z"/><path class="t-yellow" d="M140 83 L200 83 L170 31Z"/><path class="t-green" d="M200 83 L230 135 L260 83Z"/>
+          </g>
+          <!-- insect -->
+          <g transform="translate(170 64)" class="s-fg"><ellipse cx="0" cy="0" rx="4.5" ry="6.5"/><circle cx="0" cy="-8" r="3"/><path d="M-4 -3 L-10 -7 M-4 1 L-11 1 M-4 4 L-9 9 M4 -3 L10 -7 M4 1 L11 1 M4 4 L9 9" class="s-stroke-fg" stroke-width="1.5"/></g>
+          <!-- mother mushrooms -->
+          <g transform="translate(170 104)" class="p-blue" stroke="#fff" stroke-width="1.2"><path d="M-12 1 Q0 -17 12 1Z"/><rect x="-4" y="0" width="8" height="10" rx="2"/></g>
+          <g transform="translate(170 166)" class="p-red" stroke="#fff" stroke-width="1.2"><path d="M-12 1 Q0 -17 12 1Z"/><rect x="-4" y="0" width="8" height="10" rx="2"/></g>
+          <text x="170" y="262" text-anchor="middle" class="s-muted" font-size="13">ดาว 12 ไทล์ · เห็ดแม่วางบน 6 ไทล์กลาง (ห้ามไทล์ดำ)</text>
+          <!-- player mats -->
+          <text x="476" y="40" text-anchor="middle" class="s-fg disp" font-size="15">แผ่นผู้เล่น 5 แผ่น (ของสีฟ้า)</text>
+          <g font-size="10" class="tagf">
+            <g transform="translate(330 70)"><rect width="52" height="96" rx="6" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><circle cx="12" cy="13" r="6" class="p-blue"/><circle cx="26" cy="13" r="6" class="s-surface s-stroke-muted"/><circle cx="40" cy="13" r="6" class="s-surface s-stroke-muted"/><text x="26" y="16.5" text-anchor="middle" class="s-muted">1</text><text x="40" y="16.5" text-anchor="middle" class="s-muted">2</text><g transform="translate(26 50)" class="p-blue"><path d="M-11 1 Q0 -15 11 1Z"/><rect x="-3.5" y="0" width="7" height="9" rx="2"/></g><g class="s-fg"><circle cx="26" cy="84" r="2.5"/></g></g>
+            <g transform="translate(390 70)"><rect width="52" height="96" rx="6" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><circle cx="12" cy="13" r="6" class="p-blue"/><circle cx="26" cy="13" r="6" class="s-surface s-stroke-muted"/><circle cx="40" cy="13" r="6" class="s-surface s-stroke-muted"/><text x="26" y="16.5" text-anchor="middle" class="s-muted">1</text><text x="40" y="16.5" text-anchor="middle" class="s-muted">2</text><g transform="translate(26 50)" class="p-blue"><path d="M-11 1 Q0 -15 11 1Z"/><rect x="-3.5" y="0" width="7" height="9" rx="2"/></g><g class="s-fg"><circle cx="21" cy="84" r="2.5"/><circle cx="31" cy="84" r="2.5"/></g></g>
+            <g transform="translate(450 70)"><rect width="52" height="96" rx="6" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><circle cx="12" cy="13" r="6" class="p-blue"/><circle cx="26" cy="13" r="6" class="s-surface s-stroke-muted"/><circle cx="40" cy="13" r="6" class="s-surface s-stroke-muted"/><text x="26" y="16.5" text-anchor="middle" class="s-muted">1</text><text x="40" y="16.5" text-anchor="middle" class="s-muted">2</text><g transform="translate(26 50)" class="p-blue"><path d="M-11 1 Q0 -15 11 1Z"/><rect x="-3.5" y="0" width="7" height="9" rx="2"/></g><g class="s-fg"><circle cx="16" cy="84" r="2.5"/><circle cx="26" cy="84" r="2.5"/><circle cx="36" cy="84" r="2.5"/></g></g>
+            <g transform="translate(510 70)"><rect width="52" height="96" rx="6" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><circle cx="12" cy="13" r="6" class="p-blue"/><circle cx="26" cy="13" r="6" class="s-surface s-stroke-muted"/><circle cx="40" cy="13" r="6" class="s-surface s-stroke-muted"/><text x="26" y="16.5" text-anchor="middle" class="s-muted">1</text><text x="40" y="16.5" text-anchor="middle" class="s-muted">2</text><g transform="translate(26 50)" class="p-blue"><path d="M-11 1 Q0 -15 11 1Z"/><rect x="-3.5" y="0" width="7" height="9" rx="2"/></g><g class="s-fg"><circle cx="21" cy="80" r="2.5"/><circle cx="31" cy="80" r="2.5"/><circle cx="21" cy="88" r="2.5"/><circle cx="31" cy="88" r="2.5"/></g></g>
+            <g transform="translate(570 70)"><rect width="52" height="96" rx="6" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><circle cx="12" cy="13" r="6" class="p-blue"/><circle cx="26" cy="13" r="6" class="s-surface s-stroke-muted"/><circle cx="40" cy="13" r="6" class="s-surface s-stroke-muted"/><text x="26" y="16.5" text-anchor="middle" class="s-muted">1</text><text x="40" y="16.5" text-anchor="middle" class="s-muted">2</text><g transform="translate(26 50)" class="p-blue"><path d="M-11 1 Q0 -15 11 1Z"/><rect x="-3.5" y="0" width="7" height="9" rx="2"/></g><g class="s-fg"><circle cx="18" cy="80" r="2.5"/><circle cx="34" cy="80" r="2.5"/><circle cx="26" cy="84" r="2.5"/><circle cx="18" cy="88" r="2.5"/><circle cx="34" cy="88" r="2.5"/></g></g>
+          </g>
+          <text x="476" y="190" text-anchor="middle" class="s-muted" font-size="12.5">วงกลมสีด้านบน = ตัวนับสปอร์ เริ่มที่ช่องสี (ซ้ายสุด)</text>
+          <text x="476" y="208" text-anchor="middle" class="s-muted" font-size="12.5">เห็ดกลางแผ่น = โทเคนเห็ด เรียงแผ่นตามจุด 1 → 5</text>
+          <text x="476" y="226" text-anchor="middle" class="s-muted" font-size="12.5">ทุกแผ่นต้องมีโทเคนเห็ดหรือการ์ดเห็ดวางอยู่เสมอ</text>
+        </svg></div>
+        <figcaption>ซ้าย: กระดานเริ่มรูปดาว ไทล์ที่มีรูปแมลงให้วางโทเคนแมลงทันที · ขวา: แผ่นผู้เล่น 5 แผ่นของผู้เล่น 1 คน (สีในภาพเป็นตัวอย่าง)</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><div class="body"><h3>ตั้งกระดานรูปดาว <span class="en">Triangle Tiles</span></h3><p>สับไทล์สามเหลี่ยมคว่ำเป็น <b>2 กอง</b> หยิบจากบนสุดกองละ 6 แผ่น <span class="unverified">ยังไม่ยืนยัน</span> มาเรียงเป็นรูปดาวตามภาพ (6 แผ่นกลางเป็นหกเหลี่ยม อีก 6 เป็นแฉก) เว้นที่รอบ ๆ ให้เยอะ กระดานจะโตขึ้นเรื่อย ๆ</p></div></li>
+        <li><div class="body"><h3>วางแมลง <span class="en">Insect Tokens</span></h3><p>ไทล์ไหนมีรูปแมลง วางโทเคนแมลงบนไทล์นั้นทันที แล้วแจกแมลงให้ทุกคน<b>คนละ 1 ตัว</b> <span class="unverified">ยังไม่ยืนยัน</span> ที่เหลือวางเป็นกองกลาง</p></div></li>
+        <li><div class="body"><h3>แจกการ์ดเห็ด <span class="en">Mushroom Cards</span></h3><p>สับการ์ดเห็ดทั้งหมด แจกคนละ <b>3 ใบ</b> คว่ำไว้ก่อน ยังไม่ต้องดู</p></div></li>
+        <li><div class="body"><h3>จัดแผ่นผู้เล่น <span class="en">Player Mats</span></h3>
+          <ul>
+            <li>แต่ละคนวางแผ่นผู้เล่นสีตัวเอง <b>5 แผ่น</b> เรียงจาก 1 ถึง 5 จุด</li>
+            <li>วางโทเคนเห็ดบนแต่ละแผ่น ตัวนับสปอร์วางช่องซ้ายสุด (ช่องสี)</li>
+            <li>สปอร์ 30 ก้อนวางไว้ใกล้มือ แมลงที่ได้วางข้างแผ่นผู้เล่น</li>
+          </ul></div></li>
+        <li><div class="body"><h3>คนเล่นก่อน <span class="en">First Player</span></h3><p>คู่มือให้คนที่<b>เห็นเห็ดในธรรมชาติล่าสุด</b>เริ่ม หรือจับสปอร์ของแต่ละคนใส่หมวกแล้วสุ่ม จากนั้นเล่นวนตามเข็มนาฬิกา</p></div></li>
+        <li><div class="body"><h3>วางเห็ดแม่ <span class="en">Mother Mushroom</span></h3><p>ย้อนลำดับ (คนเล่นท้ายสุดวางก่อน) แต่ละคนวางเห็ดแม่บน 1 ใน <b>6 ไทล์กลาง</b> ห้ามวางบนไทล์ดำ และห้ามอยู่ไทล์เดียวกับเห็ดแม่คนอื่น ถ้าวางบนไทล์ที่มีแมลง เก็บแมลงนั้นทันที</p></div></li>
+        <li><div class="body"><h3>เหรียญจบเกม + เปิดตลาด <span class="en">End Game Marker · Card Reveal</span></h3><p>วางเหรียญจบเกมไว้ข้าง ๆ แล้ว<b>หลังจากทุกคนวางเห็ดแม่แล้ว</b> เปิดการ์ดเห็ด 3 ใบจากกองวางข้างกองเป็นตลาด จากนั้นดูการ์ดในมือแล้วเริ่มเล่น</p></div></li>
+      </ol>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>จำนวนผู้เล่น</th><th>สิ่งที่ต่างจากปกติ</th></tr></thead>
+          <tbody>
+            <tr><td><b>1 คน</b></td><td>เล่นกับบอท Spore-tomata เอาไทล์ดำออกทั้งหมด ดู <a href="#solo">เล่นกับบอท</a></td></tr>
+            <tr><td><b>2 คน</b></td><td>เตรียมเหมือนกันทุกอย่าง ยกเว้น<b>คนเล่นคนที่สองได้การ์ดเริ่มเพิ่ม 1 ใบ</b> (รวม 4 ใบ) <span class="unverified">ยังไม่ยืนยัน</span> · เพิ่มบอทเป็นผู้เล่นอีกคนได้</td></tr>
+            <tr><td><b>3 คน</b></td><td>เตรียมตามปกติ · เพิ่มบอทเป็นผู้เล่นคนที่ 4 ได้</td></tr>
+            <tr><td><b>4 คน</b></td><td>เตรียมตามปกติ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout green">
+        <h3>อยากเล่นสั้นลง <span class="en">Shorter Game Option</span></h3>
+        <p>ให้ทุกคนใช้แผ่นผู้เล่นแค่ <b>3 หรือ 4 แผ่น</b> เกมจะจบเมื่อย่อยสลายครบทุกแผ่นที่มี และเหรียญจบเกมมีค่าเท่าจำนวนแผ่น (3 แผ่น = 3 แต้ม · 4 แผ่น = 4 แต้ม) <span class="unverified">ยังไม่ยืนยัน</span></p>
+      </div>
+    </section>
+
+    <!-- TURN -->
+    <section id="turn">
+      <div class="sec-head"><span class="tag">หัวใจของเกม</span><h2>ในตาของคุณ <span class="en">Taking Turns</span></h2></div>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 150" role="img" aria-label="ตาหนึ่งทำ 2 แอ็กชันที่ต่างกัน ใช้แมลงได้ฟรีทุกเมื่อ แล้วส่งลูกเต๋าลมให้คนถัดไป">
+          <rect x="14" y="30" width="150" height="74" rx="14" class="s-surface2 s-stroke-acc" stroke-width="2"/>
+          <text x="89" y="62" text-anchor="middle" class="s-fg disp" font-size="17">แอ็กชัน 1</text>
+          <text x="89" y="86" text-anchor="middle" class="s-muted" font-size="12.5">เลือกจาก 6 อย่าง</text>
+          <text x="190" y="76" text-anchor="middle" class="s-acc disp" font-size="30">≠</text>
+          <rect x="216" y="30" width="150" height="74" rx="14" class="s-surface2 s-stroke-acc" stroke-width="2"/>
+          <text x="291" y="62" text-anchor="middle" class="s-fg disp" font-size="17">แอ็กชัน 2</text>
+          <text x="291" y="86" text-anchor="middle" class="s-muted" font-size="12.5">ต้องไม่ซ้ำแอ็กชัน 1</text>
+          <path d="M376 67 H404" class="s-stroke-muted" stroke-width="2.5"/><path d="M404 61 L414 67 L404 73Z" class="s-muted"/>
+          <rect x="420" y="30" width="206" height="74" rx="14" class="s-surface" stroke-dasharray="5 4" stroke-width="1.6" style="stroke:var(--muted)"/>
+          <text x="523" y="56" text-anchor="middle" class="s-fg disp" font-size="14.5">ส่งลูกเต๋าลมให้คนถัดไป</text>
+          <text x="523" y="78" text-anchor="middle" class="s-muted" font-size="12">(คู่มือแนะนำให้จ้องหน้าเขาด้วย)</text>
+          <text x="320" y="132" text-anchor="middle" class="s-blue tagf" font-size="13.5">ทุกเมื่อในตาของคุณ (ไม่นับเป็นแอ็กชัน): ใช้แมลง · แลกการ์ด 3 ใบเป็นแมลง 1 ตัว</text>
+        </svg></div>
+        <figcaption>เลือก 2 แอ็กชัน<b>ที่ต่างกัน</b> ทำทีละอย่างตามลำดับที่ชอบ เช่น ปล่อยสปอร์ แล้วงอกเห็ด · ห้ามปล่อยสปอร์ 2 ครั้งในตาเดียว (เว้นแต่มีพลังจากการย่อยสลายที่อนุญาต)</figcaption>
+      </figure>
+      <div class="acts">
+        <div class="act" style="--c:var(--blue)"><h3>ย้าย <span class="en">Move</span></h3><p>เดินเห็ดแม่ได้<b>ไม่เกิน 2 ไทล์</b> ข้ามได้เฉพาะด้านเรียบ (ไม่ข้ามมุม) เดิน 1 ช่องแล้วกลับที่เดิมได้ · เข้าไทล์ที่มีเห็ดแม่คนอื่นไม่ได้และเดินผ่านก็ไม่ได้ · ลงหรือ<b>เดินผ่าน</b>ไทล์ที่มีแมลง = เก็บแมลง</p></div>
+        <div class="act" style="--c:var(--accent-strong)"><h3>ปล่อยสปอร์ <span class="en">Spore</span></h3><p>ประกาศว่าจะปล่อยจากเห็ดดอกไหน (เห็ดแม่หรือเห็ดที่งอกแล้ว) ทอยลูกเต๋าลม แล้ววางสปอร์ตามรูปแบบ ดู <a href="#spore">ปล่อยสปอร์</a></p></div>
+        <div class="act" style="--c:var(--green)"><h3>สำรวจ <span class="en">Explore</span></h3><p>เปิดไทล์บนสุดของกองไหนก็ได้ 1 แผ่น ต่อเข้ากระดานตรงไหนก็ได้ ขอให้<b>ด้านเรียบแตะไทล์อื่นอย่างน้อย 1 ด้าน</b> ถ้ามีรูปแมลง วางโทเคนแมลงบนไทล์นั้นทันที</p></div>
+        <div class="act" style="--c:var(--accent)"><h3>งอกเห็ด <span class="en">Fruit</span></h3><p>จ่ายสปอร์ที่<b>เชื่อมกัน</b>บนไทล์สีตรงตามการ์ดในมือ แล้ววางโทเคนเห็ดลงกระดาน ได้แต้มบนการ์ด ดู <a href="#fruit">งอกเห็ด</a></p></div>
+        <div class="act" style="--c:#8a5aa0"><h3>ย่อยสลาย <span class="en">Decay</span></h3><p>เห็ดที่ปล่อยสปอร์<b>ครบ 2 ครั้ง</b>แล้วเท่านั้น สอดการ์ดใต้แผ่นผู้เล่น เอาโทเคนกลับ รับผลบนการ์ด ดู <a href="#decay">ย่อยสลาย</a></p></div>
+        <div class="act" style="--c:var(--muted)"><h3>ค้นพบ <span class="en">Discover</span></h3><p>หยิบการ์ดเห็ด 1 ใบ จากตลาดที่เปิดอยู่ 3 ใบ หรือใบบนสุดของกอง (คว่ำ) <b>ไม่จำกัดจำนวนการ์ดในมือ</b> · จบตาแล้วค่อยเติมตลาดให้ครบ 3 ใบ</p></div>
+      </div>
+    </section>
+
+    <!-- SPORE -->
+    <section id="spore">
+      <div class="sec-head"><span class="tag">เรื่องที่งงที่สุด</span><h2>ปล่อยสปอร์ & ทิศลม <span class="en">Spore · Wind Direction</span></h2></div>
+      <ol class="steps">
+        <li><div class="body"><h3>เลือกเห็ด <span class="en">Mushroom Selection</span></h3><p>พูดออกมาก่อนทอยว่าจะปล่อยจากเห็ดดอกไหน: <b>เห็ดแม่</b> (ปล่อย 2 ก้อนเสมอ ไม่จำกัดครั้ง) หรือ<b>เห็ดที่งอกแล้ว</b> (ปล่อยตามเลขในวงกลมบนการ์ด ได้แค่ 2 ครั้ง)</p></div></li>
+        <li><div class="body"><h3>เลื่อนตัวนับ <span class="en">Spore Counter</span></h3><p>ถ้าเป็นเห็ดที่งอกแล้ว เลื่อนตัวนับสปอร์ของแผ่นนั้นไป 1 ช่อง<b>ก่อน</b>วางสปอร์ (กันลืม) ช่องสี → 1 → 2 พอถึงช่อง 2 แปลว่าครบแล้ว ย่อยสลายได้</p></div></li>
+        <li><div class="body"><h3>ทอยลูกเต๋าลม <span class="en">Wind Direction</span></h3><p>ดูสัญลักษณ์ที่ทอยได้ (O U A) แล้วหาด้านของ<b>ไทล์ที่เห็ดยืนอยู่</b>ที่มีสัญลักษณ์เดียวกัน สัญลักษณ์บนไทล์อื่นไม่ต้องสนใจ</p></div></li>
+        <li><div class="body"><h3>วางสปอร์ <span class="en">Spore Distribution</span></h3><p>ก้อนที่ 1 วางบน<b>ไทล์เดียวกับเห็ดเสมอ</b> ก้อนที่ 2 ไหลข้ามด้านที่ตรงกับลมไปไทล์ถัดไป ก้อนต่อ ๆ ไปกระจายออกเป็นรูปสามเหลี่ยมใหญ่ ข้ามด้านเรียบเท่านั้น</p></div></li>
+      </ol>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 262" role="img" aria-label="รูปแบบการกระจายสปอร์เป็นสามเหลี่ยมใหญ่ ก้อนที่ 1 บนไทล์เห็ด ก้อนที่ 2 ข้ามด้านตามลม ก้อนที่ 3 และ 4 ไปซ้ายขวา ก้อนที่ 5 และ 6 ถัดลงไป">
+          <g class="tile">
+            <path class="t-green" d="M160 20 L120 89 L200 89Z"/>
+            <path class="t-yellow" d="M120 89 L80 158 L160 158Z"/><path class="t-brown" d="M120 89 L200 89 L160 158Z"/><path class="t-red" d="M200 89 L160 158 L240 158Z"/>
+            <path class="t-green" d="M80 158 L40 227 L120 227Z"/><path class="t-black" d="M80 158 L160 158 L120 227Z"/><path class="t-yellow" d="M160 158 L120 227 L200 227Z"/><path class="t-green" d="M160 158 L240 158 L200 227Z"/><path class="t-brown" d="M240 158 L200 227 L280 227Z"/>
+          </g>
+          <path d="M122 89 H198" class="s-stroke-acc" stroke-width="5" stroke-linecap="round"/>
+          <g transform="translate(160 50)" class="p-blue" stroke="#fff" stroke-width="1.2"><path d="M-11 1 Q0 -15 11 1Z"/><rect x="-3.5" y="0" width="7" height="9" rx="2"/></g>
+          <path d="M160 84 V100" class="s-stroke-acc" stroke-width="3"/><path d="M154 98 L160 108 L166 98Z" class="s-acc"/>
+          <g class="p-blue spore">
+            <rect x="148" y="66" width="9" height="9" rx="1.5"/><rect x="150" y="113" width="9" height="9" rx="1.5"/>
+            <rect x="106" y="130" width="9" height="9" rx="1.5"/><rect x="196" y="130" width="9" height="9" rx="1.5"/>
+            <rect x="106" y="178" width="9" height="9" rx="1.5"/><rect x="196" y="178" width="9" height="9" rx="1.5"/>
+          </g>
+          <g font-size="11" class="tagf" text-anchor="middle">
+            <circle cx="170" cy="71" r="8" class="s-surface"/><text x="170" y="75" class="s-fg">1</text>
+            <circle cx="172" cy="118" r="8" class="s-surface"/><text x="172" y="122" class="s-fg">2</text>
+            <rect x="117" y="142" width="26" height="15" rx="7" class="s-surface"/><text x="130" y="153" class="s-fg">3/4</text>
+            <rect x="177" y="142" width="26" height="15" rx="7" class="s-surface"/><text x="190" y="153" class="s-fg">3/4</text>
+            <rect x="117" y="190" width="26" height="15" rx="7" class="s-surface"/><text x="130" y="201" class="s-fg">5/6</text>
+            <rect x="177" y="190" width="26" height="15" rx="7" class="s-surface"/><text x="190" y="201" class="s-fg">5/6</text>
+          </g>
+          <text x="160" y="250" text-anchor="middle" class="s-muted" font-size="12">เส้นส้ม = ด้านที่ตรงกับสัญลักษณ์ที่ทอยได้</text>
+          <!-- die faces -->
+          <text x="460" y="26" text-anchor="middle" class="s-fg disp" font-size="14.5">ลูกเต๋าลม 3 สัญลักษณ์</text>
+          <g class="tagf" font-size="22" text-anchor="middle">
+            <rect x="370" y="38" width="44" height="44" rx="9" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><text x="392" y="68" class="s-fg">O</text>
+            <rect x="438" y="38" width="44" height="44" rx="9" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><text x="460" y="68" class="s-acc">U</text>
+            <rect x="506" y="38" width="44" height="44" rx="9" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><text x="528" y="68" class="s-fg">A</text>
+          </g>
+          <path d="M390 236 L530 236 L460 115Z" class="tile t-green"/>
+          <path d="M392 236 H528" class="s-stroke-acc" stroke-width="5" stroke-linecap="round"/>
+          <g class="tagf" font-size="17" text-anchor="middle"><text x="460" y="256" class="s-acc">U</text><text x="410" y="176" class="s-fg">O</text><text x="510" y="176" class="s-fg">A</text></g>
+          <g transform="translate(460 196)" class="p-blue" stroke="#fff" stroke-width="1.2"><path d="M-11 1 Q0 -15 11 1Z"/><rect x="-3.5" y="0" width="7" height="9" rx="2"/></g>
+          <text x="590" y="172" text-anchor="middle" class="s-muted" font-size="12">ทอยได้ U</text>
+          <text x="590" y="190" text-anchor="middle" class="s-muted" font-size="12">→ สปอร์ไหล</text>
+          <text x="590" y="208" text-anchor="middle" class="s-muted" font-size="12">ออกด้าน U</text>
+        </svg></div>
+        <figcaption>ตัวอย่างเห็ดที่ปล่อย 4 สปอร์: ก้อน 1 บนไทล์เห็ด · ก้อน 2 ข้ามด้าน U · ก้อน 3–4 ไปไทล์ซ้ายและขวาของก้อน 2 · ถ้าปล่อยแค่ 3 ก้อน ก้อนที่ 3 <b>เลือกเองได้</b>ว่าจะไปซ้ายหรือขวา · ปล่อยมากกว่า 4 ก้อนก็ไหลต่อลงไปในสามเหลี่ยมใหญ่ (5/6) · ตำแหน่งสัญลักษณ์ในภาพเป็นตัวอย่าง ให้ดูจากไทล์จริง</figcaption>
+      </figure>
+      <div class="callout blue">
+        <h3>ไทล์ไม่พอ หรือลมพัดออกนอกกระดาน</h3>
+        <ul>
+          <li>วางสปอร์ได้เฉพาะไทล์ที่มีอยู่จริง ถ้ารูปสามเหลี่ยมใหญ่มีไทล์ไม่ครบ ให้<b>เติมเท่าที่มีไทล์</b>ในพื้นที่นั้น</li>
+          <li>ถ้าลมชี้ออกขอบกระดาน แล้วในพื้นที่นั้นมีไทล์ให้วางแค่ 2 แผ่น ก้อนที่เหลือ<b>ไม่ได้วาง</b> (เก็บไว้ในกองตัวเอง)</li>
+          <li>เห็ดที่งอกหลายดอก: ต้องให้<b>ทุกดอกปล่อยสปอร์ครั้งแรกก่อน</b> ถึงจะปล่อยครั้งที่สองจากดอกไหนได้</li>
+          <li>สปอร์หมดกอง (30 ก้อน) = วางไม่ได้อีก ได้คืนทางเดียวคือจ่ายสปอร์ตอนงอกเห็ด</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FRUIT -->
+    <section id="fruit">
+      <div class="sec-head"><span class="tag">ได้แต้ม</span><h2>งอกเห็ด <span class="en">Fruit</span></h2></div>
+      <div class="types">
+        <div class="type"><h3>1 · อ่านการ์ด <span class="en">Card Anatomy</span></h3><p>ชื่อเห็ด (ไทย/ละติน) · <b>เลขในเพชรทอง = แต้ม</b> · ช่องสีด้านซ้าย = สปอร์ที่ต้องจ่าย (สีไหน กี่ก้อน) · เลขในวงกลม = จำนวนสปอร์ที่ปล่อย · แถบล่าง = ผลตอนย่อยสลาย</p></div>
+        <div class="type"><h3>2 · จ่ายสปอร์ <span class="en">Spend Spores</span></h3><p>ต้องมีสปอร์ครบจำนวนบนไทล์<b>สีตรงกัน</b> และทุกก้อนต้อง<b>อยู่ในเครือข่ายเดียวกัน</b> ไทล์ดำใช้แทนสีไหนก็ได้ · เก็บสปอร์ที่จ่ายกลับกองตัวเอง (ถ้าเป็นสปอร์คนอื่นที่เรายึดไว้ คืนกองเจ้าของ)</p></div>
+        <div class="type"><h3>3 · วางเห็ด <span class="en">Place Token</span></h3><p>หยิบโทเคนเห็ดจากแผ่นผู้เล่นแผ่นไหนก็ได้ที่ว่าง วางการ์ดลงบนแผ่นนั้นแทน แล้ววางโทเคนเห็ดบน<b>ไทล์ที่จ่ายสปอร์ไป</b>ไทล์ใดไทล์หนึ่ง</p></div>
+      </div>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 170" role="img" aria-label="ตัวอย่างการงอกเห็ดที่ต้องใช้สปอร์น้ำตาล 2 ก้อนและเหลือง 1 ก้อนในเครือข่ายเดียวกัน">
+          <!-- card -->
+          <rect x="18" y="14" width="120" height="142" rx="10" class="s-surface s-stroke-muted" stroke-width="1.4"/>
+          <text x="30" y="34" class="s-fg disp" font-size="12.5">เห็ดตัวอย่าง</text>
+          <path d="M116 20 l10 12 l-10 12 l-10 -12Z" fill="#d9a441"/><text x="116" y="37" text-anchor="middle" class="tagf" font-size="12" fill="#2a2118">4</text>
+          <rect x="28" y="52" width="14" height="14" rx="2" class="t-brown"/><rect x="28" y="70" width="14" height="14" rx="2" class="t-brown"/><rect x="28" y="88" width="14" height="14" rx="2" class="t-yellow"/>
+          <path d="M60 104 Q84 60 112 104Z" class="s-acc"/><rect x="80" y="102" width="12" height="22" rx="4" class="s-surface2"/>
+          <circle cx="118" cy="122" r="10" class="s-surface2 s-stroke-muted" stroke-width="1"/><text x="118" y="126" text-anchor="middle" class="tagf s-fg" font-size="11">3</text>
+          <rect x="18" y="134" width="120" height="22" rx="0" class="s-surface2"/><text x="78" y="149" text-anchor="middle" class="s-muted" font-size="10.5">ผลตอนย่อยสลาย</text>
+          <path d="M150 85 H186" class="s-stroke-muted" stroke-width="2.4"/><path d="M186 79 L196 85 L186 91Z" class="s-muted"/>
+          <!-- tiles row -->
+          <g class="tile">
+            <path class="t-brown" d="M210 120 L290 120 L250 51Z"/><path class="t-brown" d="M250 51 L330 51 L290 120Z"/><path class="t-yellow" d="M290 120 L370 120 L330 51Z"/><path class="t-red" d="M330 51 L410 51 L370 120Z"/><path class="t-black" d="M370 120 L450 120 L410 51Z"/>
+          </g>
+          <g class="p-blue spore"><rect x="245" y="95" width="9" height="9" rx="1.5"/><rect x="285" y="70" width="9" height="9" rx="1.5"/><rect x="326" y="92" width="9" height="9" rx="1.5"/><rect x="365" y="70" width="9" height="9" rx="1.5"/></g>
+          <text x="330" y="146" text-anchor="middle" class="s-good tagf" font-size="13">น้ำตาล 2 + เหลือง 1 เชื่อมกัน ✓</text>
+          <text x="530" y="66" text-anchor="middle" class="s-fg disp" font-size="13.5">จ่าย 3 ก้อนนี้</text>
+          <text x="530" y="88" text-anchor="middle" class="s-muted" font-size="12">วางเห็ดได้บนไทล์น้ำตาล</text>
+          <text x="530" y="106" text-anchor="middle" class="s-muted" font-size="12">หรือเหลืองที่จ่ายไป</text>
+          <text x="530" y="124" text-anchor="middle" class="s-muted" font-size="12">(ไทล์ละ 1 ดอกเท่านั้น)</text>
+          <text x="530" y="148" text-anchor="middle" class="s-acc tagf" font-size="14">+4 แต้มทันที</text>
+        </svg></div>
+        <figcaption>การ์ดต้องการน้ำตาล 2 เหลือง 1 · สปอร์ฟ้าบนไทล์น้ำตาล 2 แผ่นกับเหลือง 1 แผ่นต่อกันอยู่ จึงจ่ายได้ · สปอร์บนไทล์แดงไม่ได้ใช้ ยังอยู่ที่เดิม · ภาพการ์ดเป็นภาพจำลอง ไม่ใช่การ์ดจริง</figcaption>
+      </figure>
+      <div class="callout">
+        <h3>กติกาที่ต้องจำตอนงอกเห็ด</h3>
+        <ul>
+          <li><b>1 ไทล์มีเห็ดที่งอกได้ 1 ดอก</b> (ของใครก็ตาม) แต่ไทล์ที่เห็ดแม่ของเรายืนอยู่ งอกเห็ดได้ ถ้าจ่ายสปอร์จากไทล์นั้น</li>
+          <li>การ์ดบางใบมีช่องเปล่าไม่มีสี = ใช้สปอร์จากไทล์สีไหนก็ได้ (คู่มืออธิบายไว้ในหัวข้อบอท)</li>
+          <li>เห็ดที่งอกแล้ว<b>ได้แต้มทันที</b> และนับตอนจบเกมด้วย ไม่ว่าจะย่อยสลายแล้วหรือยัง</li>
+          <li>มีโทเคนเห็ดคนละ 5 ตัว ถ้าทั้ง 5 แผ่นมีการ์ดวางอยู่หมด ต้องย่อยสลายก่อนถึงจะงอกดอกใหม่ได้</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- NETWORK -->
+    <section id="network">
+      <div class="sec-head"><span class="tag">แย่งพื้นที่</span><h2>เครือข่าย ยึดไทล์ และบล็อก <span class="en">Network · Domain · Blocking</span></h2></div>
+      <p class="prose"><b>เครือข่าย</b> <span class="en">network</span> = ชิ้นสีของคุณทุกชิ้นที่อยู่ติดกันบนกระดาน (สปอร์ เห็ดที่งอก เห็ดแม่) มีหลายเครือข่ายพร้อมกันได้ ตอนงอกเห็ด สปอร์ที่จ่ายต้องมาจากเครือข่ายเดียวกัน เห็ดแม่หรือเห็ดที่งอกช่วยเชื่อมสปอร์ที่ขาดกันได้</p>
+      <p class="prose"><b>ยึดไทล์</b> <span class="en">domain</span> = ชิ้นใหญ่ (เห็ดแม่ หรือโทเคนเห็ด) ที่อยู่บนไทล์ไหน เจ้าของชิ้นนั้น<b>ใช้สปอร์ทุกก้อนบนไทล์นั้นได้เหมือนเป็นของตัวเอง</b> รวมถึงสปอร์ของคนอื่น และสปอร์ของคนอื่นบนไทล์นั้นถูกตัดออกจากเครือข่ายของเจ้าของเดิม</p>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 230" role="img" aria-label="เห็ดแม่สีแดงยืนกลางเครือข่ายสปอร์สีฟ้า ตัดเครือข่ายฟ้าออกเป็นสองส่วน และแดงใช้สปอร์ฟ้าบนไทล์นั้นได้">
+          <text x="320" y="30" text-anchor="middle" class="s-bad tagf" font-size="13">B · เห็ดแม่แดงยึดไทล์นี้ ใช้สปอร์ฟ้าก้อนนี้ได้</text>
+          <path d="M320 36 V48" class="s-stroke-bad" stroke-width="2"/>
+          <g class="tile">
+            <path class="t-green" d="M160 119 L240 119 L200 50Z"/><path class="t-brown" d="M200 50 L280 50 L240 119Z"/><path class="t-yellow" d="M240 119 L320 119 L280 50Z"/><path class="t-red" d="M280 50 L360 50 L320 119Z"/>
+            <path class="t-brown" d="M320 119 L400 119 L360 50Z"/><path class="t-green" d="M360 50 L440 50 L400 119Z"/><path class="t-yellow" d="M400 119 L480 119 L440 50Z"/><path class="t-black" d="M440 50 L520 50 L480 119Z"/>
+          </g>
+          <g transform="translate(200 90)" class="p-blue" stroke="#fff" stroke-width="1.2"><path d="M-10 1 Q0 -14 10 1Z"/><rect x="-3" y="0" width="6" height="8" rx="2"/></g>
+          <g class="p-blue spore"><rect x="210" y="96" width="8" height="8" rx="1.5"/><rect x="236" y="64" width="8" height="8" rx="1.5"/><rect x="276" y="94" width="8" height="8" rx="1.5"/><rect x="304" y="58" width="8" height="8" rx="1.5"/><rect x="356" y="94" width="8" height="8" rx="1.5"/><rect x="396" y="64" width="8" height="8" rx="1.5"/></g>
+          <g transform="translate(325 76)" class="p-red" stroke="#fff" stroke-width="1.2"><path d="M-12 1 Q0 -17 12 1Z"/><rect x="-4" y="0" width="8" height="10" rx="2"/></g>
+          <path d="M164 134 H314" class="s-stroke-blue" stroke-width="3" stroke-linecap="round"/>
+          <path d="M326 134 H436" class="s-stroke-muted" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+          <text x="240" y="156" text-anchor="middle" class="s-blue tagf" font-size="13">C · เครือข่ายที่มีเห็ดฟ้า</text>
+          <text x="382" y="156" text-anchor="middle" class="s-muted tagf" font-size="13">A · ถูกตัดขาด</text>
+          <g font-size="12" class="s-muted">
+            <rect x="100" y="188" width="10" height="10" rx="2" class="p-blue spore"/><text x="116" y="197">สปอร์ฟ้า</text>
+            <g transform="translate(206 194)" class="p-blue"><path d="M-9 1 Q0 -12 9 1Z"/><rect x="-3" y="0" width="6" height="7" rx="2"/></g><text x="220" y="197">เห็ดฟ้าที่งอกแล้ว</text>
+            <g transform="translate(350 194)" class="p-red"><path d="M-10 1 Q0 -13 10 1Z"/><rect x="-3" y="0" width="6" height="8" rx="2"/></g><text x="366" y="197">เห็ดแม่แดง</text>
+          </g>
+        </svg></div>
+        <figcaption>ฟ้ามีสปอร์ 6 ก้อน แต่เห็ดแม่แดงยืนบนไทล์แดง (B) จึงแบ่งฟ้าเป็น 2 เครือข่าย: C (3 ก้อน) กับ A (2 ก้อน) ใช้รวมกันไม่ได้ · ถ้าเห็ดแม่แดงย้ายออก ทุกก้อนกลับมาเชื่อมเป็นเครือข่ายเดียว</figcaption>
+      </figure>
+      <div class="types">
+        <div class="type"><h3>บล็อกเห็ด <span class="en">Blocking</span></h3><p>เดินเห็ดแม่ไปยืน<b>บนไทล์ที่มีเห็ดที่งอกของคนอื่น</b> เห็ดดอกนั้นจะปล่อยสปอร์และย่อยสลายไม่ได้ จนกว่าเห็ดแม่จะออกไป เจ้าของเห็ดแก้ได้ด้วยแมลง 2 ตัวย้ายเห็ดแม่ตัวนั้นออก</p></div>
+        <div class="type"><h3>เห็ดแม่ซ้อนกันไม่ได้ <span class="en">Mother Mushrooms</span></h3><p>เห็ดแม่ 2 ตัว<b>อยู่ไทล์เดียวกันไม่ได้</b> และเดินผ่านไทล์ที่มีเห็ดแม่คนอื่นก็ไม่ได้ จึงบล็อกเห็ดแม่ด้วยกันไม่ได้ แต่ใช้ขวางทางเดินได้</p></div>
+        <div class="type"><h3>ทำไมต้องเดินเห็ดแม่ <span class="en">Why Move</span></h3><p>เพื่อไปหาไทล์สีที่ต้องใช้ ยึดสปอร์คนอื่น ขวางพื้นที่ บล็อกเห็ดคู่แข่ง และ<b>เป็นทางเดียวที่เก็บแมลงจากกระดานได้</b></p></div>
+      </div>
+    </section>
+
+    <!-- DECAY -->
+    <section id="decay">
+      <div class="sec-head"><span class="tag">พลังพิเศษ + จบเกม</span><h2>ย่อยสลาย <span class="en">Decay</span></h2></div>
+      <p class="prose">เห็ดที่งอกแล้วปล่อยสปอร์ได้ 2 ครั้ง พอตัวนับไปถึงช่อง 2 คุณ<b>เลือกได้</b>ว่าจะย่อยสลายเมื่อไร (ไม่บังคับ) การย่อยสลายเป็นทางเดียวที่ทำให้เกมเดินไปสู่จุดจบ และได้พลังจากการ์ด</p>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 236" role="img" aria-label="สามขั้นของเห็ดบนแผ่นผู้เล่น งอกแล้ว ปล่อยสปอร์ครบสองครั้ง แล้วย่อยสลายโดยสอดการ์ดใต้แผ่น">
+          <g font-size="13" class="disp" text-anchor="middle"><text x="105" y="22" class="s-fg">1 · เพิ่งงอก</text><text x="320" y="22" class="s-fg">2 · ปล่อยสปอร์ครบ 2 ครั้ง</text><text x="535" y="22" class="s-fg">3 · ย่อยสลาย</text></g>
+          <!-- stage 1 -->
+          <g transform="translate(45 36)">
+            <rect width="120" height="150" rx="8" class="s-surface2 s-stroke-muted" stroke-width="1.3"/>
+            <circle cx="30" cy="18" r="8" class="p-blue"/><circle cx="60" cy="18" r="8" class="s-surface s-stroke-muted"/><circle cx="90" cy="18" r="8" class="s-surface s-stroke-muted"/>
+            <text x="60" y="22" text-anchor="middle" class="s-muted tagf" font-size="10">1</text><text x="90" y="22" text-anchor="middle" class="s-muted tagf" font-size="10">2</text>
+            <rect x="12" y="36" width="96" height="104" rx="7" class="s-surface s-stroke-muted" stroke-width="1"/>
+            <path d="M34 94 Q60 52 86 94Z" class="s-acc"/><rect x="54" y="92" width="12" height="24" rx="4" class="s-surface2"/>
+          </g>
+          <path d="M178 111 H206" class="s-stroke-muted" stroke-width="2.4"/><path d="M206 105 L216 111 L206 117Z" class="s-muted"/>
+          <!-- stage 2 -->
+          <g transform="translate(260 36)">
+            <rect width="120" height="150" rx="8" class="s-surface2 s-stroke-muted" stroke-width="1.3"/>
+            <circle cx="30" cy="18" r="8" class="s-surface s-stroke-muted"/><circle cx="60" cy="18" r="8" class="s-surface s-stroke-muted"/><circle cx="90" cy="18" r="8" class="p-blue"/>
+            <text x="60" y="22" text-anchor="middle" class="s-muted tagf" font-size="10">1</text>
+            <rect x="12" y="36" width="96" height="104" rx="7" class="s-surface s-stroke-muted" stroke-width="1"/>
+            <path d="M34 94 Q60 52 86 94Z" class="s-acc"/><rect x="54" y="92" width="12" height="24" rx="4" class="s-surface2"/>
+          </g>
+          <path d="M393 111 H421" class="s-stroke-muted" stroke-width="2.4"/><path d="M421 105 L431 111 L421 117Z" class="s-muted"/>
+          <!-- stage 3 -->
+          <g transform="translate(475 36)">
+            <rect x="12" y="120" width="96" height="58" rx="7" class="s-surface s-stroke-muted" stroke-width="1"/>
+            <rect x="12" y="160" width="96" height="18" class="s-surface2"/>
+            <text x="60" y="173" text-anchor="middle" class="s-muted" font-size="9.5">ผลย่อยสลาย</text>
+            <rect width="120" height="150" rx="8" class="s-surface2 s-stroke-muted" stroke-width="1.3"/>
+            <circle cx="30" cy="18" r="8" class="p-blue"/><circle cx="60" cy="18" r="8" class="s-surface s-stroke-muted"/><circle cx="90" cy="18" r="8" class="s-surface s-stroke-muted"/>
+            <text x="60" y="22" text-anchor="middle" class="s-muted tagf" font-size="10">1</text><text x="90" y="22" text-anchor="middle" class="s-muted tagf" font-size="10">2</text>
+            <g transform="translate(60 82)" class="p-blue"><path d="M-16 1 Q0 -22 16 1Z"/><rect x="-5" y="0" width="10" height="13" rx="3"/></g>
+          </g>
+          <text x="535" y="232" text-anchor="middle" class="s-acc tagf" font-size="12.5">การ์ดสอดใต้แผ่น · โทเคนกลับ · ตัวนับรีเซ็ต</text>
+        </svg></div>
+        <figcaption>ตัวนับสปอร์เดินจากช่องสี → 1 → 2 · พอย่อยสลาย การ์ดเลื่อนไปอยู่ใต้แผ่นผู้เล่น (ยังเห็นแถบผลล่าง) แผ่นนั้นว่างพร้อมงอกเห็ดดอกใหม่</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><div class="body"><h3>สอดการ์ดใต้แผ่น <span class="en">Slide the card</span></h3><p>เอาการ์ดออกจากบนแผ่นผู้เล่น สอดไว้ใต้แผ่นเดิม ใต้แผ่นเดียวกันสอดซ้อนได้ไม่จำกัด</p></div></li>
+        <li><div class="body"><h3>เอาโทเคนกลับ <span class="en">Return the token</span></h3><p>หยิบโทเคนเห็ดดอกนั้นออกจากกระดาน วางกลับบนแผ่นผู้เล่นแผ่นเดิม</p></div></li>
+        <li><div class="body"><h3>รีเซ็ตตัวนับ <span class="en">Reset the counter</span></h3><p>เลื่อนตัวนับสปอร์กลับไปช่องซ้ายสุด</p></div></li>
+        <li><div class="body"><h3>ทำผลบนการ์ด <span class="en">Resolve the decay action</span></h3><p>ทำตามแถบล่างของการ์ด แบ่งเป็น 3 แบบด้านล่าง</p></div></li>
+      </ol>
+      <div class="types">
+        <div class="type"><h3>⚡ ทันที <span class="en">Instant Action</span></h3><p>ต้องทำทันทีตอนย่อยสลาย เช่น ย้ายเห็ดแม่คู่แข่ง จั่วการ์ด 2 ใบ ได้แมลง 1 ตัว เอาสปอร์ออกจากไทล์ ขโมยการ์ดคู่แข่งแบบสุ่ม ย้ายไทล์ขอบนอก</p></div>
+        <div class="type"><h3>🔗 อัปเกรดเกม <span class="en">Game Upgrade</span> (ชมพู)</h3><p>มีผลกับคุณทันทีจนจบเกม เช่น เห็ดแม่เดินได้ 3 ช่อง เห็ดแม่ปล่อยสปอร์ 3 ก้อน ทำแอ็กชันเดียวกัน 2 ครั้งในตาได้ (แต่ยังได้ 2 แอ็กชันเท่าเดิม)</p></div>
+        <div class="type"><h3>⬆ อัปเกรดเห็ด <span class="en">Mushroom Upgrade</span></h3><p>มีผลกับเห็ด<b>ที่งอกบนแผ่นนี้ในอนาคต</b>เท่านั้น เช่น เห็ดที่งอกบนแผ่นนี้ปล่อยสปอร์เพิ่ม 1 ก้อน</p></div>
+      </div>
+      <p class="note">ผลอัปเกรดแบบเดียวกัน<b>ไม่ซ้อนกัน</b> เช่น ย่อยสลายการ์ด "เห็ดแม่เดินได้ 3" สองใบ ก็ยังเดินได้ 3 ไม่ใช่ 6 · ชื่อผลในตัวอย่างแปลเอง ให้อ่านจากการ์ดจริง</p>
+    </section>
+
+    <!-- INSECTS -->
+    <section id="insects">
+      <div class="sec-head"><span class="tag">แอ็กชันฟรี</span><h2>แมลง <span class="en">Insect Tokens</span></h2></div>
+      <div class="types">
+        <div class="type"><h3>ได้แมลงยังไง <span class="en">Placement &amp; Collection</span></h3><p>ไทล์ใหม่ที่มีรูปแมลง ต้องวางโทเคนแมลงทันที · เก็บได้ด้วย<b>เห็ดแม่เท่านั้น</b> (ลงหรือเดินผ่านไทล์) เห็ดที่งอกเก็บไม่ได้ · หรือ<b>แลกการ์ดในมือ 3 ใบ = แมลง 1 ตัว</b> ทุกเมื่อในตาตัวเอง</p></div>
+        <div class="type"><h3>ใช้ 2 ตัว <span class="en">Two insect tokens</span></h3><p>ย้ายเห็ดแม่<b>ของคนอื่น</b>ไปไทล์ไหนก็ได้บนกระดาน ที่ไม่มีเห็ดแม่ตัวอื่นอยู่ (ย้ายเห็ดแม่ตัวเองไม่ได้)</p></div>
+        <div class="type"><h3>ใช้ 1 ตัว <span class="en">One insect token</span></h3><p>เปลี่ยนตลาด: ทิ้งการ์ด 3 ใบที่เปิดอยู่ เปิดใหม่ 3 ใบ <span class="unverified">ยังไม่ยืนยัน</span></p></div>
+        <div class="type"><h3>เก็บไว้เป็นแต้ม <span class="en">Insects as Points</span></h3><p>จบเกม <b>ทุก 2 ตัว = 1 แต้ม</b> ปัดลง (3 ตัว = 1 แต้ม · 5 ตัว = 2 แต้ม) มีแมลงทั้งหมด 20 ตัว = แต้มลอยอยู่ 10 แต้ม</p></div>
+      </div>
+      <p class="note">ใช้แมลงตอนไหนก็ได้ในตาของตัวเอง <b>ไม่นับเป็น 1 ใน 2 แอ็กชัน</b> ใช้แล้วคืนกองกลาง</p>
+    </section>
+
+    <!-- END -->
+    <section id="end">
+      <div class="sec-head"><span class="tag">ตัดสินผล</span><h2>จบเกม และนับแต้ม <span class="en">Game End</span></h2></div>
+      <p class="prose">เกมจบ<b>ทันที</b>เมื่อผู้เล่นคนใดมีเห็ดที่ย่อยสลายแล้วอย่างน้อย 1 ใบ<b>ใต้แผ่นผู้เล่นครบทั้ง 5 แผ่น</b> ไม่มีใครได้เล่นต่ออีก ถ้าย่อยสลายเป็นแอ็กชันแรกของตา ก็ไม่ได้ทำแอ็กชันที่สอง คนที่ทำให้เกมจบได้เหรียญจบเกม แล้วทุกคนรวมแต้ม ใครแต้มมากสุดชนะ</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>สิ่งที่นับ</th><th>แต้ม</th><th>ตัวอย่าง</th></tr></thead>
+          <tbody>
+            <tr><td><b>เห็ดทุกดอกที่เคยงอก</b><br><span class="en">fruited &amp; decayed mushrooms</span></td><td>เลขในเพชรทองบนการ์ด ทั้งใบที่อยู่บนแผ่นและใบที่สอดใต้แผ่น</td><td>6 ใบ: 4 + 3 + 6 + 2 + 5 + 4 = <b>24</b></td></tr>
+            <tr><td><b>แมลง</b><br><span class="en">insect tokens</span></td><td>1 แต้ม ต่อ 2 ตัว ปัดลง</td><td>5 ตัว → <b>2</b></td></tr>
+            <tr><td><b>เหรียญจบเกม</b><br><span class="en">End Game Token</span></td><td>5 แต้ม (เกมสั้น 3 หรือ 4 ตามจำนวนแผ่น)</td><td>คนที่ทำให้จบ → <b>5</b></td></tr>
+            <tr class="grp"><td colspan="3">รวมตัวอย่าง: 24 + 2 + 5 = 31 แต้ม</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout blue"><h3>เสมอกัน <span class="en">Tiebreaker</span></h3><p>ใคร<b>งอกเห็ดได้มากกว่า</b> (นับจำนวนดอก) ชนะ · ยังเสมอ ใคร<b>มีแมลงมากกว่า</b>ชนะ · ยังเสมออีก ชนะร่วมกัน</p></div>
+      <p class="note">ตัวเลขในตัวอย่างเป็นตัวเลขสมมติ · ถ้ากล่องพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <!-- SOLO -->
+    <section id="solo">
+      <div class="xhead" style="--c:#8a4a2a"><span class="tag">โหมดพิเศษ · AUTOMATA (SPORE-TOMATA)</span><h2>เล่นกับบอท</h2><p>บอทเห็ดที่ขับด้วยการ์ด ใช้เล่นคนเดียว หรือเพิ่มเป็นผู้เล่นอีกคนในเกม 2–3 คน</p><div class="xmeta"><span>การ์ดบอท 10 ใบ</span><span>การ์ดอ้างอิง 2 ใบ</span><span>ระดับ: เขียว = กลาง · เหลือง = ยาก</span></div></div>
+      <ol class="steps">
+        <li><div class="body"><h3>เตรียม <span class="en">Automata Set Up</span></h3>
+          <ul>
+            <li>ตั้งกระดานเหมือนเกม 2–4 คน ถ้า<b>เล่นคนเดียว ให้เอาไทล์ดำออกทั้งหมด</b> และจัดแผ่นผู้เล่นเฉพาะของคุณ</li>
+            <li>สับการ์ดบอทคว่ำไว้ วางการ์ดอ้างอิงบอทใบใหญ่ 2 ใบเรียงกัน เลือกสีให้บอท วางตัวนับสปอร์บนวงกลมที่มีเลขจุดของการ์ดใบที่สอง (Spore-tomata) โทเคนเห็ดกับสปอร์วางใกล้ ๆ</li>
+            <li>บอทได้การ์ดเห็ด 5 ใบ (คว่ำ) กับแมลง 2 ตัว <span class="unverified">ยังไม่ยืนยัน</span></li>
+            <li>เล่นคนเดียว: คุณเล่นก่อน วางเห็ดแม่ของคุณ แล้ววางเห็ดแม่บอท<b>ฝั่งตรงข้าม</b> · หลายคน: บอทเล่นท้ายสุดเสมอ เห็ดแม่บอทวางให้ห่างจากทุกคนเท่า ๆ กัน</li>
+          </ul></div></li>
+        <li><div class="body"><h3>ตาของบอท <span class="en">How to Play</span></h3><p>เปิดการ์ดบอท 1 ใบวางบนการ์ดอ้างอิงใบแรก บอททำ 2 แอ็กชันที่ต่างกันตามลำดับ <span class="kbd">งอกเห็ด</span> → <span class="kbd">ย่อยสลาย</span> → <span class="kbd">ปล่อยสปอร์</span> → <span class="kbd">ย้าย</span> ทำอันไหนไม่ได้ก็ข้ามไปอันถัดไปจนครบ 2 แอ็กชัน · การ์ดบอทหมดกอง สับใหม่</p></div></li>
+        <li><div class="body"><h3>รายละเอียดแอ็กชันบอท <span class="en">Automata Actions</span></h3>
+          <ul>
+            <li><b>งอกเห็ด:</b> ช่องเปล่าบนการ์ด = สปอร์สีไหนก็ได้ หยิบสปอร์ทีละก้อนจากไทล์ที่มีสปอร์มากสุดในเครือข่าย วางเห็ดบนไทล์สีที่ตรงกับการ์ด ถ้าไม่ได้ วางไทล์ที่ใกล้คู่แข่งที่สุด</li>
+            <li><b>ย่อยสลาย:</b> ทำได้เมื่อตัวนับบนการ์ด Spore-tomata อันไหนอยู่ช่อง 2 เลื่อนไปช่อง D เอาเห็ดออก แล้วทำผลบนการ์ด</li>
+            <li><b>ปล่อยสปอร์:</b> ปล่อยจากเห็ดที่งอก (ทุกดอกต้องปล่อยครั้งแรกก่อนครั้งที่สอง) ถ้าไม่มีเห็ดบนกระดานจึงใช้เห็ดแม่ · ถ้าเห็ดอยู่ไทล์ขอบนอก (แตะไทล์อื่นด้านเดียว) ให้<b>สำรวจ</b>วางไทล์ติดมันก่อน แล้วค่อยปล่อยสปอร์เป็นแอ็กชันที่สอง</li>
+            <li><b>ย้าย:</b> ทอยลูกเต๋าลม ดูสัญลักษณ์บนการ์ดบอทว่าจะเดิน 2 ช่องไปหาอะไรที่ใกล้สุด (ไทล์สี เห็ดคู่แข่ง เห็ดแม่คู่แข่ง สปอร์คู่แข่ง แมลง เห็ดตัวเอง) ถ้าไม่เข้ากรณีไหน ทอยลมเดินตามสัญลักษณ์ทีละช่อง 2 ครั้ง ถ้ายังเดินไม่ได้ ให้สำรวจแทน</li>
+            <li>ถ้าบอทเหลือแค่แอ็กชันย้ายเพราะเห็ดของมันถูกเห็ดแม่คุณบล็อก บอทจ่ายแมลง<b>แค่ 1 ตัว</b>ย้ายเห็ดแม่คุณไปไทล์ที่ไกลที่สุด แล้วสำรวจเป็นแอ็กชันที่สอง</li>
+          </ul></div></li>
+        <li><div class="body"><h3>แต้มบอท <span class="en">Automata Scoring</span></h3><p>เห็ดที่บอทงอกได้ดอกละ <b>5 แต้ม</b> + แต้มแมลง (2 ตัว = 1 แต้ม) บอทไม่ได้เหรียญจบเกม คู่มือบอกว่าบอทมักได้ราว 26 แต้ม <span class="unverified">ยังไม่ยืนยัน</span> · เกมจบเมื่อบอทหรือคุณย่อยสลายครบ 5 ช่อง</p></div></li>
+      </ol>
+      <div class="callout"><h3>กฎหัวแม่มือ <span class="en">Rule of Thumb</span></h3><p>ถ้าแอ็กชันของบอทมีให้เลือก (วางสปอร์ไหน ย้ายไปไหน) ให้เลือกทางที่<b>ช่วยบอท ไม่ใช่ช่วยตัวเอง</b> · ถ้าต้องเลือกว่าผลจะไปโดนผู้เล่นคนไหน ให้จับสปอร์ใส่หมวกสุ่ม · อยากให้ง่ายลง ใส่ไทล์ดำกลับเข้ากอง</p></div>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="tools">
+      <div class="sec-head"><span class="tag">เครื่องมือ</span><h2>ตัวช่วยเตรียมเกม & สมุดคะแนน</h2></div>
+      <div class="tool">
+        <h3>ตัวช่วยเตรียมเกม</h3>
+        <div class="inrow">
+          <div><span class="field-l">ผู้เล่น (คน)</span><div class="seg" id="su-n"><button type="button" data-v="1">1 (กับบอท)</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div><span class="field-l">ความยาวเกม (แผ่นผู้เล่นต่อคน)</span><div class="seg" id="su-m"><button type="button" data-v="5">5 แผ่น (ปกติ)</button><button type="button" data-v="4">4 แผ่น</button><button type="button" data-v="3">3 แผ่น</button></div></div>
+          <label class="chk" id="su-bot-wrap"><input type="checkbox" id="su-bot"> เพิ่มบอทเป็นผู้เล่นอีกคน</label>
+        </div>
+        <ul class="checklist" id="su-out" aria-live="polite"></ul>
+        <p class="note">ตัวเลขในรายการนี้ใช้ตามคู่มือ EN · ข้อที่ติดป้าย <span class="unverified">ยังไม่ยืนยัน</span> ในหัวข้อ<a href="#setup">เตรียมเกม</a> ให้เทียบกับคู่มือไทยในกล่องอีกครั้ง</p>
+      </div>
+      <div class="tool">
+        <h3>สมุดคะแนน</h3>
+        <p class="prose">ใส่แต้มเห็ดรวม (เลขในเพชรทองทุกใบ) และ<b>จำนวน</b>แมลง ระบบแปลงแมลงเป็นแต้มให้ ติ๊กคนที่ทำให้เกมจบ แล้วระบบรวมและไฮไลต์คนชนะ (ถ้าเสมอ ดูจำนวนเห็ดแล้วจำนวนแมลง) เบราว์เซอร์จำไว้ให้จนกว่าจะกดล้าง</p>
+        <div class="inrow">
+          <label><span class="field-l">จำนวนผู้เล่น</span><input type="number" id="pad-n" min="1" max="4" value="2"></label>
+          <button type="button" class="btn" id="pad-clear">ล้างสมุด</button>
+        </div>
+        <div class="tbl-wrap pad"><table id="pad"></table></div>
+        <p class="note">เล่นกับบอท ให้ใส่บอทเป็นอีกช่อง: เห็ดบอทดอกละ 5 แต้ม (ใส่ในแถวแต้มเห็ด) และบอทไม่ได้เหรียญจบเกม · ค่าเหรียญจบเกมตามความยาวเกมที่เลือกในตัวช่วยเตรียมเกมด้านบน (5 / 4 / 3)</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="sec-head"><span class="tag">จบดราม่า</span><h2>ข้อที่ชอบเถียงกัน <span class="en">Common Questions</span></h2></div>
+      <div class="faq">
+        <details open><summary>ในตาเดียวปล่อยสปอร์ 2 ครั้งได้ไหม</summary><p><span class="verdict">ไม่ได้</span> 2 แอ็กชันต้องต่างกัน เว้นแต่ย่อยสลายการ์ดอัปเกรดเกมที่อนุญาตให้ทำแอ็กชันซ้ำได้ (ยังได้แค่ 2 แอ็กชัน)</p></details>
+        <details><summary>เห็ดที่ยังไม่ย่อยสลาย นับแต้มไหม</summary><p><span class="verdict">นับ</span> ได้แต้มตั้งแต่ตอนงอก ตอนจบนับทั้งใบที่อยู่บนแผ่นและใบที่สอดใต้แผ่น</p></details>
+        <details><summary>เห็ดแม่คนอื่นยืนบนเห็ดของเรา ยังปล่อยสปอร์/ย่อยสลายได้ไหม</summary><p><span class="verdict">ไม่ได้</span> เห็ดแม่คนอื่นบล็อกเห็ดดอกนั้นทุกอย่าง ทางแก้คือใช้แมลง 2 ตัวย้ายเห็ดแม่ตัวนั้นออก</p></details>
+        <details><summary>เห็ดแม่บล็อกเห็ดแม่คนอื่นได้ไหม</summary><p><span class="verdict">ไม่ได้</span> เห็ดแม่อยู่ไทล์เดียวกันไม่ได้ และเดินผ่านไทล์ที่มีเห็ดแม่คนอื่นไม่ได้</p></details>
+        <details><summary>เดิน 1 ช่องแล้วถอยกลับที่เดิมได้ไหม (เช่น ไปเก็บแมลงแล้วกลับ)</summary><p><span class="verdict">ได้</span> คู่มือตอบไว้ตรง ๆ ว่าได้</p></details>
+        <details><summary>งอกเห็ดบนไทล์เดียวกับเห็ดแม่ตัวเองได้ไหม</summary><p><span class="verdict">ได้</span> ถ้าจ่ายสปอร์จากไทล์นั้น แต่ 1 ไทล์มีเห็ดที่งอกได้แค่ 1 ดอก</p></details>
+        <details><summary>ใช้แมลงย้ายเห็ดแม่ตัวเองได้ไหม</summary><p><span class="verdict">ไม่ได้</span> ใช้ย้ายได้เฉพาะเห็ดแม่คนอื่น ไปไทล์ไหนก็ได้ที่ไม่มีเห็ดแม่ตัวอื่น</p></details>
+        <details><summary>เห็ดที่งอกเก็บแมลงได้ไหม</summary><p><span class="verdict">ไม่ได้</span> เก็บแมลงจากกระดานได้ด้วยเห็ดแม่เท่านั้น</p></details>
+        <details><summary>แมลง 1 ตัวได้ครึ่งแต้มไหม</summary><p><span class="verdict">ไม่ได้</span> เกมไม่มีครึ่งแต้ม ทุก 2 ตัวได้ 1 แต้ม ปัดลง</p></details>
+        <details><summary>ใช้แมลงนับเป็นแอ็กชันไหม</summary><p><span class="verdict">ไม่นับ</span> ใช้ได้ทุกเมื่อในตาของตัวเองเป็นแอ็กชันเสริม การแลกการ์ด 3 ใบเป็นแมลงก็เช่นกัน</p></details>
+        <details><summary>ต้องย่อยสลายทันทีที่ปล่อยสปอร์ครบ 2 ครั้งไหม</summary><p><span class="verdict">ไม่ต้อง</span> คู่มือบอกว่าไม่บังคับ (แต่เกือบทุกคนจะทำ) เห็ดที่ครบ 2 ครั้งแล้วปล่อยสปอร์อีกไม่ได้</p></details>
+        <details><summary>เห็ดแม่ปล่อยสปอร์ได้กี่ครั้ง</summary><p><span class="verdict">ไม่จำกัด</span> ครั้งละ 2 ก้อน (การ์ดอัปเกรดบางใบเพิ่มเป็น 3) ส่วนเห็ดที่งอกปล่อยได้ 2 ครั้ง</p></details>
+        <details><summary>สปอร์ในกองหมด ทำยังไง</summary><p><span class="verdict">รอจ่ายสปอร์ตอนงอกเห็ด</span> เป็นทางเดียวที่สปอร์จะกลับมาที่กอง</p></details>
+        <details><summary>การ์ดในมือมีได้กี่ใบ</summary><p><span class="verdict">ไม่จำกัด</span> และแลก 3 ใบเป็นแมลง 1 ตัวได้</p></details>
+        <details><summary>ผลการ์ดที่บอกว่า "ไทล์ว่าง" หรือ "ไทล์ขอบนอก" หมายถึงอะไร</summary><p><span class="verdict">ไทล์ว่าง</span> = ไม่มีอะไรอยู่เลย ถ้าไม่มี ใช้ไทล์ที่มีแมลง ถ้าไม่มีอีก ใช้ไทล์ที่สปอร์น้อยสุด · <b>ไทล์ขอบนอก</b> = แตะไทล์อื่นแค่ด้านเดียว ย้ายไปพร้อมของทุกอย่างบนนั้น · การ์ดที่งอกหรือย่อยสลายแล้ว ผลของคนอื่นแตะไม่ได้</p></details>
+      </div>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section id="glossary">
+      <div class="sec-head"><span class="tag">คำศัพท์</span><h2>ศัพท์</h2></div>
+      <dl class="gl">
+        <dt>เห็ดแม่ <span class="en">Mother Mushroom</span></dt><dd>ชิ้นเดียวที่เดินได้ ปล่อยสปอร์ 2 ก้อนไม่จำกัดครั้ง เก็บแมลงได้</dd>
+        <dt>งอกเห็ด <span class="en">Fruit / Fruited</span></dt><dd>จ่ายสปอร์ตามการ์ดแล้ววางเห็ดลงกระดาน ได้แต้ม</dd>
+        <dt>ปล่อยสปอร์ <span class="en">Spore</span></dt><dd>วางก้อนสปอร์ลงกระดานตามทิศลม</dd>
+        <dt>ย่อยสลาย <span class="en">Decay</span></dt><dd>เอาเห็ดที่ปล่อยสปอร์ครบแล้วออก สอดการ์ดใต้แผ่นผู้เล่น ได้พลัง</dd>
+        <dt>สำรวจ <span class="en">Explore</span></dt><dd>เปิดไทล์ใหม่ต่อกระดาน</dd>
+        <dt>ค้นพบ <span class="en">Discover</span></dt><dd>หยิบการ์ดเห็ด 1 ใบ</dd>
+        <dt>ตลาด <span class="en">Market / Display</span></dt><dd>การ์ดเห็ด 3 ใบที่เปิดไว้ข้างกอง</dd>
+        <dt>เครือข่าย <span class="en">Network</span></dt><dd>ชิ้นสีของคุณที่ต่อกันอยู่ จ่ายสปอร์รวมกันได้เฉพาะในเครือข่ายเดียว</dd>
+        <dt>ยึดไทล์ <span class="en">Domain</span></dt><dd>ชิ้นใหญ่บนไทล์ใช้สปอร์ทุกก้อนบนไทล์นั้นได้</dd>
+        <dt>บล็อก <span class="en">Blocking</span></dt><dd>เห็ดแม่ยืนบนเห็ดคู่แข่ง ทำให้เห็ดนั้นปล่อยสปอร์/ย่อยสลายไม่ได้</dd>
+        <dt>ลูกเต๋าลม <span class="en">Wind Direction Die</span></dt><dd>ทอยหาทิศที่สปอร์ไหล 3 สัญลักษณ์ O U A</dd>
+        <dt>ตัวนับสปอร์ <span class="en">Spore Counter</span></dt><dd>บอกว่าเห็ดในแผ่นนั้นปล่อยสปอร์ไปกี่ครั้ง</dd>
+        <dt>ไทล์ดำ <span class="en">Special Tile</span></dt><dd>ใช้แทนสีไหนก็ได้ตอนงอกเห็ด</dd>
+        <dt>เหรียญจบเกม <span class="en">End Game Token (EGT)</span></dt><dd>5 แต้มให้คนที่ทำให้เกมจบ</dd>
+        <dt>บอท <span class="en">Automata / Spore-tomata</span></dt><dd>ผู้เล่นเสมือนสำหรับเล่นคนเดียวหรือเพิ่มคน</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>คู่มือฉบับนี้เรียบเรียงเป็นภาษาไทยจาก<b>คู่มือ Mycelia ภาษาอังกฤษของ Split Stone Games (©2024)</b> สำหรับกล่องฉบับไทยของ Tower Tactic Games ชื่อแอ็กชันและชิ้นส่วนภาษาไทยแปลเอง อาจไม่ตรงกับคู่มือไทยในกล่อง ภาพประกอบทั้งหมดวาดใหม่เพื่ออธิบายกติกา ไม่ใช่ภาพจากเกมจริง ถ้าตรงไหนต่างจากคู่มือในกล่องของคุณ ให้ยึดคู่มือในกล่อง · ระวังสับสนกับเกมชื่อ Mycelia ของ Ravensburger ซึ่งเป็นคนละเกม</p>
+    <ul>
+      <li><a href="https://bghub.org/r/mycelia.pdf" target="_blank" rel="noopener">Mycelia Rulebook (EN) · Split Stone Games</a></li>
+      <li><a href="https://www.gamenerdz.com/mycelia-the-strategic-mushroom-game-standard-edition-kickstarter" target="_blank" rel="noopener">รายการอุปกรณ์ Standard Edition · GameNerdz</a></li>
+      <li><a href="https://rolltoreview.com/mycelia-review-board-game/" target="_blank" rel="noopener">Mycelia Review · Roll to Review</a></li>
+      <li><a href="https://zatu.com/en-us/blogs/reviews/mycelia-review-2" target="_blank" rel="noopener">Mycelia Review · Zatu</a></li>
+      <li><a href="https://tabletopgamesblog.com/2023/08/26/mycelia-saturday-review" target="_blank" rel="noopener">Mycelia Review · Tabletop Games Blog</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- ตัวช่วยเตรียมเกม ---------- */
+const SU_KEY='mycelia-setup-v1';
+let su;
+try{su=JSON.parse(localStorage.getItem(SU_KEY)||'null');}catch(e){su=null;}
+if(!su||typeof su!=='object')su={n:2,m:5,bot:false};
+su.n=[1,2,3,4].includes(Number(su.n))?Number(su.n):2;
+su.m=[3,4,5].includes(Number(su.m))?Number(su.m):5;
+su.bot=!!su.bot;
+const suN=document.getElementById('su-n'), suM=document.getElementById('su-m'), suBot=document.getElementById('su-bot'), suBotWrap=document.getElementById('su-bot-wrap'), suOut=document.getElementById('su-out');
+function suSave(){try{localStorage.setItem(SU_KEY,JSON.stringify(su));}catch(e){}}
+function suRender(){
+  suN.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.v)===su.n)));
+  suM.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.v)===su.m)));
+  const canBot=su.n===2||su.n===3;
+  suBotWrap.style.display=canBot?'':'none';
+  suBot.checked=canBot&&su.bot;
+  const bot=su.n===1||(canBot&&su.bot);
+  const humans=su.n;
+  const items=[];
+  items.push(['','ไทล์สามเหลี่ยม: สับเป็น 2 กอง หยิบกองละ 6 ตั้งเป็นดาว 12 แผ่น'+(su.n===1?' (เอา<b>ไทล์ดำออก</b>ก่อนสับ)':'')]);
+  items.push(['','วางโทเคนแมลงบนไทล์ที่มีรูปแมลง แล้วแจกแมลงคนละ 1 ตัว ('+humans+' ตัว)']);
+  items.push(['','แจกการ์ดเห็ดคนละ 3 ใบ'+(su.n===2?' · <b>คนที่สองได้เพิ่มอีก 1 ใบ</b> (รวม 4)':'')]);
+  items.push(['','ผู้เล่นแต่ละคน: แผ่นผู้เล่น <b>'+su.m+' แผ่น</b> (1–'+su.m+' จุด) · โทเคนเห็ด '+su.m+' · ตัวนับสปอร์ '+su.m+' ไว้ช่องซ้ายสุด · สปอร์ 30 ก้อน']);
+  if(su.m<5)items.push(['warn','แผ่นที่ไม่ได้ใช้ ('+(5-su.m)+' แผ่นต่อคน) เก็บลงกล่อง']);
+  items.push(['','คนเริ่ม: คนที่เห็นเห็ดในธรรมชาติล่าสุด (หรือสุ่ม) · วางเห็ดแม่ย้อนลำดับ บน 6 ไทล์กลาง ไม่ใช่ไทล์ดำ']);
+  if(bot){
+    items.push(['warn','บอท: การ์ดบอทสับคว่ำ · การ์ดอ้างอิง 2 ใบ · ตัวนับสปอร์บนวงกลมเลขจุดของการ์ด Spore-tomata · การ์ดเห็ด 5 ใบ + แมลง 2 ตัว · บอทเล่นท้ายสุด']);
+    items.push(['warn',su.n===1?'วางเห็ดแม่บอทฝั่งตรงข้ามเห็ดแม่ของคุณ · เริ่มที่การ์ดบอทด้านเขียว (ระดับกลาง)':'วางเห็ดแม่บอทให้ห่างจากผู้เล่นทุกคนเท่า ๆ กัน (เลือกไม่ได้ให้สุ่มจากหมวก)']);
+  }
+  items.push(['','วางเหรียญจบเกมไว้ข้าง ๆ (มีค่า <b>'+su.m+' แต้ม</b>) แล้วเปิดตลาด 3 ใบ <b>หลัง</b>วางเห็ดแม่ครบ']);
+  items.push(['','เกมจบทันทีเมื่อมีคนย่อยสลายครบทั้ง '+su.m+' แผ่น'+(bot?' (บอทก็ทำให้จบได้)':'')]);
+  suOut.innerHTML=items.map(it=>'<li'+(it[0]?' class="'+it[0]+'"':'')+'><span>'+it[1]+'</span></li>').join('');
+}
+suN.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;su.n=Number(b.dataset.v);suSave();suRender();});
+suM.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;su.m=Number(b.dataset.v);suSave();suRender();});
+suBot.addEventListener('change',()=>{su.bot=suBot.checked;suSave();suRender();});
+suRender();
+
+/* ---------- สมุดคะแนน ---------- */
+const KEY='mycelia-pad-v1';   /* ห้ามซ้ำกับเล่มอื่น */
+/* t: num = บวกตรง ๆ · ins = จำนวนแมลง แปลงเป็นแต้ม · egt = ช่องติ๊กคนจบเกม · tie = ใช้ตัดสินเสมอ ไม่บวก */
+const ROWS=[
+  {label:'แต้มเห็ด (รวมเลขเพชรทองทุกใบ)',t:'num'},
+  {label:'จำนวนแมลง (ตัว)',t:'ins'},
+  {label:'ทำให้เกมจบ (เหรียญจบเกม)',t:'egt'},
+  {label:'จำนวนเห็ดที่งอก (ดอก · ไว้ตัดสินเสมอ)',t:'tie'}
+];
+const padN=document.getElementById('pad-n'), tbl=document.getElementById('pad');
+const MIN=Number(padN.min)||1, MAX=Number(padN.max)||4;
+let st;
+try{st=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){st=null;}
+if(!st||!Array.isArray(st.names)||!Array.isArray(st.v)){st={n:Number(padN.value)||MIN,names:[],v:[],egt:-1};}
+st.n=Math.min(MAX,Math.max(MIN,Number(st.n)||MIN));
+if(typeof st.egt!=='number')st.egt=-1;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function raw(r,p){return Math.max(0,Number((st.v[r]||[])[p])||0);}
+function egtValue(){return su.m;}
+function render(){
+  padN.value=st.n;
+  let h='<thead><tr><th>หมวด</th>';
+  for(let p=0;p<st.n;p++)h+='<th><input type="text" data-name="'+p+'" value="'+esc(st.names[p]||'ผู้เล่น '+(p+1))+'" aria-label="ชื่อผู้เล่น '+(p+1)+'"></th>';
+  h+='</tr></thead><tbody>';
+  ROWS.forEach((row,r)=>{
+    h+='<tr><td>'+esc(row.label)+'</td>';
+    for(let p=0;p<st.n;p++){
+      if(row.t==='egt'){h+='<td><label class="chk"><input type="radio" name="pad-egt" data-egt="'+p+'"'+(st.egt===p?' checked':'')+' aria-label="ผู้เล่น '+(p+1)+' ทำให้เกมจบ"> <span data-egtv="'+p+'"></span></label></td>';}
+      else{const v=(st.v[r]||[])[p];h+='<td><input type="number" min="0" inputmode="numeric" data-r="'+r+'" data-p="'+p+'" value="'+(v===undefined||v===''?'':esc(v))+'" aria-label="'+esc(row.label)+' ผู้เล่น '+(p+1)+'"></td>';}
+    }
+    h+='</tr>';
+    if(row.t==='ins'){h+='<tr class="calc"><td>→ แต้มแมลง (2 ตัว = 1)</td>';for(let p=0;p<st.n;p++)h+='<td class="num" data-ins="'+p+'"></td>';h+='</tr>';}
+  });
+  h+='</tbody><tfoot><tr><td>รวม</td>';
+  for(let p=0;p<st.n;p++)h+='<td class="num" data-total="'+p+'"></td>';
+  tbl.innerHTML=h+'</tr></tfoot>';
+  totals();
+}
+function totals(){
+  const rows=[];
+  for(let p=0;p<st.n;p++){
+    let s=0,ins=0,tie=0;
+    ROWS.forEach((row,r)=>{
+      if(row.t==='num')s+=raw(r,p);
+      else if(row.t==='ins'){ins=raw(r,p);s+=Math.floor(ins/2);}
+      else if(row.t==='egt'){if(st.egt===p)s+=egtValue();}
+      else if(row.t==='tie')tie=raw(r,p);
+    });
+    rows.push({s,ins,tie});
+    const ic=tbl.querySelector('[data-ins="'+p+'"]');if(ic)ic.textContent=Math.floor(ins/2);
+    const ev=tbl.querySelector('[data-egtv="'+p+'"]');if(ev)ev.textContent=st.egt===p?'+'+egtValue():'';
+  }
+  const cmp=(a,b)=>a.s-b.s||a.tie-b.tie||a.ins-b.ins;
+  let best=null;rows.forEach(r=>{if(!best||cmp(r,best)>0)best=r;});
+  rows.forEach((r,p)=>{
+    const el=tbl.querySelector('[data-total="'+p+'"]');
+    const tiedPts=rows.filter(x=>x.s===r.s).length>1;
+    el.innerHTML=r.s+(tiedPts&&r.s>0?'<span class="tie">เสมอแต้ม ดูเห็ด/แมลง</span>':'');
+    el.classList.toggle('win',r.s>0&&cmp(r,best)===0);
+  });
+}
+tbl.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset.name!==undefined){st.names[Number(el.dataset.name)]=el.value;}
+  else if(el.dataset.r!==undefined){const r=Number(el.dataset.r),p=Number(el.dataset.p);st.v[r]=st.v[r]||[];st.v[r][p]=el.value;totals();}
+  save();
+});
+tbl.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset.egt!==undefined){st.egt=Number(el.dataset.egt);save();totals();}
+});
+padN.addEventListener('change',()=>{st.n=Math.min(MAX,Math.max(MIN,Number(padN.value)||MIN));if(st.egt>=st.n)st.egt=-1;save();render();});
+document.getElementById('pad-clear').addEventListener('click',()=>{st={n:st.n,names:st.names,v:[],egt:-1};save();render();});
+/* ค่าเหรียญจบเกมตามความยาวเกมที่เลือกในตัวช่วยเตรียมเกม */
+[suM].forEach(x=>x.addEventListener('click',()=>totals()));
+render();
+})();
+</script>
+</body></html>
