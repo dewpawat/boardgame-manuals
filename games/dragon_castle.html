@@ -1,0 +1,726 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- web-icons: favicon + ไอคอนหน้าจอโฮม (มาตรฐานทุกหน้า) --><link rel="icon" href="../icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="theme-color" content="#5f3c1f"></head><body>
+<title>Dragon Castle ฉบับไทย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Chakra+Petch:wght@500;600&display=swap">
+<style>
+/* Layout: hero band (สีประจำเกม) + คอลัมน์อ่านพร้อมสารบัญด้านข้างแบบ sticky · เปลี่ยนเฉพาะค่าสีใน :root ให้เข้ากับกล่องเกม */
+:root{
+  --bg:#f4eee1;
+  --surface:#fffdf7;
+  --surface-2:#ebe2ce;
+  --fg:#2b2018;
+  --muted:#6b5d4b;
+  --line:#dbceb4;
+  --accent:#a83a1c;          /* แดงหลังคาวัง */
+  --accent-strong:#cf5a2a;
+  --accent-soft:#f8e0d0;
+  --blue:#23607f;
+  --blue-soft:#dcebf0;
+  --green:#1f6a4a;
+  --green-soft:#dcebdc;
+  --band-1:#0f3c2d;          /* เขียวตัวอักษรบนกล่อง */
+  --band-2:#1f5f47;
+  --band-fg:#f8f1e0;
+  --gold:#f2b53c;            /* มังกรทอง */
+  --good:#2f7d3d;
+  --bad:#bb3326;
+  --x-a:#1d6a72; --x-b:#9a3a20;   /* การ์ดวิญญาณ / การ์ดมังกร */
+  --font-display:"Mali","Leelawadee UI","Tahoma",sans-serif;
+  --font-body:"Sarabun","Leelawadee UI","Tahoma",sans-serif;
+  --font-tag:"Chakra Petch","Sarabun","Tahoma",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#13130e;--surface:#1d1c15;--surface-2:#2a281d;--fg:#f0e8d7;--muted:#b5a88f;--line:#3b3728;
+    --accent:#f3946a;--accent-strong:#f08a55;--accent-soft:#3b2116;--blue:#8cc3dc;--blue-soft:#152932;
+    --green:#7fc79f;--green-soft:#15291f;--band-1:#08231a;--band-2:#123d2d;--band-fg:#f8f1e0;--gold:#f2b53c;
+    --good:#5fb775;--bad:#ff6f61;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13130e;--surface:#1d1c15;--surface-2:#2a281d;--fg:#f0e8d7;--muted:#b5a88f;--line:#3b3728;
+    --accent:#f3946a;--accent-strong:#f08a55;--accent-soft:#3b2116;--blue:#8cc3dc;--blue-soft:#152932;
+    --green:#7fc79f;--green-soft:#15291f;--band-1:#08231a;--band-2:#123d2d;--band-fg:#f8f1e0;--gold:#f2b53c;
+    --good:#5fb775;--bad:#ff6f61;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+a{color:var(--accent)}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.3;text-wrap:balance;margin:0}
+h2{font-size:1.8rem}
+h3{font-size:1.2rem}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{background:linear-gradient(175deg,var(--band-1) 0%,var(--band-2) 100%);color:var(--band-fg);overflow:hidden}
+.hero .wrap{padding-block:40px 36px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.eyebrow{font-family:var(--font-tag);font-size:.82rem;letter-spacing:.08em;opacity:.85}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.4rem);margin-top:6px}
+.hero h1 span{display:block;font-size:.46em;color:var(--gold);margin-top:4px;font-weight:500}
+.hero .lede{margin-top:14px;font-size:1.06rem;max-width:34em;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 14px;min-width:0}
+.fact b{display:block;font-family:var(--font-tag);font-size:1.3rem;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.fact small{font-size:.84rem;opacity:.85}
+.hero-art svg{width:100%;height:auto;display:block}
+.exp-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.xb{font-family:var(--font-tag);font-size:.76rem;font-weight:600;border-radius:999px;padding:2px 10px;color:#fff;text-decoration:none}
+
+/* layout */
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;padding-block:36px 64px}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;font-size:.92rem;max-height:calc(100vh - 32px);overflow:auto}
+.toc p{font-family:var(--font-tag);color:var(--muted);font-size:.78rem;letter-spacing:.08em;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.toc a{display:flex;gap:8px;align-items:center;padding:3px 10px;border-radius:8px;color:var(--fg);text-decoration:none}
+.toc a:hover,.toc a:focus-visible{background:var(--surface-2)}
+.toc a i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c,var(--muted))}
+.toc .sep{font-family:var(--font-tag);font-size:.72rem;color:var(--muted);letter-spacing:.08em;padding:10px 10px 2px}
+main{min-width:0;display:grid;gap:60px}
+section{display:grid;gap:16px;min-width:0;scroll-margin-top:16px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-head .tag{font-family:var(--font-tag);font-size:.78rem;color:var(--accent);letter-spacing:.08em}
+.prose{max-width:46em;display:grid;gap:12px}
+p.prose{display:block} /* <p> ที่มีตัวหนาข้างใน ห้ามเป็น grid ไม่งั้นข้อความแตกบรรทัด */
+.prose ul,.prose ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.en{font-family:var(--font-body);font-size:.85em;color:var(--muted);font-style:normal}
+
+.callout{background:var(--accent-soft);border-radius:14px;padding:16px 18px;max-width:48em}
+.callout.blue{background:var(--blue-soft)}
+.callout.green{background:var(--green-soft)}
+.callout h3{font-size:1.12rem;margin-bottom:6px}
+.callout ul,.callout ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.note{font-size:.9rem;color:var(--muted);max-width:48em}
+.unverified{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--bad);color:#fff;vertical-align:2px}
+.house{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--blue);color:#fff;vertical-align:2px}
+
+/* score formula chips */
+.formula{display:flex;flex-wrap:wrap;gap:10px;max-width:52em}
+.fm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px;min-width:0;flex:1 1 200px}
+.fm small{font-family:var(--font-tag);font-size:.74rem;letter-spacing:.06em;color:var(--muted)}
+.fm b{font-family:var(--font-tag);font-weight:600;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.fm.zero b{color:var(--bad)}
+.fm.end{background:var(--surface-2)}
+
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;margin:0}
+.figure figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.figure .scroll{overflow-x:auto}
+.figure svg{display:block;width:100%;height:auto}
+.figure svg.wide{min-width:560px}
+
+/* svg tokens: ใช้ class เหล่านี้ใน SVG เพื่อให้สีเปลี่ยนตามโหมดมืด */
+.s-fg{fill:var(--fg)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent-strong)} .s-good{fill:var(--good)} .s-bad{fill:var(--bad)} .s-blue{fill:var(--blue)}
+.s-surface{fill:var(--surface)} .s-surface2{fill:var(--surface-2)}
+.s-stroke-fg{stroke:var(--fg)} .s-stroke-muted{stroke:var(--muted)} .s-stroke-acc{stroke:var(--accent-strong)} .s-stroke-bad{stroke:var(--bad)}
+svg text{font-family:var(--font-body)}
+svg .disp{font-family:var(--font-display);font-weight:600}
+svg .tagf{font-family:var(--font-tag);font-weight:600}
+
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.type{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
+.type h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.08rem}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;counter-reset:s;max-width:52em}
+/* child combinators only: lists nested inside a step stay normal bullet lists */
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;position:relative;padding-bottom:20px}
+.steps>li::before{content:counter(s);font-family:var(--font-tag);font-weight:600;font-size:1.05rem;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--band-1);color:var(--gold);z-index:1}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.steps h3{font-size:1.12rem;margin-top:8px}
+.steps .body{display:grid;gap:6px;min-width:0}
+.steps .body ul{margin:0;padding-left:1.2em;display:grid;gap:4px;list-style:disc}
+.steps .body li{display:list-item;padding:0}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-tag);font-weight:600;background:var(--surface-2);font-size:.88rem;letter-spacing:.02em}
+tr:last-child td{border-bottom:0}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--font-tag);font-weight:600;text-align:center}
+tr.grp td{background:var(--surface-2);font-family:var(--font-display);font-size:1.02rem;padding-block:6px}
+td .zero{color:var(--bad);font-weight:600}
+
+.xhead{border-radius:16px;padding:18px;display:grid;gap:8px;color:#fff;background:var(--c)}
+.xhead h2{color:#fff}
+.xhead p{opacity:.95;max-width:46em}
+.xhead .tag{font-family:var(--font-tag);font-size:.78rem;letter-spacing:.08em;opacity:.9}
+.xmeta{display:flex;flex-wrap:wrap;gap:6px}
+.xmeta span{background:rgba(255,255,255,.16);border-radius:999px;padding:0 10px;font-family:var(--font-tag);font-size:.78rem}
+
+/* tools */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:inherit;font-family:var(--font-tag);font-weight:600;font-size:.9rem;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--band-1);border-color:var(--band-1);color:var(--gold)}
+.field-l{font-family:var(--font-tag);font-size:.78rem;color:var(--muted);letter-spacing:.05em;display:block;margin-bottom:4px}
+.inrow{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.inrow input[type=number]{font:inherit;font-family:var(--font-tag);font-weight:600;width:84px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;text-align:center;font-variant-numeric:tabular-nums}
+.chk{display:flex;align-items:center;gap:8px;font-size:.95rem;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--accent-strong)}
+.result{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--accent-soft);border-radius:12px;padding:12px 16px}
+.result b{font-family:var(--font-tag);font-size:2.4rem;font-weight:600;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums;grid-row:span 2}
+.result span{font-family:var(--font-tag);font-size:.95rem}
+.result small{color:var(--muted);font-size:.86rem}
+.pad input{font:inherit;width:100%;min-width:64px;height:38px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:0 8px}
+.pad input[type=number]{font-family:var(--font-tag);font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.pad td,.pad th{padding:6px 8px}
+.pad tfoot td{font-family:var(--font-tag);font-weight:600;font-size:1.1rem;background:var(--surface-2)}
+.pad .win{color:var(--good)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-width:52em}
+details summary{cursor:pointer;font-family:var(--font-display);font-size:1.05rem;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.faq{display:grid;gap:8px}
+.verdict{font-family:var(--font-tag);font-weight:600;color:var(--good)}
+dl.gl{display:grid;grid-template-columns:minmax(130px,max-content) minmax(0,1fr);gap:8px 18px;margin:0;max-width:52em}
+dl.gl dt{font-family:var(--font-display);font-weight:600}
+dl.gl dd{margin:0}
+
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted);font-size:.9rem}
+footer ul{margin:6px 0 0;padding-left:1.2em}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  .toc{position:static;max-height:none}
+  .toc ol{display:flex;flex-wrap:wrap;gap:6px}
+  .toc .sep{display:none}
+  .toc a{background:var(--surface-2);font-size:.84rem;padding:2px 10px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-art{max-width:400px}
+  dl.gl{grid-template-columns:minmax(0,1fr)}
+  dl.gl dd{margin-bottom:6px}
+}
+
+/* เฉพาะเล่มนี้ */
+.ok{color:var(--good)} .no{color:var(--bad)}
+.type svg{display:block;width:100%;max-width:230px;height:auto}
+.lan{display:inline-block;font-family:var(--font-tag);font-size:.72rem;font-weight:600;border-radius:999px;padding:0 8px;background:#b32a1c;color:#fff;vertical-align:2px}
+.ruling{display:inline-block;font-family:var(--font-tag);font-size:.74rem;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--muted)}
+table.slim{min-width:480px}
+#pad{min-width:400px}
+#pad .tot td{font-family:var(--font-tag);font-weight:600;font-size:1.1rem;background:var(--surface-2)}
+@media (max-width:860px){#pad td:first-child{max-width:124px;font-size:.86rem;line-height:1.45}#pad input{min-width:56px}}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.check label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;cursor:pointer}
+.check input{width:20px;height:20px;margin:4px 0 0;accent-color:var(--accent)}
+.check input:checked+span{opacity:.55;text-decoration:line-through}
+[hidden]{display:none!important}
+</style>
+<!-- shelf-home: ปุ่มกลับชั้นคู่มือ (มาตรฐานทุกเล่ม) -->
+<a class="shelf-home" href="../index.html" aria-label="กลับไปชั้นคู่มือบอร์ดเกม"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="5" height="10" rx="1"/><rect x="9.5" y="9" width="5" height="7" rx="1"/><rect x="16" y="4" width="5" height="12" rx="1" transform="rotate(8 18.5 10)"/><rect x="1" y="17" width="22" height="3" rx="1"/></svg><span>ชั้นคู่มือ</span></a>
+<style>.shelf-home{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:#5f3c1f;color:#f6ecd9;font:600 14px/1 "Chakra Petch","Sarabun","Leelawadee UI","Tahoma",sans-serif;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:transform .15s ease,background .15s ease}.shelf-home svg{width:20px;height:20px;fill:currentColor;flex:none}.shelf-home:hover{background:#7a4f2c;transform:translateY(-2px)}.shelf-home:focus-visible{outline:3px solid #f0c869;outline-offset:3px}body{padding-bottom:72px}@media (prefers-reduced-motion:reduce){.shelf-home{transition:none}.shelf-home:hover{transform:none}}</style>
+<!-- to-top: ปุ่มกลับบนสุด (มาตรฐานทุกเล่ม ลอยเหนือปุ่มชั้นคู่มือ) -->
+<a class="to-top is-hidden" href="#" aria-label="กลับไปบนสุด" title="กลับไปบนสุด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 4.5 12h5v7.5h5V12h5z"/></svg></a>
+<style>.to-top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:50;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#5f3c1f;color:#f6ecd9;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:opacity .2s ease,visibility .2s ease,transform .15s ease,background .15s ease}.to-top svg{width:22px;height:22px;fill:currentColor}.to-top:hover{background:#7a4f2c;transform:translateY(-2px)}.to-top:focus-visible{outline:3px solid #f0c869;outline-offset:3px}.to-top.is-hidden{opacity:0;visibility:hidden;pointer-events:none}@media (prefers-reduced-motion:reduce){.to-top{transition:none}.to-top:hover{transform:none}}</style>
+<script>(function(){var b=document.querySelector(".to-top");if(!b)return;var r=matchMedia("(prefers-reduced-motion: reduce)");function u(){b.classList.toggle("is-hidden",scrollY<400)}addEventListener("scroll",u,{passive:true});u();b.addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:r.matches?"auto":"smooth"})})})();</script>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">คู่มือภาษาไทย · เกมหลัก ไม่มีภาคเสริม · อิงคู่มือทางการฉบับอังกฤษ (CMON / Horrible Guild)</div>
+      <h1>Dragon Castle<span>ศึกวังมังกร · รื้อไทล์จากวังเก่า สร้างวังใหม่</span></h1>
+      <p class="lede">กลางโต๊ะมีวังมังกรที่ก่อจากไทล์แบบไพ่นกกระจอก 116 แผ่น ทุกตาคุณรื้อไทล์ออกมา วางลงอาณาจักรของตัวเอง พอไทล์ชนิดเดียวกันติดกันครบ 4 แผ่นก็พลิกคว่ำรับแต้ม แล้วสร้างศาลเจ้าทับหรือต่อชั้นให้สูงขึ้น วังกลางโต๊ะเหลือชั้นเดียวเมื่อไร เกมใกล้จบแล้ว ใครแต้มมากสุดชนะ คู่มือนี้เน้นสองเรื่องที่มือใหม่พลาดบ่อย คือ<b>ไทล์ไหนหยิบได้</b> และ<b>ชุดที่ครบแล้วทำอะไรต่อ</b></p>
+      <div class="facts">
+        <div class="fact"><b>2–4</b><small>ผู้เล่น</small></div>
+        <div class="fact"><b>45</b><small>นาที (ตามกล่อง)</small></div>
+        <div class="fact"><b>116</b><small>ไทล์</small></div>
+        <div class="fact"><b>20</b><small>การ์ดเสริมความหลากหลาย</small></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 340 250"><circle cx="66" cy="62" r="34" fill="#f2b53c" opacity=".85"/><path d="M0 204 Q30 128 84 178 Q100 150 126 204Z" fill="#2f7a55"/><path d="M224 204 Q260 150 292 180 Q316 150 340 176 V204Z" fill="#3c8a5f"/><rect x="136" y="74" width="68" height="24" fill="#f1e4c8"/><rect x="141.5" y="81" width="6" height="12" rx="2" fill="#6b3a26"/><rect x="158.5" y="81" width="6" height="12" rx="2" fill="#6b3a26"/><rect x="175.5" y="81" width="6" height="12" rx="2" fill="#6b3a26"/><rect x="192.5" y="81" width="6" height="12" rx="2" fill="#6b3a26"/><path d="M108 68 Q126 72 140 44 H200 Q214 72 232 68 L220 78 H120 Z" fill="#b8402a"/><path d="M120 78 H220" stroke="#f2b53c" stroke-width="2.4"/><rect x="116" y="106" width="108" height="26" fill="#f1e4c8"/><rect x="122.0" y="113" width="6" height="14" rx="2" fill="#6b3a26"/><rect x="140.0" y="113" width="6" height="14" rx="2" fill="#6b3a26"/><rect x="158.0" y="113" width="6" height="14" rx="2" fill="#6b3a26"/><rect x="176.0" y="113" width="6" height="14" rx="2" fill="#6b3a26"/><rect x="194.0" y="113" width="6" height="14" rx="2" fill="#6b3a26"/><rect x="212.0" y="113" width="6" height="14" rx="2" fill="#6b3a26"/><path d="M86 98 Q104 102 118 84 H222 Q236 102 254 98 L242 108 H98 Z" fill="#b8402a"/><path d="M98 108 H242" stroke="#f2b53c" stroke-width="2.4"/><rect x="92" y="140" width="156" height="30" fill="#f1e4c8"/><rect x="98.8" y="147" width="6" height="18" rx="2" fill="#6b3a26"/><rect x="118.2" y="147" width="6" height="18" rx="2" fill="#6b3a26"/><rect x="137.8" y="147" width="6" height="18" rx="2" fill="#6b3a26"/><rect x="157.2" y="147" width="6" height="18" rx="2" fill="#6b3a26"/><rect x="176.8" y="147" width="6" height="18" rx="2" fill="#6b3a26"/><rect x="196.2" y="147" width="6" height="18" rx="2" fill="#6b3a26"/><rect x="215.8" y="147" width="6" height="18" rx="2" fill="#6b3a26"/><rect x="235.2" y="147" width="6" height="18" rx="2" fill="#6b3a26"/><path d="M62 132 Q80 136 94 118 H246 Q260 136 278 132 L266 142 H74 Z" fill="#b8402a"/><path d="M74 142 H266" stroke="#f2b53c" stroke-width="2.4"/><rect x="78" y="170" width="184" height="34" fill="#d8c59c"/><path d="M152 204 v-14 a18 18 0 0 1 36 0 v14z" fill="#5b3322"/><path d="M330 40 C300 8 262 24 268 56 C274 86 318 82 312 118 C307 146 268 142 262 120" fill="none" stroke="#c9801c" stroke-width="17" stroke-linecap="round"/><path d="M330 40 C300 8 262 24 268 56 C274 86 318 82 312 118 C307 146 268 142 262 120" fill="none" stroke="#f2b53c" stroke-width="11" stroke-linecap="round"/><path d="M270 128 L240 124 L228 108 L246 102 L264 106 Z" fill="#f2b53c" stroke="#c9801c" stroke-width="1.6"/><circle cx="250" cy="110" r="2.4" fill="#3b1a10"/><path d="M262 106 q8 -16 22 -16 M256 103 q2 -14 14 -20" fill="none" stroke="#f7dc9a" stroke-width="2.6" stroke-linecap="round"/><path d="M230 112 q-14 4 -20 -4" fill="none" stroke="#f7dc9a" stroke-width="1.8"/><rect y="204" width="340" height="46" fill="#1a4c39"/><g transform="translate(18 190)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><circle r="8" fill="none" stroke="#c99a1c" stroke-width="2.4"/><rect x="-2.6" y="-2.6" width="5.2" height="5.2" fill="#c99a1c"/></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c99a1c">4</text></g></g><g transform="translate(62 190)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><g stroke="#c8362b" stroke-width="2.4" stroke-linecap="round"><path d="M-7 8 L7 -8 M7 8 L-7 -8 M-8 3 L-3 8 M8 3 L3 8"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c8362b">2</text></g></g><g transform="translate(106 190)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><g fill="#2c8a4b"><rect x="-6.5" y="-9" width="4.6" height="8" rx="1.6"/><rect x="-6.5" y="1" width="4.6" height="8" rx="1.6"/><rect x="2" y="-9" width="4.6" height="8" rx="1.6"/><rect x="2" y="1" width="4.6" height="8" rx="1.6"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#2c8a4b">5</text></g></g><g transform="translate(150 190)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(0)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(60)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(120)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(180)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(240)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(300)"/><circle r="2.4" fill="#fffaf0"/></g></g><g transform="translate(194 190)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g fill="none" stroke="#2b2b2f" stroke-width="2.4" stroke-linecap="round"><path d="M-9 -3 H4 A3.6 3.6 0 1 0 0.4 -7"/><path d="M-9 2 H7 A3.4 3.4 0 1 1 3.6 6"/></g></g></g><g transform="translate(238 190)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><path d="M1 0 A3 3 0 1 0 -2 3 A6 6 0 1 0 -5 -5 M-2 3 A8.5 8.5 0 0 0 8 -5" fill="none" stroke="#8e4aa8" stroke-width="2.4" stroke-linecap="round"/></g></g><g transform="translate(301 238) scale(1.05)"><rect x="-13" y="-7" width="26" height="7" fill="#5a5862"/><path d="M-24 -6 Q-12 -9 -8 -20 H8 Q12 -9 24 -6 Z" fill="#26242c" stroke="#8b8894" stroke-width="1"/></g></svg></div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="สารบัญ">
+    <p>สารบัญ</p>
+    <ol>
+      <li><a href="#summary">สรุป 1 นาที</a></li>
+      <li><a href="#box">ในกล่องมีอะไร</a></li>
+      <li><a href="#setup">เตรียมเกม</a></li>
+      <li><a href="#turn">ในตาของคุณ</a></li>
+      <li><a href="#available">ไทล์ไหนหยิบได้</a></li>
+      <li><a href="#place">วางไทล์</a></li>
+      <li><a href="#set">ผนึกชุด รับแต้ม</a></li>
+      <li><a href="#shrine">สร้างศาลเจ้า</a></li>
+      <li><a href="#end">จบเกม & นับแต้ม</a></li>
+      <li class="sep">การ์ด (เล่นคล่องแล้วค่อยใส่)</li>
+      <li><a href="#spirit" style="--c:var(--x-a)"><i></i>การ์ดวิญญาณ</a></li>
+      <li><a href="#dragon" style="--c:var(--x-b)"><i></i>การ์ดมังกร</a></li>
+      <li class="sep">เล่นแบบอื่น</li>
+      <li><a href="#castles">ออกแบบวังเอง</a></li>
+      <li><a href="#solo">เล่นคนเดียว</a></li>
+      <li class="sep">ใช้ตอนเล่น</li>
+      <li><a href="#tools">เครื่องมือ</a></li>
+      <li><a href="#faq">ข้อที่ชอบเถียงกัน</a></li>
+      <li><a href="#glossary">ศัพท์</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="summary">
+      <div class="sec-head"><span class="tag">เริ่มที่นี่</span><h2>สรุปทั้งเกมใน 1 นาที</h2></div>
+      <div class="callout">
+        <h3>ในตาของคุณ</h3>
+        <ol>
+          <li><b>หยิบไทล์ 1 แผ่นจากชั้นบนสุด</b>ของวังกลางโต๊ะ แล้วเลือก 1 อย่าง: หยิบแผ่นที่เหมือนกันเป๊ะเพิ่ม · รับศาลเจ้า 1 หลัง · หรือทิ้งแผ่นนั้นรับ 1 แต้ม</li>
+          <li><b>วางไทล์ที่ได้</b>ลงอาณาจักรของคุณ บนช่องว่างหรือบนไทล์ที่คว่ำแล้ว</li>
+          <li><b>ชนิดเดียวกันติดกัน 4 แผ่นขึ้นไป</b> ต้องพลิกคว่ำทั้งชุดและรับแต้ม แล้วเลือกสร้างศาลเจ้าบนชุดนั้นได้</li>
+        </ol>
+      </div>
+      <div class="formula" aria-label="สูตรแต้มเกมหลัก">
+        <div class="fm"><small>ผนึกชุด 4 / 5 / 6 / 7 / 8 แผ่น</small><b>2 / 3 / 5 / 6 / 8 แต้ม</b></div>
+        <div class="fm"><small>ชุดที่เกิน 8 แผ่น</small><b>+1 ต่อแผ่น</b></div>
+        <div class="fm"><small>ผนึกชุดมังกร</small><b>+1 แต้ม</b></div>
+        <div class="fm"><small>ทิ้งไทล์</small><b>1 แต้ม</b></div>
+        <div class="fm end"><small>ศาลเจ้าชั้น 1 / 2 / 3 ขึ้นไป</small><b>1 / 2 / 3 แต้ม</b></div>
+        <div class="fm end"><small>โทเคนนับถอยหลัง</small><b>2 แต้ม / อัน</b></div>
+        <div class="fm end"><small>การ์ดมังกร (ถ้าใช้)</small><b>ตามการ์ด</b></div>
+      </div>
+      <p class="note">กล่องสีเข้มคือแต้มที่นับ<b>หลังจบเกมเท่านั้น</b></p>
+    </section>
+
+    <section id="box">
+      <div class="sec-head"><span class="tag">อุปกรณ์</span><h2>ในกล่องมีอะไร</h2></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ของในกล่อง</th><th class="num">จำนวน</th><th>ใช้ทำอะไร</th></tr></thead>
+          <tbody>
+            <tr><td><b>ไทล์ฝ่าย</b><br><span class="en">Faction tiles</span></td><td class="num">72</td><td>พ่อค้า ทหาร ชาวนา ชนิดละ 24 แผ่น มีเลข 1–6 (นับจากจำนวนรูปบนไทล์)</td></tr>
+            <tr><td><b>ไทล์พิเศษ</b><br><span class="en">Special tiles</span></td><td class="num">44</td><td>ฤดูกาล 16 · ลม 16 · มังกร 12 ไม่มีเลข</td></tr>
+            <tr><td><b>กระดานกลาง</b> (สองหน้า)<br><span class="en">Central boards</span></td><td class="num">2</td><td>ที่ก่อวังมังกร เลือกหน้าตามจำนวนผู้เล่น มีหน้าเปล่าไว้ออกแบบเอง</td></tr>
+            <tr><td><b>กระดานอาณาจักร</b><br><span class="en">Realm boards</span></td><td class="num">4</td><td>คนละแผ่น ไว้สร้างวังของตัวเอง</td></tr>
+            <tr><td><b>ศาลเจ้า</b><br><span class="en">Shrines</span></td><td class="num">40</td><td>หลังคาสีดำ วางบนไทล์ที่เพิ่งผนึก</td></tr>
+            <tr><td><b>โทเคนแต้ม</b><br><span class="en">Victory Point tokens</span></td><td class="num">85</td><td>แต้มที่ได้ระหว่างเกม</td></tr>
+            <tr><td><b>โทเคนนับถอยหลัง</b><br><span class="en">Countdown tokens</span></td><td class="num">7</td><td>บอกเวลาจบเกม อันละ 2 แต้ม</td></tr>
+            <tr><td><b>การ์ดวิญญาณ</b><br><span class="en">Spirit cards</span></td><td class="num">10</td><td>พลังพิเศษที่ทุกคนใช้ได้</td></tr>
+            <tr><td><b>การ์ดมังกร</b><br><span class="en">Dragon cards</span></td><td class="num">10</td><td>เป้าหมายโบนัสท้ายเกม</td></tr>
+            <tr><td><b>การ์ดช่วยจำ</b><br><span class="en">Player Reference cards</span></td><td class="num">4</td><td>สรุปแอ็กชันและแต้ม คนละใบ</td></tr>
+            <tr><td><b>โทเคนคนเริ่ม</b><br><span class="en">First Player token</span></td><td class="num">1</td><td>จำว่าใครเริ่ม ใช้ตอนรอบสุดท้าย</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>รู้จักไทล์ 6 ชนิด <span class="en">Types of tiles</span></h3>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 166" role="img" aria-label="ไทล์ 6 ชนิด พ่อค้าสีเหลือง ทหารสีแดง ชาวนาสีเขียว ฤดูกาลสีฟ้า ลมสีดำ มังกรสีม่วง"><rect x="10" y="10" width="304" height="146" rx="12" class="s-surface2"/><rect x="326" y="10" width="304" height="146" rx="12" class="s-surface2"/><text x="162" y="32" text-anchor="middle" font-size="14" class="s-fg disp">ไทล์ฝ่าย · 24 แผ่นต่อชนิด</text><text x="478" y="32" text-anchor="middle" font-size="14" class="s-fg disp">ไทล์พิเศษ · 16 / 16 / 12 แผ่น</text><g transform="translate(43 46)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><circle r="8" fill="none" stroke="#c99a1c" stroke-width="2.4"/><rect x="-2.6" y="-2.6" width="5.2" height="5.2" fill="#c99a1c"/></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c99a1c">3</text></g></g><text x="62" y="124" text-anchor="middle" font-size="15" class="s-fg disp">พ่อค้า</text><text x="62" y="143" text-anchor="middle" font-size="12" class="s-muted">Merchants</text><g transform="translate(143 46)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><g stroke="#c8362b" stroke-width="2.4" stroke-linecap="round"><path d="M-7 8 L7 -8 M7 8 L-7 -8 M-8 3 L-3 8 M8 3 L3 8"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c8362b">5</text></g></g><text x="162" y="124" text-anchor="middle" font-size="15" class="s-fg disp">ทหาร</text><text x="162" y="143" text-anchor="middle" font-size="12" class="s-muted">Soldiers</text><g transform="translate(243 46)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><g fill="#2c8a4b"><rect x="-6.5" y="-9" width="4.6" height="8" rx="1.6"/><rect x="-6.5" y="1" width="4.6" height="8" rx="1.6"/><rect x="2" y="-9" width="4.6" height="8" rx="1.6"/><rect x="2" y="1" width="4.6" height="8" rx="1.6"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#2c8a4b">6</text></g></g><text x="262" y="124" text-anchor="middle" font-size="15" class="s-fg disp">ชาวนา</text><text x="262" y="143" text-anchor="middle" font-size="12" class="s-muted">Farmers</text><g transform="translate(359 46)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(0)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(60)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(120)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(180)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(240)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(300)"/><circle r="2.4" fill="#fffaf0"/></g></g><text x="378" y="124" text-anchor="middle" font-size="15" class="s-fg disp">ฤดูกาล</text><text x="378" y="143" text-anchor="middle" font-size="12" class="s-muted">Seasons</text><g transform="translate(459 46)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g fill="none" stroke="#2b2b2f" stroke-width="2.4" stroke-linecap="round"><path d="M-9 -3 H4 A3.6 3.6 0 1 0 0.4 -7"/><path d="M-9 2 H7 A3.4 3.4 0 1 1 3.6 6"/></g></g></g><text x="478" y="124" text-anchor="middle" font-size="15" class="s-fg disp">ลม</text><text x="478" y="143" text-anchor="middle" font-size="12" class="s-muted">Winds</text><g transform="translate(559 46)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><path d="M1 0 A3 3 0 1 0 -2 3 A6 6 0 1 0 -5 -5 M-2 3 A8.5 8.5 0 0 0 8 -5" fill="none" stroke="#8e4aa8" stroke-width="2.4" stroke-linecap="round"/></g></g><text x="578" y="124" text-anchor="middle" font-size="15" class="s-fg disp">มังกร</text><text x="578" y="143" text-anchor="middle" font-size="12" class="s-muted">Dragons</text></svg></div>
+        <figcaption>สีบอกชนิด: 3 ชนิดซ้ายเป็น<b>ไทล์ฝ่าย</b> 3 ชนิดขวาเป็น<b>ไทล์พิเศษ</b> ในภาพใส่ตัวเลขแทนรูปเพื่อให้อ่านง่าย ไทล์จริงให้นับจำนวนเหรียญ ดาบ หรือไม้ไผ่</figcaption>
+      </figure>
+      <p class="note">ไทล์ทั้งหมดมี 29 ลาย (ฝ่ายละ 6 เลข + ลายพิเศษ 11) ถ้าหารเท่ากันจะได้ลายละ 4 แผ่น (คำนวณจากจำนวนรวม) เห็นลายที่ต้องการออกไปแล้ว 3 แผ่น แผ่นที่เหลือจะไม่มีคู่ให้จับ · ถ้ากล่องของคุณพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <section id="setup">
+      <div class="sec-head"><span class="tag">ก่อนเริ่ม</span><h2>เตรียมเกม</h2></div>
+      <ol class="steps">
+        <li><div class="body"><h3>ก่อวังมังกร <span class="en">Build the Dragon Castle</span></h3>
+          <p>วางกระดานกลางหน้าที่ตรงกับจำนวนผู้เล่น คละไทล์ทั้ง 116 แผ่น แล้วช่วยกันวาง<b>หงายหน้า</b>ตามเลขบนกระดาน</p>
+          <ul><li>ช่องเลข <b>3</b> ซ้อน 3 แผ่น ทำก่อน</li><li>ช่องเลข <b>2</b> ซ้อน 2 แผ่น</li><li>ช่องเลข <b>1</b> วางแผ่นเดียว</li></ul></div></li>
+        <li><div class="body"><h3>ทำกองกลาง <span class="en">General pool</span></h3><p>วางศาลเจ้าและโทเคนแต้มทั้งหมดไว้ข้างกระดาน</p></div></li>
+        <li><div class="body"><h3>ตั้งรางนับถอยหลัง <span class="en">Countdown track</span></h3><p>ซ้อนโทเคนทั้ง 7 อันที่ช่องซ้ายสุด แล้วย้ายไปทางขวาช่องละ 1 อัน จนถึงช่องที่มีรูปตรงกับจำนวนผู้เล่น (ดูตารางด้านล่าง)</p></div></li>
+        <li><div class="body"><h3>เปิดการ์ดวิญญาณ 1 ใบ <span class="en">Spirit card</span></h3><p>สุ่มมาหงายข้างกระดาน ที่เหลือเก็บเข้ากล่อง <b>เกมแรก ๆ ข้ามข้อนี้</b></p></div></li>
+        <li><div class="body"><h3>เปิดการ์ดมังกร 1 ใบ <span class="en">Dragon card</span></h3><p>สุ่มมาหงายแบบเดียวกัน <b>เกมแรก ๆ ข้ามข้อนี้</b></p></div></li>
+        <li><div class="body"><h3>แจกของให้ทุกคน <span class="en">Realm board</span></h3><p>คนละ 1 กระดานอาณาจักร + ศาลเจ้า <b>1 หลัง</b> วางไว้ที่แถบเก็บศาลเจ้าบนกระดาน</p></div></li>
+        <li><div class="body"><h3>คนเล่นก่อน <span class="en">First player</span></h3><p>คนที่<b>เห็นมังกรล่าสุด</b>ได้โทเคนคนเริ่ม (มังกรในเกมนี้ไม่นับ) แล้วเล่นวนตามเข็มนาฬิกา</p></div></li>
+      </ol>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 200" role="img" aria-label="ภาพตัดขวางของวังมังกร กลางสูง 3 ชั้น ขอบ 2 และ 1 ชั้น"><rect x="150" y="118" width="46" height="22" rx="3" fill="#a9713f" stroke="#8d7143" stroke-width="1.2"/><text x="173" y="164" text-anchor="middle" font-size="17" class="s-acc tagf">1</text><rect x="196" y="118" width="46" height="22" rx="3" fill="#a9713f" stroke="#8d7143" stroke-width="1.2"/><rect x="196" y="96" width="46" height="22" rx="3" fill="#e0ad4c" stroke="#8d7143" stroke-width="1.2"/><text x="219" y="164" text-anchor="middle" font-size="17" class="s-acc tagf">2</text><rect x="242" y="118" width="46" height="22" rx="3" fill="#a9713f" stroke="#8d7143" stroke-width="1.2"/><rect x="242" y="96" width="46" height="22" rx="3" fill="#e0ad4c" stroke="#8d7143" stroke-width="1.2"/><rect x="242" y="74" width="46" height="22" rx="3" fill="#e9dcbc" stroke="#8d7143" stroke-width="1.2"/><text x="265" y="164" text-anchor="middle" font-size="17" class="s-acc tagf">3</text><rect x="288" y="118" width="46" height="22" rx="3" fill="#a9713f" stroke="#8d7143" stroke-width="1.2"/><rect x="288" y="96" width="46" height="22" rx="3" fill="#e0ad4c" stroke="#8d7143" stroke-width="1.2"/><rect x="288" y="74" width="46" height="22" rx="3" fill="#e9dcbc" stroke="#8d7143" stroke-width="1.2"/><text x="311" y="164" text-anchor="middle" font-size="17" class="s-acc tagf">3</text><rect x="334" y="118" width="46" height="22" rx="3" fill="#a9713f" stroke="#8d7143" stroke-width="1.2"/><rect x="334" y="96" width="46" height="22" rx="3" fill="#e0ad4c" stroke="#8d7143" stroke-width="1.2"/><rect x="334" y="74" width="46" height="22" rx="3" fill="#e9dcbc" stroke="#8d7143" stroke-width="1.2"/><text x="357" y="164" text-anchor="middle" font-size="17" class="s-acc tagf">3</text><rect x="380" y="118" width="46" height="22" rx="3" fill="#a9713f" stroke="#8d7143" stroke-width="1.2"/><rect x="380" y="96" width="46" height="22" rx="3" fill="#e0ad4c" stroke="#8d7143" stroke-width="1.2"/><rect x="380" y="74" width="46" height="22" rx="3" fill="#e9dcbc" stroke="#8d7143" stroke-width="1.2"/><text x="403" y="164" text-anchor="middle" font-size="17" class="s-acc tagf">3</text><rect x="426" y="118" width="46" height="22" rx="3" fill="#a9713f" stroke="#8d7143" stroke-width="1.2"/><rect x="426" y="96" width="46" height="22" rx="3" fill="#e0ad4c" stroke="#8d7143" stroke-width="1.2"/><text x="449" y="164" text-anchor="middle" font-size="17" class="s-acc tagf">2</text><rect x="472" y="118" width="46" height="22" rx="3" fill="#a9713f" stroke="#8d7143" stroke-width="1.2"/><text x="495" y="164" text-anchor="middle" font-size="17" class="s-acc tagf">1</text><path d="M130 141 H538" class="s-stroke-muted" stroke-width="2"/><text x="118" y="134" text-anchor="end" font-size="13" class="s-muted">ชั้น 1 (ล่างสุด)</text><text x="118" y="112" text-anchor="end" font-size="13" class="s-muted">ชั้น 2</text><text x="118" y="90" text-anchor="end" font-size="13" class="s-muted">ชั้น 3 (บนสุด)</text><text x="320" y="188" text-anchor="middle" font-size="14" class="s-fg">เลขที่พิมพ์บนกระดาน = จำนวนแผ่นที่ซ้อน</text><text x="330" y="50" text-anchor="middle" font-size="14" class="s-acc disp">แผ่นแรกของทุกตาหยิบจากชั้นนี้</text></svg></div>
+        <figcaption>มองวังจากด้านข้าง: กลางวังสูง 3 ชั้น ไล่ลงขอบ เหลือ 2 และ 1 ชั้น</figcaption>
+      </figure>
+      <h3>ต่างกันตามจำนวนผู้เล่น</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>ผู้เล่น</th><th>กระดานกลาง</th><th class="num">โทเคนบนราง</th><th class="num">เหลือในกองซ้ายสุด</th></tr></thead>
+        <tbody>
+          <tr><td><b>2 คน</b></td><td>หน้า 2 คน</td><td class="num">2</td><td class="num">5</td></tr>
+          <tr><td><b>3 คน</b></td><td>หน้า 3 คน</td><td class="num">3</td><td class="num">4</td></tr>
+          <tr><td><b>4 คน</b></td><td>หน้า 4 คน</td><td class="num">4</td><td class="num">3</td></tr>
+        </tbody></table></div>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 226" role="img" aria-label="รางนับถอยหลัง เล่น 2 คนวาง 2 อันเหลือในกอง 5 เล่น 3 คนวาง 3 เหลือ 4 เล่น 4 คนวาง 4 เหลือ 3"><text x="190" y="24" text-anchor="middle" font-size="13" class="s-muted tagf">กอง</text><text x="282" y="24" text-anchor="middle" font-size="13" class="s-muted tagf">!</text><text x="374" y="24" text-anchor="middle" font-size="13" class="s-muted tagf">2 คน</text><text x="466" y="24" text-anchor="middle" font-size="13" class="s-muted tagf">3 คน</text><text x="558" y="24" text-anchor="middle" font-size="13" class="s-muted tagf">4 คน</text><rect x="140" y="37" width="470" height="42" rx="21" class="s-surface2"/><text x="124" y="63" text-anchor="end" font-size="15" class="s-fg disp">เล่น 2 คน</text><circle cx="192" cy="54" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="192" y="59" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><circle cx="188" cy="56" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="188" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><circle cx="184" cy="58" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="184" y="63" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><text x="222" y="63" text-anchor="middle" font-size="15" class="s-fg tagf">× 5</text><circle cx="282" cy="58" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="282" y="63" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><circle cx="374" cy="58" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="374" y="63" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><circle cx="466" cy="58" r="15" fill="none" class="s-stroke-muted" stroke-width="1.6" stroke-dasharray="4 4"/><circle cx="558" cy="58" r="15" fill="none" class="s-stroke-muted" stroke-width="1.6" stroke-dasharray="4 4"/><rect x="140" y="87" width="470" height="42" rx="21" class="s-surface2"/><text x="124" y="113" text-anchor="end" font-size="15" class="s-fg disp">เล่น 3 คน</text><circle cx="192" cy="104" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="192" y="109" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><circle cx="188" cy="106" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="188" y="111" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><circle cx="184" cy="108" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="184" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><text x="222" y="113" text-anchor="middle" font-size="15" class="s-fg tagf">× 4</text><circle cx="282" cy="108" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="282" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><circle cx="374" cy="108" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="374" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><circle cx="466" cy="108" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="466" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><circle cx="558" cy="108" r="15" fill="none" class="s-stroke-muted" stroke-width="1.6" stroke-dasharray="4 4"/><rect x="140" y="137" width="470" height="42" rx="21" class="s-surface2"/><text x="124" y="163" text-anchor="end" font-size="15" class="s-fg disp">เล่น 4 คน</text><circle cx="192" cy="154" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="192" y="159" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><circle cx="188" cy="156" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="188" y="161" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><circle cx="184" cy="158" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="184" y="163" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><text x="222" y="163" text-anchor="middle" font-size="15" class="s-fg tagf">× 3</text><circle cx="282" cy="158" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="282" y="163" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><circle cx="374" cy="158" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="374" y="163" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><circle cx="466" cy="158" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="466" y="163" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><circle cx="558" cy="158" r="15" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="558" y="163" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text><path d="M575 194 H270" class="s-stroke-acc" stroke-width="2.4"/><path d="M279 188 l-9 6 l9 6" fill="none" class="s-stroke-acc" stroke-width="2.4"/><text x="424" y="216" text-anchor="middle" font-size="14" class="s-acc">ตอนท้ายเกมหยิบจากขวาไปซ้าย</text></svg></div>
+        <figcaption>ช่องแรกทางขวาของกองคือช่อง <b>!</b> ถ้าโทเคนบนช่องนี้ถูกหยิบไป รอบสุดท้ายจะเริ่ม</figcaption>
+      </figure>
+    </section>
+
+    <section id="turn">
+      <div class="sec-head"><span class="tag">หัวใจของเกม</span><h2>ในตาของคุณ</h2></div>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 180" role="img" aria-label="ลำดับในตา แอ็กชัน วางไทล์ ผนึกชุด สร้างศาลเจ้า"><rect x="10" y="10" width="140" height="160" rx="14" class="s-surface2"/><text x="80" y="126" text-anchor="middle" font-size="17" class="s-fg disp">1. แอ็กชัน</text><text x="80" y="150" text-anchor="middle" font-size="13" class="s-acc">บังคับ</text><path d="M154 86 l10 7 l-10 7z" class="s-acc"/><rect x="170" y="10" width="140" height="160" rx="14" class="s-surface2"/><text x="240" y="126" text-anchor="middle" font-size="17" class="s-fg disp">2. วางไทล์</text><text x="240" y="150" text-anchor="middle" font-size="13" class="s-acc">บังคับ</text><path d="M314 86 l10 7 l-10 7z" class="s-acc"/><rect x="330" y="10" width="140" height="160" rx="14" class="s-surface2"/><text x="400" y="126" text-anchor="middle" font-size="17" class="s-fg disp">3. ผนึกชุด</text><text x="400" y="150" text-anchor="middle" font-size="13" class="s-acc">ครบ 4 = บังคับ</text><path d="M474 86 l10 7 l-10 7z" class="s-acc"/><rect x="490" y="10" width="140" height="160" rx="14" class="s-surface2"/><text x="560" y="126" text-anchor="middle" font-size="17" class="s-fg disp">4. ศาลเจ้า</text><text x="560" y="150" text-anchor="middle" font-size="13" class="s-muted">เลือกได้</text><g transform="translate(40 34)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><g stroke="#c8362b" stroke-width="2.4" stroke-linecap="round"><path d="M-7 8 L7 -8 M7 8 L-7 -8 M-8 3 L-3 8 M8 3 L3 8"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c8362b">4</text></g></g><g transform="translate(84 34)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><g stroke="#c8362b" stroke-width="2.4" stroke-linecap="round"><path d="M-7 8 L7 -8 M7 8 L-7 -8 M-8 3 L-3 8 M8 3 L3 8"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c8362b">4</text></g></g><rect x="196" y="28" width="88" height="66" rx="6" fill="none" class="s-stroke-muted" stroke-dasharray="4 4" stroke-width="1.6"/><g transform="translate(200 32)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><g stroke="#c8362b" stroke-width="2.4" stroke-linecap="round"><path d="M-7 8 L7 -8 M7 8 L-7 -8 M-8 3 L-3 8 M8 3 L3 8"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c8362b">4</text></g></g><path d="M262 40 v36 m-8 -9 l8 9 l8 -9" fill="none" class="s-stroke-acc" stroke-width="3"/><g transform="translate(347 44)"><rect x="0" y="4" width="25" height="34" rx="5" fill="#a98a57"/><rect width="25" height="34" rx="5" fill="#d9c9a4" stroke="#8d7143" stroke-width="1.2"/><path d="M6 12 L19 22 M19 12 L6 22" stroke="#bda878" stroke-width="1.4"/></g><g transform="translate(374 44)"><rect x="0" y="4" width="25" height="34" rx="5" fill="#a98a57"/><rect width="25" height="34" rx="5" fill="#d9c9a4" stroke="#8d7143" stroke-width="1.2"/><path d="M6 12 L19 22 M19 12 L6 22" stroke="#bda878" stroke-width="1.4"/></g><g transform="translate(401 44)"><rect x="0" y="4" width="25" height="34" rx="5" fill="#a98a57"/><rect width="25" height="34" rx="5" fill="#d9c9a4" stroke="#8d7143" stroke-width="1.2"/><path d="M6 12 L19 22 M19 12 L6 22" stroke="#bda878" stroke-width="1.4"/></g><g transform="translate(428 44)"><rect x="0" y="4" width="25" height="34" rx="5" fill="#a98a57"/><rect width="25" height="34" rx="5" fill="#d9c9a4" stroke="#8d7143" stroke-width="1.2"/><path d="M6 12 L19 22 M19 12 L6 22" stroke="#bda878" stroke-width="1.4"/></g><g transform="translate(560 62) scale(1.1)"><rect x="-13" y="-7" width="26" height="7" fill="#5a5862"/><path d="M-24 -6 Q-12 -9 -8 -20 H8 Q12 -9 24 -6 Z" fill="#26242c" stroke="#8b8894" stroke-width="1"/></g><rect x="537" y="62" width="46" height="18" rx="3" fill="#e9dcbc" stroke="#8d7143" stroke-width="1.2"/><rect x="537" y="80" width="46" height="18" rx="3" fill="#e9dcbc" stroke="#8d7143" stroke-width="1.2"/></svg></div>
+        <figcaption>สองขั้นแรกบังคับทำทุกตา ขั้นที่ 3 บังคับเมื่อมีชุดครบ ขั้นที่ 4 เลือกได้</figcaption>
+      </figure>
+      <h3>เลือกแอ็กชัน 1 อย่าง <span class="en">Taking an action</span></h3>
+      <p class="prose">สามแอ็กชันแรกเริ่มเหมือนกัน คือหยิบไทล์ที่หยิบได้ 1 แผ่นจาก<b>ชั้นบนสุดของวัง</b> หยิบมาก่อนแล้วค่อยดูว่าจะทำต่อแบบไหนก็ได้</p>
+      <div class="types">
+        <div class="type"><h3>หยิบคู่ <span class="en">Pair of Tiles</span></h3><svg viewBox="0 0 220 84" role="img" aria-label="ไทล์พ่อค้า 4 สองแผ่นเหมือนกัน"><g transform="translate(48 12)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><circle r="8" fill="none" stroke="#c99a1c" stroke-width="2.4"/><rect x="-2.6" y="-2.6" width="5.2" height="5.2" fill="#c99a1c"/></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c99a1c">4</text></g></g><text x="110" y="46" text-anchor="middle" font-size="24" class="s-fg tagf">=</text><g transform="translate(134 12)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><circle r="8" fill="none" stroke="#c99a1c" stroke-width="2.4"/><rect x="-2.6" y="-2.6" width="5.2" height="5.2" fill="#c99a1c"/></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c99a1c">4</text></g></g></svg><p>หยิบแผ่นที่สองที่<b>ลายเหมือนกันเป๊ะ</b> แผ่นนี้มาจาก<b>ชั้นไหนก็ได้</b> ขอแค่หยิบได้</p><p class="note">ได้ไทล์ 2 แผ่น</p></div>
+        <div class="type"><h3>ไทล์กับศาลเจ้า <span class="en">Tile and Shrine</span></h3><svg viewBox="0 0 220 84" role="img" aria-label="ไทล์ 1 แผ่นกับศาลเจ้า 1 หลัง"><g transform="translate(48 12)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g fill="none" stroke="#2b2b2f" stroke-width="2.4" stroke-linecap="round"><path d="M-9 -3 H4 A3.6 3.6 0 1 0 0.4 -7"/><path d="M-9 2 H7 A3.4 3.4 0 1 1 3.6 6"/></g></g></g><text x="110" y="46" text-anchor="middle" font-size="24" class="s-fg tagf">+</text><g transform="translate(156 54) scale(1.25)"><rect x="-13" y="-7" width="26" height="7" fill="#5a5862"/><path d="M-24 -6 Q-12 -9 -8 -20 H8 Q12 -9 24 -6 Z" fill="#26242c" stroke="#8b8894" stroke-width="1"/></g></svg><p>เก็บไทล์แผ่นนั้น แล้วรับศาลเจ้า 1 หลังจากกองกลางมาเก็บไว้</p><p class="note">ได้ไทล์ 1 แผ่น + ศาลเจ้า 1 หลัง</p></div>
+        <div class="type"><h3>ทิ้งไทล์ <span class="en">Discard Tile</span></h3><svg viewBox="0 0 220 84" role="img" aria-label="ทิ้งไทล์รับ 1 แต้ม"><g transform="translate(48 12)" opacity="0.45"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><g fill="#2c8a4b"><rect x="-6.5" y="-9" width="4.6" height="8" rx="1.6"/><rect x="-6.5" y="1" width="4.6" height="8" rx="1.6"/><rect x="2" y="-9" width="4.6" height="8" rx="1.6"/><rect x="2" y="1" width="4.6" height="8" rx="1.6"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#2c8a4b">2</text></g></g><g transform="translate(67 38)"><circle r="10" class="s-bad"/><path d="M-4 -4 L4 4 M4 -4 L-4 4" stroke="#fff" stroke-width="2.4"/></g><path d="M96 40 h26 m-7 -6 l7 6 l-7 6" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="138" y="22" width="36" height="36" rx="5" fill="#c8362b"/><text x="156" y="47" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">1</text></svg><p>ทิ้งไทล์แผ่นนั้นคว่ำไว้ข้างกระดาน แล้วรับ 1 แต้ม ใช้ตัดไทล์ที่คนอื่นรออยู่ก็ได้</p><p class="note">ได้ 1 แต้ม ไม่มีไทล์ให้วาง</p></div>
+        <div class="type"><h3>อัญเชิญมังกร <span class="en">Summon the Dragon</span></h3><svg viewBox="0 0 220 84" role="img" aria-label="วังเหลือชั้นเดียว หยิบโทเคนนับถอยหลังค่า 2 แต้ม"><rect x="28" y="44" width="28" height="15" rx="3" fill="#e9dcbc" stroke="#8d7143" stroke-width="1.2"/><rect x="58" y="44" width="28" height="15" rx="3" fill="#e9dcbc" stroke="#8d7143" stroke-width="1.2"/><rect x="88" y="44" width="28" height="15" rx="3" fill="#e9dcbc" stroke="#8d7143" stroke-width="1.2"/><text x="72" y="34" text-anchor="middle" font-size="13" class="s-muted">เหลือชั้นเดียว</text><path d="M124 44 h26 m-7 -6 l7 6 l-7 6" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="180" cy="42" r="22" fill="#f2b53c" stroke="#a8741a" stroke-width="1.4"/><text x="180" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="#8f2415">2</text></svg><p>ใช้ได้เมื่อวังเหลือ<b>แค่ชั้นล่างสุด</b>ตอนเริ่มตา หยิบโทเคนนับถอยหลังอันขวาสุดบนราง</p><p class="note">ได้ 2 แต้มท้ายเกม ไม่ได้หยิบไทล์</p></div>
+      </div>
+      <div class="callout blue"><h3>"เหมือนกันเป๊ะ" คือลายเดียวกัน ไม่ใช่แค่สีเดียวกัน <span class="en">Identical tiles</span></h3><p>พ่อค้า 4 คู่กับพ่อค้า 4 ได้ · พ่อค้า 4 คู่กับพ่อค้า 6 <b>ไม่ได้</b> ไทล์พิเศษก็ต้องลายเดียวกัน เช่น หิมะคู่กับหิมะ ลายมังกร 3 แบบดูคล้ายกันมาก เทียบให้ดีก่อนหยิบ</p></div>
+      <h3>แล้วทำต่อตามลำดับ</h3>
+      <ol class="steps">
+        <li><div class="body"><h3>วางไทล์ทั้งหมดที่ได้ <span class="en">Placing tiles</span></h3><p>ต้องวางในตานี้ เก็บไว้ไม่ได้ ดู <a href="#place">กติกาการวาง</a></p></div></li>
+        <li><div class="body"><h3>ผนึกชุด ถ้ามี 4 แผ่นขึ้นไป <span class="en">Consolidating</span></h3><p>เช็กหลังวาง<b>ครบทุกแผ่น</b>แล้วเท่านั้น จากนั้นพลิกคว่ำและรับแต้ม ดู <a href="#set">ตารางแต้ม</a></p></div></li>
+        <li><div class="body"><h3>สร้างศาลเจ้าบนชุดนั้น ถ้าต้องการ <span class="en">Building Shrines</span></h3><p>ต้องทำทันที รอตาหน้าไม่ได้ ดู <a href="#shrine">จำนวนที่สร้างได้</a></p></div></li>
+      </ol>
+      <p class="note">ถ้าใช้การ์ดวิญญาณ คุณใช้พลังได้ตาละ 1 ครั้ง ในจังหวะไหนของตาตัวเองก็ได้ ดู <a href="#spirit">การ์ดวิญญาณ</a></p>
+    </section>
+
+    <section id="available">
+      <div class="sec-head"><span class="tag">มือใหม่พลาดบ่อย</span><h2>ไทล์ไหนหยิบได้ <span class="en">Available tiles</span></h2></div>
+      <p class="prose">ไทล์หยิบได้เมื่อ<b>ด้านยาวว่างอย่างน้อย 1 ด้าน</b> คือไม่มีไทล์แผ่นอื่นชิดด้านนั้นในชั้นเดียวกัน ด้านสั้นจะชิดกับอะไรก็ไม่เกี่ยว ใครเคยเล่นเกมจับคู่ไพ่นกกระจอกในคอม ใช้กติกาเดียวกันเลย</p>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 194" role="img" aria-label="ไทล์ในแถวชิดกันหยิบได้แค่หัวกับท้าย ไทล์ที่มีช่องว่างคั่นหยิบได้ ไทล์ที่ชิดกันที่ด้านสั้นหยิบได้ทุกแผ่น"><g transform="translate(40 62)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><circle r="8" fill="none" stroke="#c99a1c" stroke-width="2.4"/><rect x="-2.6" y="-2.6" width="5.2" height="5.2" fill="#c99a1c"/></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c99a1c">2</text></g></g><g transform="translate(59 44)"><circle r="10" class="s-good"/><path d="M-4.5 0 L-1 4 L5 -4" fill="none" stroke="#fff" stroke-width="2.4"/></g><g transform="translate(79 62)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><g stroke="#c8362b" stroke-width="2.4" stroke-linecap="round"><path d="M-7 8 L7 -8 M7 8 L-7 -8 M-8 3 L-3 8 M8 3 L3 8"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c8362b">3</text></g></g><g transform="translate(98 44)"><circle r="10" class="s-bad"/><path d="M-4 -4 L4 4 M4 -4 L-4 4" stroke="#fff" stroke-width="2.4"/></g><g transform="translate(118 62)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(0)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(60)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(120)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(180)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(240)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(300)"/><circle r="2.4" fill="#fffaf0"/></g></g><g transform="translate(137 44)"><circle r="10" class="s-bad"/><path d="M-4 -4 L4 4 M4 -4 L-4 4" stroke="#fff" stroke-width="2.4"/></g><g transform="translate(157 62)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><g fill="#2c8a4b"><rect x="-6.5" y="-9" width="4.6" height="8" rx="1.6"/><rect x="-6.5" y="1" width="4.6" height="8" rx="1.6"/><rect x="2" y="-9" width="4.6" height="8" rx="1.6"/><rect x="2" y="1" width="4.6" height="8" rx="1.6"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#2c8a4b">1</text></g></g><g transform="translate(176 44)"><circle r="10" class="s-good"/><path d="M-4.5 0 L-1 4 L5 -4" fill="none" stroke="#fff" stroke-width="2.4"/></g><text x="118" y="150" text-anchor="middle" font-size="14" class="s-fg disp">ชิดกันเป็นแถว</text><text x="118" y="170" text-anchor="middle" font-size="13" class="s-muted">ได้แค่หัวกับท้าย</text><g transform="translate(262 62)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><path d="M1 0 A3 3 0 1 0 -2 3 A6 6 0 1 0 -5 -5 M-2 3 A8.5 8.5 0 0 0 8 -5" fill="none" stroke="#8e4aa8" stroke-width="2.4" stroke-linecap="round"/></g></g><g transform="translate(281 44)"><circle r="10" class="s-good"/><path d="M-4.5 0 L-1 4 L5 -4" fill="none" stroke="#fff" stroke-width="2.4"/></g><g transform="translate(324 62)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g fill="none" stroke="#2b2b2f" stroke-width="2.4" stroke-linecap="round"><path d="M-9 -3 H4 A3.6 3.6 0 1 0 0.4 -7"/><path d="M-9 2 H7 A3.4 3.4 0 1 1 3.6 6"/></g></g></g><g transform="translate(343 44)"><circle r="10" class="s-good"/><path d="M-4.5 0 L-1 4 L5 -4" fill="none" stroke="#fff" stroke-width="2.4"/></g><text x="312" y="150" text-anchor="middle" font-size="14" class="s-fg disp">มีช่องว่างคั่น</text><text x="312" y="170" text-anchor="middle" font-size="13" class="s-muted">ได้ทั้งคู่</text><g transform="translate(446 16)"><rect x="0" y="4" width="28" height="38" rx="5" fill="#a98a57"/><rect width="28" height="38" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(14.0 19.0) scale(0.73)"><g transform="translate(0 -6) scale(.82)"><g fill="#2c8a4b"><rect x="-6.5" y="-9" width="4.6" height="8" rx="1.6"/><rect x="-6.5" y="1" width="4.6" height="8" rx="1.6"/><rect x="2" y="-9" width="4.6" height="8" rx="1.6"/><rect x="2" y="1" width="4.6" height="8" rx="1.6"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#2c8a4b">4</text></g></g><g transform="translate(494 37)"><circle r="10" class="s-good"/><path d="M-4.5 0 L-1 4 L5 -4" fill="none" stroke="#fff" stroke-width="2.4"/></g><g transform="translate(446 56)"><rect x="0" y="4" width="28" height="38" rx="5" fill="#a98a57"/><rect width="28" height="38" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(14.0 19.0) scale(0.73)"><g transform="translate(0 -6) scale(.82)"><circle r="8" fill="none" stroke="#c99a1c" stroke-width="2.4"/><rect x="-2.6" y="-2.6" width="5.2" height="5.2" fill="#c99a1c"/></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c99a1c">6</text></g></g><g transform="translate(494 77)"><circle r="10" class="s-good"/><path d="M-4.5 0 L-1 4 L5 -4" fill="none" stroke="#fff" stroke-width="2.4"/></g><g transform="translate(446 96)"><rect x="0" y="4" width="28" height="38" rx="5" fill="#a98a57"/><rect width="28" height="38" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(14.0 19.0) scale(0.73)"><g transform="translate(0 -6) scale(.82)"><g stroke="#c8362b" stroke-width="2.4" stroke-linecap="round"><path d="M-7 8 L7 -8 M7 8 L-7 -8 M-8 3 L-3 8 M8 3 L3 8"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c8362b">1</text></g></g><g transform="translate(494 117)"><circle r="10" class="s-good"/><path d="M-4.5 0 L-1 4 L5 -4" fill="none" stroke="#fff" stroke-width="2.4"/></g><text x="470" y="164" text-anchor="middle" font-size="14" class="s-fg disp">ชิดกันที่ด้านสั้น</text><text x="470" y="184" text-anchor="middle" font-size="13" class="s-muted">ได้ทุกแผ่น</text><g transform="translate(570 62)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(0)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(60)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(120)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(180)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(240)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(300)"/><circle r="2.4" fill="#fffaf0"/></g></g><path d="M566 62 v52 M612 62 v52" class="s-stroke-acc" stroke-width="4" stroke-linecap="round"/><text x="589" y="44" text-anchor="middle" font-size="13" class="s-acc">ด้านยาว</text><text x="589" y="142" text-anchor="middle" font-size="13" class="s-muted">ว่างด้านเดียว</text><text x="589" y="160" text-anchor="middle" font-size="13" class="s-muted">ก็พอ</text></svg></div>
+        <figcaption>เครื่องหมายถูกคือหยิบได้ แถวที่ชิดกัน 4 แผ่นหยิบได้แค่หัวกับท้าย หยิบหัวแถวออกแล้ว แผ่นถัดไปจึงหยิบได้</figcaption>
+      </figure>
+      <div class="callout green"><h3>จำสองข้อนี้</h3><ul>
+        <li><b>แผ่นแรก</b>ของตาต้องมาจาก<b>ชั้นบนสุดของทั้งวัง</b> ถ้ายังมีไทล์ชั้น 3 เหลือแม้แต่แผ่นเดียว แผ่นแรกต้องมาจากชั้น 3</li>
+        <li><b>แผ่นที่สอง</b>ของการหยิบคู่มาจากชั้นไหนก็ได้ แต่ต้องไม่มีไทล์ทับอยู่ และด้านยาวว่าง</li>
+      </ul></div>
+    </section>
+
+    <section id="place">
+      <div class="sec-head"><span class="tag">อาณาจักรของคุณ</span><h2>วางไทล์ <span class="en">Placing tiles</span></h2></div>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 288" role="img" aria-label="กระดานอาณาจักร แถวละ 2 4 6 6 4 2 ช่อง วางได้บนช่องว่างและไทล์คว่ำ วางไม่ได้บนไทล์หงายและไทล์ที่มีศาลเจ้า"><rect x="128" y="14" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="162" y="14" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="94" y="58" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="128" y="58" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="162" y="58" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="196" y="58" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="60" y="102" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="94" y="102" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="128" y="102" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="162" y="102" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="196" y="102" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="230" y="102" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="60" y="146" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="94" y="146" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="128" y="146" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="162" y="146" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="196" y="146" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="230" y="146" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="94" y="190" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="128" y="190" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="162" y="190" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="196" y="190" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="128" y="234" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><rect x="162" y="234" width="34" height="44" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><path d="M162 14 V278 M60 146 H264" class="s-stroke-fg" stroke-width="3.4"/><g transform="translate(96 59)"><rect x="0" y="4" width="30" height="38" rx="5" fill="#a98a57"/><rect width="30" height="38" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(15.0 19.0) scale(0.73)"><g transform="translate(0 -6) scale(.82)"><g stroke="#c8362b" stroke-width="2.4" stroke-linecap="round"><path d="M-7 8 L7 -8 M7 8 L-7 -8 M-8 3 L-3 8 M8 3 L3 8"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c8362b">2</text></g></g><g transform="translate(130 59)"><rect x="0" y="4" width="30" height="38" rx="5" fill="#a98a57"/><rect width="30" height="38" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(15.0 19.0) scale(0.73)"><g transform="translate(0 -6) scale(.82)"><g stroke="#c8362b" stroke-width="2.4" stroke-linecap="round"><path d="M-7 8 L7 -8 M7 8 L-7 -8 M-8 3 L-3 8 M8 3 L3 8"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c8362b">5</text></g></g><g transform="translate(96 103)"><rect x="0" y="4" width="30" height="38" rx="5" fill="#a98a57"/><rect width="30" height="38" rx="5" fill="#d9c9a4" stroke="#8d7143" stroke-width="1.2"/><path d="M6 12 L24 26 M24 12 L6 26" stroke="#bda878" stroke-width="1.4"/></g><g transform="translate(130 103)"><rect x="0" y="4" width="30" height="38" rx="5" fill="#a98a57"/><rect width="30" height="38" rx="5" fill="#d9c9a4" stroke="#8d7143" stroke-width="1.2"/><path d="M6 12 L24 26 M24 12 L6 26" stroke="#bda878" stroke-width="1.4"/></g><g transform="translate(130 147)"><rect x="0" y="4" width="30" height="38" rx="5" fill="#a98a57"/><rect width="30" height="38" rx="5" fill="#d9c9a4" stroke="#8d7143" stroke-width="1.2"/><path d="M6 12 L24 26 M24 12 L6 26" stroke="#bda878" stroke-width="1.4"/></g><g transform="translate(164 147)"><rect x="0" y="4" width="30" height="38" rx="5" fill="#a98a57"/><rect width="30" height="38" rx="5" fill="#d9c9a4" stroke="#8d7143" stroke-width="1.2"/><path d="M6 12 L24 26 M24 12 L6 26" stroke="#bda878" stroke-width="1.4"/></g><g transform="translate(164 191)"><rect x="0" y="4" width="30" height="38" rx="5" fill="#a98a57"/><rect width="30" height="38" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(15.0 19.0) scale(0.73)"><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(0)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(60)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(120)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(180)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(240)"/><ellipse cx="0" cy="-6" rx="3.2" ry="4.6" fill="#2f9fd0" transform="rotate(300)"/><circle r="2.4" fill="#fffaf0"/></g></g><g transform="translate(179 176) scale(0.68)"><rect x="-13" y="-7" width="26" height="7" fill="#5a5862"/><path d="M-24 -6 Q-12 -9 -8 -20 H8 Q12 -9 24 -6 Z" fill="#26242c" stroke="#8b8894" stroke-width="1"/></g><g transform="translate(330 58)"><circle r="10" class="s-good"/><path d="M-4.5 0 L-1 4 L5 -4" fill="none" stroke="#fff" stroke-width="2.4"/></g><rect x="358" y="40" width="28" height="36" class="s-surface2 s-stroke-muted" stroke-width="1.2"/><text x="404" y="64" text-anchor="start" font-size="16" class="s-fg disp">ช่องว่าง</text><g transform="translate(330 118)"><circle r="10" class="s-good"/><path d="M-4.5 0 L-1 4 L5 -4" fill="none" stroke="#fff" stroke-width="2.4"/></g><g transform="translate(358 100)"><rect x="0" y="4" width="28" height="36" rx="5" fill="#a98a57"/><rect width="28" height="36" rx="5" fill="#d9c9a4" stroke="#8d7143" stroke-width="1.2"/><path d="M6 12 L22 24 M22 12 L6 24" stroke="#bda878" stroke-width="1.4"/></g><text x="404" y="124" text-anchor="start" font-size="16" class="s-fg disp">บนไทล์คว่ำ (ต่อชั้น)</text><g transform="translate(330 178)"><circle r="10" class="s-bad"/><path d="M-4 -4 L4 4 M4 -4 L-4 4" stroke="#fff" stroke-width="2.4"/></g><g transform="translate(358 160)"><rect x="0" y="4" width="28" height="36" rx="5" fill="#a98a57"/><rect width="28" height="36" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(14.0 18.0) scale(0.69)"><g transform="translate(0 -6) scale(.82)"><g stroke="#c8362b" stroke-width="2.4" stroke-linecap="round"><path d="M-7 8 L7 -8 M7 8 L-7 -8 M-8 3 L-3 8 M8 3 L3 8"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c8362b">2</text></g></g><text x="404" y="184" text-anchor="start" font-size="16" class="s-fg disp">บนไทล์หงาย</text><g transform="translate(330 238)"><circle r="10" class="s-bad"/><path d="M-4 -4 L4 4 M4 -4 L-4 4" stroke="#fff" stroke-width="2.4"/></g><g transform="translate(358 220)"><rect x="0" y="4" width="28" height="36" rx="5" fill="#a98a57"/><rect width="28" height="36" rx="5" fill="#d9c9a4" stroke="#8d7143" stroke-width="1.2"/><path d="M6 12 L22 24 M22 12 L6 24" stroke="#bda878" stroke-width="1.4"/></g><g transform="translate(372 248) scale(0.64)"><rect x="-13" y="-7" width="26" height="7" fill="#5a5862"/><path d="M-24 -6 Q-12 -9 -8 -20 H8 Q12 -9 24 -6 Z" fill="#26242c" stroke="#8b8894" stroke-width="1"/></g><text x="404" y="244" text-anchor="start" font-size="16" class="s-fg disp">บนไทล์ที่มีศาลเจ้า</text></svg></div>
+        <figcaption>กระดานอาณาจักรเป็นตารางขั้นบันได เส้นหนากลางกระดานใช้กับการ์ดมังกรแห่งความกลมกลืน (24 ช่องนับจากภาพในคู่มือ <span class="unverified">ยังไม่ยืนยัน</span> ให้ดูกระดานจริง)</figcaption>
+      </figure>
+      <div class="types">
+        <div class="type"><h3 class="ok">วางได้</h3><p>ช่องว่างบนกระดาน หรือ<b>บนไทล์ที่คว่ำอยู่</b> เพื่อต่อชั้นให้สูงขึ้น สูงเกิน 3 ชั้นก็ได้</p></div>
+        <div class="type"><h3 class="no">วางไม่ได้</h3><p>บน<b>ไทล์หงาย</b> และบนไทล์ที่มี<b>ศาลเจ้า</b>แล้ว</p></div>
+        <div class="type"><h3>ไม่ต้องติดกัน</h3><p>วางตรงไหนก็ได้ ไทล์ 2 แผ่นที่ได้ในตาเดียวแยกกันวางได้ และวางหงายหน้าเสมอ</p></div>
+      </div>
+    </section>
+
+    <section id="set">
+      <div class="sec-head"><span class="tag">แต้มหลัก</span><h2>ผนึกชุด รับแต้ม <span class="en">Consolidating a set of tiles</span></h2></div>
+      <p class="prose">หลังวางครบ ถ้ามีไทล์หงาย<b>ชนิดเดียวกันติดกันตั้งแต่ 4 แผ่น</b> คุณ<b>ต้อง</b>ผนึกทันที คือพลิกคว่ำทั้งชุดแล้วรับแต้มจากกองกลาง</p>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 186" role="img" aria-label="ชาวนา 5 แผ่นติดกันพลิกคว่ำ รับ 3 แต้ม และสร้างศาลเจ้า 1 หลัง"><g transform="translate(60 30)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><g fill="#2c8a4b"><rect x="-6.5" y="-9" width="4.6" height="8" rx="1.6"/><rect x="-6.5" y="1" width="4.6" height="8" rx="1.6"/><rect x="2" y="-9" width="4.6" height="8" rx="1.6"/><rect x="2" y="1" width="4.6" height="8" rx="1.6"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#2c8a4b">3</text></g></g><g transform="translate(102 30)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><g fill="#2c8a4b"><rect x="-6.5" y="-9" width="4.6" height="8" rx="1.6"/><rect x="-6.5" y="1" width="4.6" height="8" rx="1.6"/><rect x="2" y="-9" width="4.6" height="8" rx="1.6"/><rect x="2" y="1" width="4.6" height="8" rx="1.6"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#2c8a4b">1</text></g></g><g transform="translate(102 90)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><g fill="#2c8a4b"><rect x="-6.5" y="-9" width="4.6" height="8" rx="1.6"/><rect x="-6.5" y="1" width="4.6" height="8" rx="1.6"/><rect x="2" y="-9" width="4.6" height="8" rx="1.6"/><rect x="2" y="1" width="4.6" height="8" rx="1.6"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#2c8a4b">6</text></g></g><g transform="translate(144 90)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><g fill="#2c8a4b"><rect x="-6.5" y="-9" width="4.6" height="8" rx="1.6"/><rect x="-6.5" y="1" width="4.6" height="8" rx="1.6"/><rect x="2" y="-9" width="4.6" height="8" rx="1.6"/><rect x="2" y="1" width="4.6" height="8" rx="1.6"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#2c8a4b">1</text></g></g><g transform="translate(60 90)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><g fill="#2c8a4b"><rect x="-6.5" y="-9" width="4.6" height="8" rx="1.6"/><rect x="-6.5" y="1" width="4.6" height="8" rx="1.6"/><rect x="2" y="-9" width="4.6" height="8" rx="1.6"/><rect x="2" y="1" width="4.6" height="8" rx="1.6"/></g></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#2c8a4b">4</text></g></g><g transform="translate(144 30)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><circle r="8" fill="none" stroke="#c99a1c" stroke-width="2.4"/><rect x="-2.6" y="-2.6" width="5.2" height="5.2" fill="#c99a1c"/></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c99a1c">2</text></g></g><g transform="translate(400 30)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#d9c9a4" stroke="#8d7143" stroke-width="1.2"/><path d="M6 12 L32 40 M32 12 L6 40" stroke="#bda878" stroke-width="1.4"/></g><g transform="translate(442 30)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#d9c9a4" stroke="#8d7143" stroke-width="1.2"/><path d="M6 12 L32 40 M32 12 L6 40" stroke="#bda878" stroke-width="1.4"/></g><g transform="translate(442 90)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#d9c9a4" stroke="#8d7143" stroke-width="1.2"/><path d="M6 12 L32 40 M32 12 L6 40" stroke="#bda878" stroke-width="1.4"/></g><g transform="translate(484 90)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#d9c9a4" stroke="#8d7143" stroke-width="1.2"/><path d="M6 12 L32 40 M32 12 L6 40" stroke="#bda878" stroke-width="1.4"/></g><g transform="translate(400 90)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#d9c9a4" stroke="#8d7143" stroke-width="1.2"/><path d="M6 12 L32 40 M32 12 L6 40" stroke="#bda878" stroke-width="1.4"/></g><g transform="translate(484 30)"><rect x="0" y="4" width="38" height="52" rx="5" fill="#a98a57"/><rect width="38" height="52" rx="5" fill="#fffaf0" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(19.0 26.0) scale(1.00)"><g transform="translate(0 -6) scale(.82)"><circle r="8" fill="none" stroke="#c99a1c" stroke-width="2.4"/><rect x="-2.6" y="-2.6" width="5.2" height="5.2" fill="#c99a1c"/></g><text y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#c99a1c">2</text></g></g><g transform="translate(461 128) scale(0.8)"><rect x="-13" y="-7" width="26" height="7" fill="#5a5862"/><path d="M-24 -6 Q-12 -9 -8 -20 H8 Q12 -9 24 -6 Z" fill="#26242c" stroke="#8b8894" stroke-width="1"/></g><path d="M236 86 h46 m-7 -6 l7 6 l-7 6" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="262" y="66" text-anchor="middle" font-size="14" class="s-acc disp">พลิกคว่ำ</text><rect x="318" y="66" width="44" height="40" rx="6" fill="#c8362b"/><text x="340" y="94" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">3</text><text x="340" y="126" text-anchor="middle" font-size="13" class="s-muted">แต้ม</text><text x="121" y="172" text-anchor="middle" font-size="14" class="s-fg disp">ชาวนา 5 แผ่นติดกัน</text><text x="461" y="172" text-anchor="middle" font-size="14" class="s-fg disp">คว่ำแล้ว ต่อชั้นได้ ยกเว้นใต้ศาลเจ้า</text></svg></div>
+        <figcaption>ชาวนา 5 แผ่นติดกัน เลขต่างกันก็นับ: พลิกคว่ำ รับ <b>3 แต้ม</b> และสร้างศาลเจ้าได้ 1 หลัง</figcaption>
+      </figure>
+      <div class="formula">
+        <div class="fm"><small>4 แผ่น</small><b>2 แต้ม</b></div>
+        <div class="fm"><small>5 แผ่น</small><b>3 แต้ม</b></div>
+        <div class="fm"><small>6 แผ่น</small><b>5 แต้ม</b></div>
+        <div class="fm"><small>7 แผ่น</small><b>6 แต้ม</b></div>
+        <div class="fm"><small>8 แผ่น</small><b>8 แต้ม</b></div>
+        <div class="fm"><small>เกิน 8</small><b>8 + แผ่นที่เกิน</b></div>
+      </div>
+      <div class="prose"><ul>
+        <li><b>ติดกัน</b>หมายถึงบน ล่าง ซ้าย ขวา ทแยงไม่นับ</li>
+        <li>อยู่<b>คนละชั้น</b>ก็นับว่าติดกัน ถ้าช่องอยู่ข้างกัน</li>
+        <li>ต้องเป็น<b>ชนิดเดียวกัน</b> แต่เลขหรือลายต่างกันได้ (ตรงข้ามกับตอนหยิบคู่)</li>
+        <li>ชุดมังกรได้<b>เพิ่ม 1 แต้ม</b> เช่น มังกร 5 แผ่น = 3 + 1 = 4 แต้ม · ชุด 10 แผ่น = 8 + 2 = 10 แต้ม</li>
+      </ul></div>
+      <div class="callout"><h3>อยากได้ชุดใหญ่ ต้องวางให้กระโดดข้าม 4</h3><p>พอครบ 4 แผ่นถูกบังคับผนึกเลย รอสะสมให้ครบ 6 ไม่ได้ วิธีทำชุดใหญ่คือวางเป็นสองกลุ่มที่ยังไม่ติดกัน กลุ่มละไม่เกิน 3 แล้วใช้ไทล์แผ่นสุดท้ายเชื่อม เช่น 3 + 3 + ตัวเชื่อม 1 = 7 แผ่น ได้ 6 แต้มในครั้งเดียว</p></div>
+    </section>
+
+    <section id="shrine">
+      <div class="sec-head"><span class="tag">แต้มท้ายเกม</span><h2>สร้างศาลเจ้า <span class="en">Building Shrines</span></h2></div>
+      <p class="prose">ทันทีที่ผนึกชุด คุณ<b>เลือก</b>วางศาลเจ้าที่เก็บไว้ลงบนไทล์ของชุดนั้นได้ จำนวนขึ้นกับชนิดของไทล์</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>ชุดที่ผนึก</th><th class="num">ศาลเจ้าสูงสุด</th><th class="num">แต้มพิเศษ</th></tr></thead>
+        <tbody>
+          <tr><td><b>ไทล์ฝ่าย</b> พ่อค้า ทหาร ชาวนา</td><td class="num">1</td><td class="num">–</td></tr>
+          <tr><td><b>ฤดูกาล</b> และ <b>ลม</b></td><td class="num">2</td><td class="num">–</td></tr>
+          <tr><td><b>มังกร</b></td><td class="num">2</td><td class="num">+1</td></tr>
+        </tbody></table></div>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" viewBox="0 0 640 208" role="img" aria-label="ศาลเจ้าชั้น 1 ได้ 1 แต้ม ชั้น 2 ได้ 2 แต้ม ชั้น 3 และชั้น 4 ได้ 3 แต้ม"><rect x="60" y="150" width="76" height="22" rx="3" fill="#dccb9f" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(98 150) scale(1.25)"><rect x="-13" y="-7" width="26" height="7" fill="#5a5862"/><path d="M-24 -6 Q-12 -9 -8 -20 H8 Q12 -9 24 -6 Z" fill="#26242c" stroke="#8b8894" stroke-width="1"/></g><rect x="144" y="120" width="28" height="28" rx="5" fill="#c8362b"/><text x="158" y="140" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">1</text><text x="98" y="196" text-anchor="middle" font-size="15" class="s-fg disp">ชั้น 1</text><rect x="205" y="150" width="76" height="22" rx="3" fill="#dccb9f" stroke="#8d7143" stroke-width="1.2"/><rect x="205" y="128" width="76" height="22" rx="3" fill="#e9dcbc" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(243 128) scale(1.25)"><rect x="-13" y="-7" width="26" height="7" fill="#5a5862"/><path d="M-24 -6 Q-12 -9 -8 -20 H8 Q12 -9 24 -6 Z" fill="#26242c" stroke="#8b8894" stroke-width="1"/></g><rect x="289" y="98" width="28" height="28" rx="5" fill="#c8362b"/><text x="303" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">2</text><text x="243" y="196" text-anchor="middle" font-size="15" class="s-fg disp">ชั้น 2</text><rect x="350" y="150" width="76" height="22" rx="3" fill="#dccb9f" stroke="#8d7143" stroke-width="1.2"/><rect x="350" y="128" width="76" height="22" rx="3" fill="#e9dcbc" stroke="#8d7143" stroke-width="1.2"/><rect x="350" y="106" width="76" height="22" rx="3" fill="#dccb9f" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(388 106) scale(1.25)"><rect x="-13" y="-7" width="26" height="7" fill="#5a5862"/><path d="M-24 -6 Q-12 -9 -8 -20 H8 Q12 -9 24 -6 Z" fill="#26242c" stroke="#8b8894" stroke-width="1"/></g><rect x="434" y="76" width="28" height="28" rx="5" fill="#c8362b"/><text x="448" y="96" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">3</text><text x="388" y="196" text-anchor="middle" font-size="15" class="s-fg disp">ชั้น 3</text><rect x="495" y="150" width="76" height="22" rx="3" fill="#dccb9f" stroke="#8d7143" stroke-width="1.2"/><rect x="495" y="128" width="76" height="22" rx="3" fill="#e9dcbc" stroke="#8d7143" stroke-width="1.2"/><rect x="495" y="106" width="76" height="22" rx="3" fill="#dccb9f" stroke="#8d7143" stroke-width="1.2"/><rect x="495" y="84" width="76" height="22" rx="3" fill="#e9dcbc" stroke="#8d7143" stroke-width="1.2"/><g transform="translate(533 84) scale(1.25)"><rect x="-13" y="-7" width="26" height="7" fill="#5a5862"/><path d="M-24 -6 Q-12 -9 -8 -20 H8 Q12 -9 24 -6 Z" fill="#26242c" stroke="#8b8894" stroke-width="1"/></g><rect x="579" y="54" width="28" height="28" rx="5" fill="#c8362b"/><text x="593" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">3</text><text x="533" y="196" text-anchor="middle" font-size="15" class="s-fg disp">ชั้น 4</text><path d="M40 173 H610" class="s-stroke-muted" stroke-width="2"/></svg></div>
+        <figcaption>แต้มศาลเจ้าดูจากชั้นที่ตั้งอยู่ ตั้งแต่ชั้น 3 ขึ้นไปได้ 3 แต้มเท่ากันหมด · ตัวอย่างในภาพ 1 + 2 + 3 + 3 = <b>9 แต้ม</b></figcaption>
+      </figure>
+      <div class="prose"><ul>
+        <li>ไทล์ละไม่เกิน 1 หลัง</li>
+        <li>สร้างได้เฉพาะบนชุดที่<b>เพิ่งผนึกในจังหวะนี้</b> ไทล์คว่ำจากตาก่อน ๆ สร้างไม่ได้แล้ว</li>
+        <li>ช่องที่มีศาลเจ้าแล้ว<b>วางไทล์ทับไม่ได้อีก</b> ช่องนั้นจบแค่นี้</li>
+        <li>ไม่มีศาลเจ้าเก็บไว้ก็สร้างไม่ได้ ต้องใช้แอ็กชันไทล์กับศาลเจ้าหามาก่อน</li>
+      </ul></div>
+      <div class="callout green"><h3>ตัวอย่างหนึ่งตาเต็ม ๆ (จากคู่มือ)</h3><p>คุณมีมังกรหงาย 4 แผ่นที่ยังไม่ครบชุดเพราะไม่ได้ติดกันทั้งหมด และเก็บศาลเจ้าไว้ 1 หลัง ตานี้ทำแอ็กชันไทล์กับศาลเจ้า ได้มังกรอีก 1 แผ่นกับศาลเจ้าหลังที่สอง วางเชื่อมเป็นชุด 5 แผ่น ได้ 3 + 1 = <b>4 แต้มทันที</b> แล้วสร้างศาลเจ้าบนชั้น 2 กับชั้น 3 ได้อีก 2 + 3 = <b>5 แต้มตอนจบ</b></p></div>
+    </section>
+
+    <section id="end">
+      <div class="sec-head"><span class="tag">ตัดสินผล</span><h2>จบเกม และนับแต้ม</h2></div>
+      <ol class="steps">
+        <li><div class="body"><h3>วังเหลือแค่ชั้นล่างสุด</h3><p>ใครเริ่มตาแล้วเห็นว่าวังเหลือชั้นเดียว จะเลือกแอ็กชัน<b>อัญเชิญมังกร</b> <span class="en">Summon the Dragon</span> ได้ หรือจะทำแอ็กชันปกติต่อก็ได้ แต่ถ้า<b>ไม่มีไทล์เหลือเลย</b> ต้องอัญเชิญมังกรเท่านั้น</p></div></li>
+        <li><div class="body"><h3>ช่อง ! เปิดออก <span class="en">Triggering the Final Round</span></h3><p>หยิบโทเคนทีละอันจากขวาไปซ้าย เมื่อช่อง <b>!</b> ว่าง รอบสุดท้ายเริ่ม เกม 2 คนเกิดเมื่อหยิบอันที่ 2 · 3 คนอันที่ 3 · 4 คนอันที่ 4</p></div></li>
+        <li><div class="body"><h3>เล่นต่อจนครบรอบ</h3><p>เล่นไปจนจบตาของคนที่นั่ง<b>ทางขวาของคนเริ่ม</b> ทุกคนจึงได้เล่นจำนวนตาเท่ากัน ระหว่างนี้ยังอัญเชิญมังกรได้ โดยหยิบจากกองซ้ายสุด</p></div></li>
+        <li><div class="body"><h3>รวมแต้ม</h3><p>นับตามตารางนี้ ใครแต้มมากสุดชนะ</p></div></li>
+      </ol>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>สิ่งที่นับ</th><th>แต้ม</th><th>ตัวอย่าง</th></tr></thead>
+          <tbody>
+            <tr><td><b>โทเคนแต้ม</b> <span class="en">VP tokens</span></td><td>ตามที่เก็บมาระหว่างเกม</td><td>21</td></tr>
+            <tr><td><b>ศาลเจ้า</b> <span class="en">Shrines</span></td><td>ชั้น 1 = 1 · ชั้น 2 = 2 · ชั้น 3 ขึ้นไป = 3</td><td>ชั้น 1 สามหลัง ชั้น 2 สี่หลัง ชั้น 3 สองหลัง = 3 + 8 + 6 = 17</td></tr>
+            <tr><td><b>โทเคนนับถอยหลัง</b> <span class="en">Countdown tokens</span></td><td>อันละ 2</td><td>1 อัน = 2</td></tr>
+            <tr><td><b>การ์ดมังกร</b> <span class="en">Dragon card</span></td><td>ตามเงื่อนไขบนการ์ด</td><td>5</td></tr>
+            <tr><td><b>รวม</b></td><td></td><td>21 + 17 + 2 + 5 = <b>45 แต้ม</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout blue"><h3>เสมอกัน <span class="en">Tiebreaker</span></h3><ol><li>ใครมี<b>กองที่ไทล์บนสุดคว่ำ</b>มากกว่า ชนะ</li><li>ยังเสมอ ใครมี<b>ศาลเจ้า</b>ในอาณาจักรมากกว่า ชนะ</li><li>ยังเสมออีก ชนะร่วมกัน</li></ol></div>
+      <p class="note">ศาลเจ้าที่ยังเก็บไว้ไม่ได้สร้าง และไทล์หงายที่ไม่ครบชุด ไม่ได้แต้ม (เว้นแต่การ์ดมังกรจะให้) · ถ้ากล่องพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <section id="spirit">
+      <div class="xhead" style="--c:var(--x-a)"><span class="tag">SPIRIT CARDS · ใส่เมื่อเล่นคล่องแล้ว</span><h2>การ์ดวิญญาณ</h2><p>พลัง 1 อย่างที่ทุกคนใช้ได้ทั้งเกม แต่ต้องจ่ายของแลก</p><div class="xmeta"><span>10 ใบ เปิดใช้ 1 ใบ</span><span>ตาละ 1 ครั้ง</span></div></div>
+      <ol class="steps">
+        <li><div class="body"><h3>จ่ายก่อน <span class="en">Activate the Spirit</span></h3><p>ทิ้ง<b>ไทล์หงาย 1 แผ่น</b>จากอาณาจักร หรือ<b>ศาลเจ้า 1 หลัง</b>ที่เก็บไว้ (หลังที่สร้างไปแล้วจ่ายไม่ได้)</p></div></li>
+        <li><div class="body"><h3>ใช้พลังให้เกิดผลจริง</h3><p>จะจ่ายเพื่อกำจัดไทล์เกะกะเฉย ๆ โดยไม่ใช้พลังไม่ได้</p></div></li>
+        <li><div class="body"><h3>ครบชุดอีกก็ผนึกอีก</h3><p>พลังบางใบทำให้ครบชุดเพิ่มในตาเดียวกัน ผนึกและรับแต้มเพิ่มได้</p></div></li>
+      </ol>
+      <p class="note">ใบที่มี<b>รูปโคมแดง</b>คือใบที่คู่มือแนะนำสำหรับมือใหม่ ในตารางติดป้าย <span class="lan">โคม</span> ตามภาพในคู่มืออังกฤษ ชื่อไทยแปลเอง อาจไม่ตรงกับการ์ดในกล่อง ให้เทียบจากรูปสัตว์หรือผลของการ์ด</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>การ์ด</th><th>พลัง</th><th>ระวัง</th></tr></thead>
+        <tbody>
+          <tr><td><b>แห่งการทำลาย</b> <span class="lan">โคม</span><br><span class="en">Spirit of Destruction · เสือ</span></td><td>ทิ้งไทล์ที่หยิบได้ 1 แผ่นออกจากวังมังกร</td><td>ใช้เปิดทางให้แผ่นที่ติดอยู่ได้ ทิ้งแผ่นสุดท้ายของชั้นก็ได้ ถ้าทำให้วังเหลือชั้นเดียว อัญเชิญมังกรได้ในตานั้นเลย</td></tr>
+          <tr><td><b>แห่งห้วงลึก</b> <span class="lan">โคม</span><br><span class="en">Spirit of the Deep · หมึกยักษ์</span></td><td>ตอนหยิบคู่ แผ่นที่สองขอแค่<b>ชนิดเดียวกัน</b> ไม่ต้องลายเหมือน</td><td>แผ่นที่สองยังต้องหยิบได้ตามปกติ</td></tr>
+          <tr><td><b>แห่งเล่ห์กล</b> <span class="lan">โคม</span><br><span class="en">Spirit of Cunning</span></td><td>ผนึกชุดที่มีแค่ <b>3 แผ่น</b>ได้ รับ 2 แต้ม</td><td>จำนวนศาลเจ้าตามชนิดไทล์เหมือนเดิม</td></tr>
+          <tr><td><b>แห่งความงาม</b><br><span class="en">Spirit of Beauty · นกยูง</span></td><td>ผนึกไทล์ฝ่ายที่<b>เลขเดียวกัน</b> 4 แผ่นขึ้นไป แทนชนิดเดียวกัน</td><td>สร้างศาลเจ้าได้ถึง 2 หลัง และได้เพิ่ม 1 แต้มเหมือนชุดมังกร</td></tr>
+          <tr><td><b>แห่งความสง่างาม</b><br><span class="en">Spirit of Elegance · นกกระเรียน</span></td><td>ตลอดตานี้หยิบไทล์ที่<b>ด้านสั้นว่าง</b> 1 ด้านได้ด้วย</td><td>ต้องหยิบแบบนี้อย่างน้อย 1 ครั้ง แผ่นแรกยังต้องมาจากชั้นบนสุด</td></tr>
+          <tr><td><b>แห่งสายลม</b><br><span class="en">Spirit of Wind · นก</span></td><td>พลิกไทล์หงาย 1 แผ่นให้คว่ำได้ (ไม่นับว่าผนึก) แล้วย้ายศาลเจ้าที่สร้างแล้ว 1 หลังไปบนไทล์คว่ำแผ่นอื่น</td><td>สร้างหลังใหม่บนแผ่นที่พลิกไม่ได้ แต่ย้ายหลังเดิมไปวางได้</td></tr>
+          <tr><td><b>แห่งการลวงตา</b><br><span class="en">Spirit of Deception · หนู</span></td><td>ตอนหยิบคู่ แผ่นที่สองเป็นไทล์ที่<b>อยู่ติดกับแผ่นแรก</b> ลายไหนก็ได้ และไม่ต้องหยิบได้</td><td>แผ่นแรกยังใช้กติกาปกติ</td></tr>
+          <tr><td><b>แห่งพละกำลัง</b><br><span class="en">Spirit of Strength · วัว</span></td><td>ย้ายไทล์ในอาณาจักรของคุณได้ถึง 2 แผ่น จะหงายหรือคว่ำก็ได้</td><td>ใช้กติกาการวางเดิม ย้ายไทล์ใต้ศาลเจ้าไม่ได้ เช็กชุดหลังย้ายเสร็จทั้งหมด</td></tr>
+          <tr><td><b>แห่งการเปลี่ยนแปลง</b><br><span class="en">Spirit of Change · กิ้งก่า</span></td><td>ให้ไทล์พิเศษ 1 แผ่นเป็น<b>ชนิดไหนก็ได้</b>เพื่อผนึกชุด</td><td>ต้องทำให้ผนึกได้จริง ใช้เพื่อเลี่ยงการผนึกไม่ได้</td></tr>
+          <tr><td><b>แห่งศรัทธา</b><br><span class="en">Spirit of Faith · ปลา</span></td><td>สร้างศาลเจ้าเพิ่ม <b>1 หลัง</b>ตอนผนึกชุด</td><td>ผนึกชุดไทล์พิเศษจึงสร้างได้ถึง 3 หลัง แต่ต้องอยู่บนชุดที่ผนึกตอนนั้น</td></tr>
+        </tbody></table></div>
+    </section>
+
+    <section id="dragon">
+      <div class="xhead" style="--c:var(--x-b)"><span class="tag">DRAGON CARDS · ใส่เมื่อเล่นคล่องแล้ว</span><h2>การ์ดมังกร</h2><p>เป้าหมายโบนัสที่ทุกคนแข่งกันทำ นับแต้มครั้งเดียวตอนจบเกม</p><div class="xmeta"><span>10 ใบ เปิดใช้ 1 ใบ</span><span>เพิ่มแต้มท้ายเกม</span></div></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>การ์ด</th><th>ได้แต้มจาก</th><th>ตัวอย่างและข้อควรรู้</th></tr></thead>
+        <tbody>
+          <tr><td><b>แห่งความรู้</b> <span class="lan">โคม</span><br><span class="en">Dragon of Knowledge</span></td><td>ไทล์พิเศษหงายที่<b>ลายไม่ซ้ำ</b> ลายละ 2</td><td>ฝน พายุ และหิมะ = 3 ลาย ได้ 6 แต้ม · เต็มที่ 11 ลาย = 22 แต้ม</td></tr>
+          <tr><td><b>แห่งความภักดี</b> <span class="lan">โคม</span><br><span class="en">Dragon of Devotion</span></td><td>ศาลเจ้าที่ติดกับไทล์มังกรหงาย หลังละ 1</td><td>มังกร 1 แผ่นล้อมด้วยศาลเจ้า 3 หลัง = 3 แต้ม · ติดมังกร 2 แผ่นก็ยังได้หลังละ 1</td></tr>
+          <tr><td><b>แห่งความเข้มแข็ง</b> <span class="lan">โคม</span><br><span class="en">Dragon of Fortitude</span></td><td>ศาลเจ้าที่<b>ริมกระดาน</b> หลังละ 1</td><td>ริมกระดาน 5 หลัง = 5 แต้ม อยู่ชั้นไหนก็ได้</td></tr>
+          <tr><td><b>แห่งความถ่อมตน</b><br><span class="en">Dragon of Humility</span></td><td>ศาลเจ้าที่มีกองข้าง ๆ <b>สูงกว่า</b> หลังละ 1</td><td>4 หลังที่มีกองสูงกว่าติดอยู่ = 4 แต้ม · วัดเฉพาะไทล์ ไม่นับความสูงหลังคา ทแยงไม่นับ</td></tr>
+          <tr><td><b>แห่งความชอบธรรม</b><br><span class="en">Dragon of Righteousness</span></td><td>เลือก 1 แถวกับ 1 คอลัมน์ ศาลเจ้าหลังละ 1 แถวไหนเต็มทุกช่องได้เพิ่ม 2</td><td>แถวมี 4 หลัง คอลัมน์มี 3 หลัง = 7 แต้ม · หลังที่อยู่ตรงจุดตัดนับทั้งสองทาง</td></tr>
+          <tr><td><b>แห่งความสงบ</b><br><span class="en">Dragon of Tranquility</span></td><td>กลุ่มไทล์คว่ำที่<b>แยกจากกัน</b> กลุ่มละ 1</td><td>แยกได้ 4 กลุ่ม = 4 แต้ม · วางไทล์หงายคั่นเพื่อแบ่งกลุ่มได้ ทแยงถือว่าไม่ติดกัน</td></tr>
+          <tr><td><b>แห่งความกล้าหาญ</b><br><span class="en">Dragon of Bravery</span></td><td>กองที่<b>สูงกว่าทุกกอง</b>ที่ติดกัน กองละ 1</td><td>มียอดแบบนี้ 5 กอง = 5 แต้ม · สูงเท่ากันถือว่าไม่ได้ ศาลเจ้าไม่นับเป็นความสูง</td></tr>
+          <tr><td><b>แห่งความยิ่งใหญ่</b><br><span class="en">Dragon of Majesty</span></td><td>เลือกไทล์หงายฝ่ายละ 1 แผ่นที่อยู่<b>ชั้น 3 ขึ้นไป</b> รวมเลข</td><td>พ่อค้า 6 + ทหาร 4 + ชาวนา 5 = 15 แต้ม · เต็มที่ 6 × 3 = 18</td></tr>
+          <tr><td><b>แห่งอำนาจ</b><br><span class="en">Dragon of Power</span></td><td>แต่ละฝ่ายเลือกกลุ่มไทล์หงายที่ติดกัน 1 กลุ่ม รวมเลข แล้วเทียบกับคนซ้ายและคนขวา ชนะได้ 2 เสมอได้ 1</td><td>พ่อค้าของคุณ 10 คนซ้าย 9 คนขวา 10 = 2 + 1 = 3 แต้ม · ต้องมีไทล์หงายฝ่ายนั้นอย่างน้อย 1 แผ่น · เล่น 2 คนเทียบครั้งเดียว</td></tr>
+          <tr><td><b>แห่งความกลมกลืน</b><br><span class="en">Dragon of Harmony</span></td><td>ผังไทล์สมมาตรข้ามเส้นหนา ทิศละ 4 · ผังศาลเจ้าสมมาตร ทิศละ 2</td><td>ไทล์สมมาตร 2 ทิศ ศาลเจ้า 1 ทิศ = 8 + 2 = 10 แต้ม เต็มที่ 12 · ไทล์จะหงายหรือคว่ำก็ได้ แต่ศาลเจ้าต้องอยู่ชั้นเดียวกันด้วย</td></tr>
+        </tbody></table></div>
+      <p class="note">เล่นจนคล่องแล้ว คู่มือให้ลองเปิดการ์ดวิญญาณหรือการ์ดมังกรมากกว่า 1 ใบได้</p>
+    </section>
+
+    <section id="castles">
+      <div class="sec-head"><span class="tag">เล่นหลายรอบแล้ว</span><h2>ออกแบบวังเอง <span class="en">Dragon Castle examples</span></h2></div>
+      <p class="prose">ใช้กระดานกลางหน้าเปล่า ก่อวังทรงไหนก็ได้ให้ใช้ไทล์ครบ 116 แผ่น ชั้นล่างยิ่งกว้าง ชั้นบนยิ่งน้อย คู่มือแนะนำจำนวนไทล์<b>ชั้นล่างสุด</b>ไว้ดังนี้</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>ผู้เล่น</th><th class="num">ไทล์ชั้นล่างสุด</th><th>แบบตัวอย่างในคู่มือที่เหมาะ</th></tr></thead>
+        <tbody>
+          <tr><td><b>2 คน</b></td><td class="num">65–80</td><td class="en">The Four Seasons · A Thousand Towers · The Barracks · The Pillars of Creation (2/3)</td></tr>
+          <tr><td><b>3 คน</b></td><td class="num">50–70</td><td class="en">The Fortress · The Blockhouse · Parade Ground · The Keep (3/4)</td></tr>
+          <tr><td><b>4 คน</b></td><td class="num">40–55</td><td class="en">The Dragon's Head · Monastery of the Abyss · The Gates of Destiny · The Forbidden City</td></tr>
+        </tbody></table></div>
+      <p class="note">สองชั้นบนอย่าทำแถวที่ไทล์ชิดกันยาว 6 แผ่นขึ้นไปหลายแถว เพราะจะเหลือแผ่นที่หยิบได้น้อยเกินไป</p>
+    </section>
+
+    <section id="solo">
+      <div class="sec-head"><span class="tag">โหมดเสริมจากผู้จัดพิมพ์</span><h2>เล่นคนเดียว <span class="en">Single player mode</span></h2></div>
+      <p class="prose">บนกล่องเขียน 2–4 คน และคู่มืออังกฤษฉบับ CMON ที่ใช้อ้างอิงไม่มีโหมดนี้ แต่ผู้จัดพิมพ์ออกกติกาเล่นคนเดียวเพิ่มทีหลัง คุณแข่งทำแต้มกับ<b>มังกรแห่งปัญญา</b> <span class="en">Dragon of Ingenuity</span> ที่คอยแย่งไทล์ แต่ไม่สร้างวัง <span class="unverified">ยังไม่ยืนยัน</span> ตัวเลขทั้งหัวข้อนี้มาจากแหล่งเดียว</p>
+      <ol class="steps">
+        <li><div class="body"><h3>เตรียม <span class="en">Setup</span></h3><p>ใช้กระดานและรางนับถอยหลังแบบ <b>3 คน</b> รับศาลเจ้า 1 หลัง ไม่ใช้การ์ดวิญญาณและการ์ดมังกร</p></div></li>
+        <li><div class="body"><h3>คุณเล่น 1 ตาตามปกติ</h3></div></li>
+        <li><div class="body"><h3>มังกรเล่น <span class="en">A.I. actions</span></h3><p>ไล่จากบนลงล่าง ทำข้อแรกที่ทำได้</p>
+          <ul><li>อัญเชิญมังกร (เมื่อวังเหลือชั้นเดียว จะทำทุกครั้ง)</li><li>หยิบชนิดเดียวกับที่คุณเพิ่งหยิบ</li><li>หยิบไทล์มังกร</li><li>หยิบไทล์พิเศษ</li><li>หยิบไทล์ฝ่าย</li></ul>
+          <p>แผ่นแรกต้องหยิบได้และมาจากชั้นบนสุด ถ้าเลือกได้หลายแผ่น เอาแผ่น<b>เหนือสุด</b> แล้วค่อย<b>ตะวันตกสุด</b> ถ้ามีแผ่นเหมือนกันที่หยิบได้ มังกรหยิบเป็นคู่เสมอ มังกรไม่รับศาลเจ้าและไม่ได้แต้ม</p></div></li>
+        <li><div class="body"><h3>จบแล้วเทียบยศ <span class="en">Final score</span></h3><p>รวมแต้มตามปกติ ถ้าใส่การ์ดวิญญาณกับการ์ดมังกรอย่างละใบ ให้หัก 15 แต้มก่อนเทียบ</p></div></li>
+      </ol>
+      <div class="tbl-wrap"><table class="slim"><thead><tr><th class="num">แต้ม</th><th>ยศ</th><th class="num">แต้ม</th><th>ยศ</th></tr></thead><tbody>
+        <tr><td class="num">0–39</td><td>ศิษย์ <span class="en">Student</span></td><td class="num">55–56</td><td>มังกรเงิน <span class="en">Silver Dragon</span></td></tr>
+        <tr><td class="num">40–45</td><td>สาวก <span class="en">Devotee</span></td><td class="num">57–58</td><td>มังกรทอง <span class="en">Gold Dragon</span></td></tr>
+        <tr><td class="num">46–49</td><td>ปรมาจารย์ <span class="en">Master</span></td><td class="num">59</td><td>มังกรหยก <span class="en">Jade Dragon</span></td></tr>
+        <tr><td class="num">50–52</td><td>ยอดปรมาจารย์ <span class="en">Grand Master</span></td><td class="num">60+</td><td>มังกรเพชร <span class="en">Diamond Dragon</span></td></tr>
+        <tr><td class="num">53–54</td><td>มังกร <span class="en">Dragon</span></td><td></td><td></td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section id="tools">
+      <div class="sec-head"><span class="tag">เครื่องมือ</span><h2>ใช้ข้างโต๊ะ</h2></div>
+      <div class="tool" id="t-setup">
+        <h3>ตัวช่วยเตรียมเกม</h3>
+        <div class="inrow">
+          <div><span class="field-l">ผู้เล่น</span><div class="seg" id="s-n"><button type="button" data-n="2">2 คน</button><button type="button" data-n="3">3 คน</button><button type="button" data-n="4">4 คน</button></div></div>
+          <div><span class="field-l">การ์ดวิญญาณ + มังกร</span><div class="seg" id="s-c"><button type="button" data-c="none">ไม่ใช้ (เกมแรก)</button><button type="button" data-c="easy">เฉพาะใบโคม</button><button type="button" data-c="all">ทุกใบ</button></div></div>
+        </div>
+        <ul class="check" id="s-list"></ul>
+        <div class="inrow" id="s-draw-row"><button type="button" class="btn" id="s-draw">สุ่มการ์ดให้</button><p class="note" id="s-out" aria-live="polite"></p></div>
+      </div>
+      <div class="tool">
+        <h3>คิดแต้มชุดที่ผนึก</h3>
+        <div class="inrow">
+          <label><span class="field-l">จำนวนไทล์ในชุด</span><input type="number" id="c-n" min="4" max="24" value="4" inputmode="numeric"></label>
+          <div><span class="field-l">ชนิด</span><div class="seg" id="c-k"><button type="button" data-k="f">ไทล์ฝ่าย</button><button type="button" data-k="s">ฤดูกาล / ลม</button><button type="button" data-k="d">มังกร</button></div></div>
+        </div>
+        <div class="result" aria-live="polite"><b id="c-v">2</b><span id="c-t"></span><small id="c-s"></small></div>
+      </div>
+      <div class="tool">
+        <h3>สมุดคะแนน</h3>
+        <p class="note">ใส่<b>จำนวน</b>ศาลเจ้าและโทเคน ระบบคูณแต้มให้เอง แถวสุดท้ายใช้ตัดสินเมื่อแต้มเสมอเท่านั้น เบราว์เซอร์จะจำไว้จนกว่าจะกดล้าง</p>
+        <div class="inrow">
+          <label><span class="field-l">จำนวนผู้เล่น</span><input type="number" id="pad-n" min="1" max="4" value="2"></label>
+          <button type="button" class="btn" id="pad-clear">ล้างสมุด</button>
+        </div>
+        <div class="tbl-wrap pad"><table id="pad"></table></div>
+        <p id="pad-win" class="verdict" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head"><span class="tag">จบดราม่า</span><h2>ข้อที่ชอบเถียงกัน</h2></div>
+      <p class="note">ข้อที่เขียนว่า <span class="ruling">คำตอบนอกคู่มือ</span> มาจากสำนักพิมพ์ตอบผู้เล่นใน BoardGameGeek ไม่ได้อยู่ในคู่มือ</p>
+      <div class="faq">
+        <details open><summary>หยิบแผ่นแรกแล้วเปิดทางให้อีกแผ่น หยิบแผ่นนั้นเป็นคู่เลยได้ไหม</summary><p><span class="verdict">ได้</span> ถ้าลายเหมือนกัน แผ่นที่สองแค่ต้องหยิบได้หลังจากแผ่นแรกออกไปแล้ว <span class="ruling">คำตอบนอกคู่มือ</span></p></details>
+        <details><summary>หยิบคู่จากชั้นล่างทั้งสองแผ่นได้ไหม</summary><p><span class="verdict">ไม่ได้</span> ตราบใดที่ยังมีชั้นบน แผ่นแรกต้องมาจากชั้นบนสุดของวังเสมอ แผ่นที่สองเท่านั้นที่มาจากชั้นไหนก็ได้</p></details>
+        <details><summary>สีเดียวกันแต่คนละเลข หยิบเป็นคู่ได้ไหม</summary><p><span class="verdict">ไม่ได้</span> ตอนหยิบต้องลายเหมือนกันเป๊ะ แต่ตอนผนึกชุดขอแค่ชนิดเดียวกัน สองกติกานี้สลับกันบ่อยที่สุด</p></details>
+        <details><summary>ครบ 4 แผ่นแล้วขอรอก่อน ยังไม่ผนึกได้ไหม</summary><p><span class="verdict">ไม่ได้</span> ครบแล้วต้องผนึกในตานั้น แต่คุณเลือกตำแหน่งวางได้ ถ้ายังไม่อยากผนึก ก็วางแผ่นที่สี่ไว้ที่อื่น</p></details>
+        <details><summary>วางได้ 2 แผ่น แผ่นแรกครบ 4 พอดี ผนึกก่อนวางแผ่นที่สองไหม</summary><p><span class="verdict">ไม่ใช่</span> วางให้ครบทั้งสองแผ่นก่อน แล้วค่อยนับชุดทีเดียว ถ้าแผ่นที่สองติดกันด้วยก็เป็นชุด 5 แผ่น</p></details>
+        <details><summary>ผนึกชุดแล้วไม่สร้างศาลเจ้า ค่อยสร้างตาหน้าได้ไหม</summary><p><span class="verdict">ไม่ได้</span> สร้างได้เฉพาะตอนที่ผนึกชุดนั้น แต่ไทล์คว่ำที่ไม่มีศาลเจ้ายังวางไทล์ทับต่อชั้นได้</p></details>
+        <details><summary>ชุดมังกรที่ไม่ได้สร้างศาลเจ้า ยังได้ +1 แต้มไหม</summary><p><span class="verdict">ได้</span> แต้มนี้มาจากการผนึกไทล์มังกร ไม่เกี่ยวกับศาลเจ้า และจะสร้าง 0, 1 หรือ 2 หลังก็ได้</p></details>
+        <details><summary>เก็บศาลเจ้าไว้ได้สูงสุดกี่หลัง ถ้ากองกลางหมดล่ะ</summary><p><span class="verdict">ไม่จำกัด</span> ถ้าหมดกองให้หาของอื่นมาแทนได้ <span class="ruling">คำตอบนอกคู่มือ</span></p></details>
+        <details><summary>สร้างสูงเกิน 3 ชั้นได้ไหม</summary><p><span class="verdict">ได้</span> แต่ศาลเจ้าชั้น 4 ขึ้นไปก็ยังได้ 3 แต้มเท่าชั้น 3</p></details>
+        <details><summary>คนสุดท้ายของรอบเปิดช่อง ! เอง ได้เล่นอีกรอบไหม</summary><p><span class="verdict">ไม่ได้</span> จบรอบนั้นคือจบเกม เพราะทุกคนเล่นจำนวนตาเท่ากันแล้ว ถ้าคนเริ่มเป็นคนเปิด คนอื่นได้เล่นอีกคนละ 1 ตา</p></details>
+        <details><summary>หยิบไทล์จากวังมาจ่ายค่าการ์ดวิญญาณเลยได้ไหม</summary><p><span class="verdict">ไม่ได้</span> ของที่จ่ายต้องเป็นไทล์หงายที่อยู่ในอาณาจักรแล้ว หรือศาลเจ้าที่เก็บไว้</p></details>
+        <details><summary>ใช้พลังวิญญาณคั่นระหว่างผนึกกับสร้างศาลเจ้าได้ไหม</summary><p><span class="verdict">ไม่ได้</span> ผนึกกับสร้างศาลเจ้าเป็นจังหวะเดียว แทรกไม่ได้ <span class="ruling">คำตอบนอกคู่มือ</span></p></details>
+        <details><summary>"ริมกระดาน" ของมังกรแห่งความเข้มแข็งคือตรงไหน</summary><p><span class="verdict">ขอบตารางบนกระดานอาณาจักร</span> ไม่ใช่ขอบของสิ่งที่คุณสร้าง <span class="ruling">คำตอบนอกคู่มือ</span></p></details>
+      </div>
+    </section>
+
+    <section id="glossary">
+      <div class="sec-head"><span class="tag">คำศัพท์</span><h2>ศัพท์</h2></div>
+      <dl class="gl">
+        <dt>วังมังกร <span class="en">Dragon Castle</span></dt><dd>กองไทล์กลางโต๊ะที่ทุกคนรื้อ</dd>
+        <dt>อาณาจักร <span class="en">Realm</span></dt><dd>กระดานและวังของผู้เล่นแต่ละคน</dd>
+        <dt>ไทล์ที่หยิบได้ <span class="en">Available tile</span></dt><dd>ไทล์ที่ด้านยาวว่างอย่างน้อย 1 ด้าน และไม่มีอะไรทับ</dd>
+        <dt>ชนิด <span class="en">Type</span></dt><dd>หนึ่งใน 6 แบบ ดูจากสี ใช้ตอนผนึกชุด</dd>
+        <dt>ลาย <span class="en">Symbol</span></dt><dd>รูปบนหน้าไทล์ ใช้ตอนหยิบคู่</dd>
+        <dt>ผนึกชุด <span class="en">Consolidate</span></dt><dd>พลิกไทล์ชนิดเดียวกันที่ติดกัน 4 แผ่นขึ้นไปให้คว่ำ แล้วรับแต้ม</dd>
+        <dt>กอง <span class="en">Stack</span></dt><dd>ไทล์ที่ซ้อนกันในช่องเดียว</dd>
+        <dt>ชั้น <span class="en">Floor</span></dt><dd>ความสูงนับจากพื้น ชั้น 1 คือไทล์ที่ติดกระดาน</dd>
+        <dt>ศาลเจ้าที่เก็บไว้ <span class="en">Shrine Pool</span></dt><dd>ศาลเจ้าที่มีแล้วแต่ยังไม่ได้สร้าง</dd>
+        <dt>กองกลาง <span class="en">General pool</span></dt><dd>ศาลเจ้าและโทเคนแต้มข้างกระดาน</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>คู่มือฉบับนี้เรียบเรียงเป็นภาษาไทยจาก<b>คู่มือ Dragon Castle ฉบับอังกฤษ (CMON Edition / Horrible Games)</b> เพราะยังหาไฟล์คู่มือฉบับไทยของ More Than A Game ไม่ได้ คำไทยในเล่มนี้จึงอาจไม่ตรงกับในกล่อง ภาพประกอบทั้งหมดวาดใหม่เพื่ออธิบายกติกา ไม่ใช่ภาพจากเกมจริง ถ้าตรงไหนต่างจากคู่มือในกล่องของคุณ ให้ยึดคู่มือในกล่อง</p>
+    <ul>
+      <li><a href="https://cs.uwaterloo.ca/~dtompkin/archive/dtlib/base/Dragon%20Castle.pdf" target="_blank" rel="noopener">Dragon Castle Rulebook (PDF อังกฤษ) · CMON / Horrible Games</a></li>
+      <li><a href="https://ultraboardgames.com/dragon-castle/game-rules.php" target="_blank" rel="noopener">UltraBoardGames · กติกา การ์ดวิญญาณ และการ์ดมังกร</a></li>
+      <li><a href="https://en.doc.boardgamearena.com/Gamehelpdragoncastle" target="_blank" rel="noopener">Board Game Arena · สรุปกติกาและตารางแต้ม</a></li>
+      <li><a href="https://www.rulespal.com/dragon-castle/rulebook" target="_blank" rel="noopener">RulesPal · กติกาเล่นคนเดียว และคำตอบของสำนักพิมพ์</a></li>
+      <li><a href="https://www.meeplemountain.com/reviews/dragon-castle/" target="_blank" rel="noopener">Meeple Mountain · รีวิว ใช้ตรวจสีไทล์และการจบเกม</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const int=(v,a,b)=>Math.min(b,Math.max(a,Math.floor(Number(v))||a));
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const press=(box,attr,v)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]===String(v))));
+
+/* ---------- ตัวช่วยเตรียมเกม ---------- */
+const SP=[['แห่งการทำลาย','Destruction',1],['แห่งห้วงลึก','the Deep',1],['แห่งเล่ห์กล','Cunning',1],['แห่งความงาม','Beauty'],['แห่งความสง่างาม','Elegance'],['แห่งสายลม','Wind'],['แห่งการลวงตา','Deception'],['แห่งพละกำลัง','Strength'],['แห่งการเปลี่ยนแปลง','Change'],['แห่งศรัทธา','Faith']];
+const DR=[['แห่งความรู้','Knowledge',1],['แห่งความภักดี','Devotion',1],['แห่งความเข้มแข็ง','Fortitude',1],['แห่งความถ่อมตน','Humility'],['แห่งความชอบธรรม','Righteousness'],['แห่งความสงบ','Tranquility'],['แห่งความกล้าหาญ','Bravery'],['แห่งความยิ่งใหญ่','Majesty'],['แห่งอำนาจ','Power'],['แห่งความกลมกลืน','Harmony']];
+let sn=2,sc='none';
+function drawSetup(){
+  press($('s-n'),'n',sn);press($('s-c'),'c',sc);
+  const L=['วางกระดานกลางหน้า '+sn+' คน','คละไทล์ 116 แผ่น วางหงายตามเลข 3, 2, 1 บนกระดาน','วางศาลเจ้า 40 หลังและโทเคนแต้มไว้ข้างกระดาน',
+    'รางนับถอยหลัง: วางทางขวา '+sn+' อัน (ช่องละ 1 เริ่มจากช่อง !) ซ้อนที่ช่องซ้ายสุด '+(7-sn)+' อัน'];
+  if(sc!=='none')L.push('สุ่มการ์ดวิญญาณ 1 ใบ และการ์ดมังกร 1 ใบ'+(sc==='easy'?' จากใบที่มีรูปโคม':'')+' หงายข้างกระดาน');
+  L.push('แจกกระดานอาณาจักรคนละ 1 แผ่น รวม '+sn+' แผ่น','แจกศาลเจ้าคนละ 1 หลัง รวม '+sn+' หลัง','คนที่เห็นมังกรล่าสุดรับโทเคนคนเริ่ม');
+  $('s-list').innerHTML=L.map(x=>'<li><label><input type="checkbox"><span>'+x+'</span></label></li>').join('');
+  $('s-draw-row').hidden=sc==='none';$('s-out').textContent='';
+}
+$('s-n').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sn=Number(b.dataset.n);drawSetup();}});
+$('s-c').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sc=b.dataset.c;drawSetup();}});
+$('s-draw').addEventListener('click',()=>{
+  const pick=a=>{const p=sc==='easy'?a.filter(x=>x[2]):a;return p[Math.floor(Math.random()*p.length)];};
+  const a=pick(SP),b=pick(DR);
+  $('s-out').textContent='วิญญาณ'+a[0]+' (Spirit of '+a[1]+') · มังกร'+b[0]+' (Dragon of '+b[1]+')';
+});
+drawSetup();
+
+/* ---------- คิดแต้มชุด ---------- */
+const SET={4:2,5:3,6:5,7:6};
+let ck='f';
+function drawCalc(){
+  press($('c-k'),'k',ck);
+  const n=int($('c-n').value,4,24),v=SET[n]||n,d=ck==='d'?1:0;
+  $('c-v').textContent=v+d;
+  $('c-t').textContent='แต้ม · ชุด '+n+' แผ่น = '+v+(d?' + มังกร 1':'');
+  $('c-s').textContent='สร้างศาลเจ้าบนชุดนี้ได้ไม่เกิน '+(ck==='f'?1:2)+' หลัง';
+}
+$('c-k').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ck=b.dataset.k;drawCalc();}});
+$('c-n').addEventListener('input',drawCalc);
+$('c-n').addEventListener('change',()=>{$('c-n').value=int($('c-n').value,4,24);drawCalc();});
+drawCalc();
+
+/* ---------- สมุดคะแนน ---------- */
+const KEY='dragon_castle-pad-v1';
+const CATS=[['โทเคนแต้ม',1],['ศาลเจ้าชั้น 1 (หลังละ 1)',1],['ศาลเจ้าชั้น 2 (หลังละ 2)',2],['ศาลเจ้าชั้น 3 ขึ้นไป (หลังละ 3)',3],['โทเคนนับถอยหลัง (อันละ 2)',2],['การ์ดมังกร',1],['ตัดสินเสมอ: กองที่บนสุดคว่ำ',0]];
+const MIN=1,MAX=4,padN=$('pad-n'),tbl=$('pad');
+let st=load(KEY);
+if(!st||!Array.isArray(st.names)||!Array.isArray(st.v))st={n:2,names:[],v:[]};
+st.n=int(st.n,MIN,MAX);
+const val=(r,p)=>Math.max(0,Number((st.v[r]||[])[p])||0);
+const nm=p=>st.names[p]||'ผู้เล่น '+(p+1);
+function render(){
+  padN.value=st.n;
+  let h='<thead><tr><th>นับ</th>';
+  for(let p=0;p<st.n;p++)h+='<th><input type="text" data-name="'+p+'" value="'+esc(nm(p))+'" aria-label="ชื่อผู้เล่น '+(p+1)+'"></th>';
+  h+='</tr></thead><tbody>';
+  CATS.forEach((c,r)=>{
+    if(!c[1])return;
+    h+=row(c,r);
+  });
+  h+='<tr class="tot"><td>รวมแต้ม</td>';
+  for(let p=0;p<st.n;p++)h+='<td class="num" data-total="'+p+'"></td>';
+  h+='</tr>'+row(CATS[6],6)+'</tbody>';
+  tbl.innerHTML=h;totals();
+}
+function row(c,r){
+  let h='<tr><td>'+c[0]+'</td>';
+  for(let p=0;p<st.n;p++){const v=(st.v[r]||[])[p];h+='<td><input type="number" min="0" inputmode="numeric" data-r="'+r+'" data-p="'+p+'" value="'+(v===undefined||v===null?'':esc(v))+'" aria-label="'+c[0]+' ผู้เล่น '+(p+1)+'"></td>';}
+  return h+'</tr>';
+}
+function totals(){
+  const a=[];
+  for(let p=0;p<st.n;p++)a.push({p:p,s:CATS.reduce((x,c,r)=>x+c[1]*val(r,p),0),k:val(6,p),h:val(1,p)+val(2,p)+val(3,p)});
+  const top=a.slice().sort((x,y)=>y.s-x.s||y.k-x.k||y.h-x.h)[0];
+  const win=a.filter(x=>x.s===top.s&&x.k===top.k&&x.h===top.h);
+  a.forEach(x=>{const el=tbl.querySelector('[data-total="'+x.p+'"]');el.textContent=x.s;el.classList.toggle('win',top.s>0&&win.includes(x));});
+  const same=a.filter(x=>x.s===top.s);
+  let m='';
+  if(top.s>0&&st.n>1){
+    if(win.length>1)m='เสมอกัน: '+win.map(x=>nm(x.p)).join(' และ ')+' (กองคว่ำและศาลเจ้าเท่ากัน = ชนะร่วม)';
+    else{m='นำอยู่: '+nm(top.p)+' '+top.s+' แต้ม';
+      if(same.length>1)m+=same.some(x=>x!==top&&x.k===top.k&&x.p!==top.p)?' (ตัดสินด้วยจำนวนศาลเจ้า)':' (ตัดสินด้วยกองคว่ำ)';}
+  }
+  $('pad-win').textContent=m;
+}
+tbl.addEventListener('input',e=>{
+  const d=e.target.dataset;
+  if(d.name!==undefined)st.names[Number(d.name)]=e.target.value;
+  else if(d.r!==undefined){const r=Number(d.r);st.v[r]=st.v[r]||[];st.v[r][Number(d.p)]=e.target.value;}
+  totals();store(KEY,st);
+});
+padN.addEventListener('change',()=>{st.n=int(padN.value,MIN,MAX);store(KEY,st);render();});
+$('pad-clear').addEventListener('click',()=>{st={n:st.n,names:st.names,v:[]};store(KEY,st);render();});
+render();
+})();
+</script>
+</body></html>
