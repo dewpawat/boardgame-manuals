@@ -153,6 +153,8 @@ python tools/check_manual.py --all
   หาคู่มือไทย PDF ไม่ได้ เกมหลักอิงคู่มือ EN ของ Catch Up Games · ชื่อโล่ 6 แบบภาษาไทยแปลเอง · ภาคเสริมไม่มี PDF ทางการ (อิง rulespal + รีวิว) จังหวะใช้กุญแจล็อกและแต้ม "3 ต่อราคาไม่ซ้ำ" ยังไม่ยืนยัน
 - **Mycelia:** กล่องเป็นฉบับไทยของ Tower Tactic Games ชื่อ "ไมซีเลีย เกมกลยุทธ์เพาะเห็ด" (ต้นฉบับ Split Stone Games, J.J. Neville) 1–4 คน 40–90 นาที มีโหมดบอท Spore-tomata
   หาคู่มือไทย PDF ไม่ได้ อิงคู่มือ EN ทางการ ชื่อแอ็กชันไทยแปลเอง · คนละเกมกับ Mycelia ของ Ravensburger (เกมเช็ดหยดน้ำค้าง) ระวังแหล่งปน · ไทล์เริ่ม 12 แผ่น แมลงเริ่มคนละ 1 การ์ดเพิ่มตอน 2 คน ยังไม่ยืนยัน (มีแค่คู่มือ)
+- **Mariposas:** กล่องเป็นฉบับไทย/อังกฤษ (Stronghold · CMON · AEG) ชื่อ "ผีเสื้อจักรพรรดิ" 2–5 คน 45–75 นาที หาคู่มือไทย PDF ไม่ได้ อิงคู่มือ EN ของ AEG ศัพท์ไทยแปลเอง
+  ข้อมูลแผนที่ในเครื่องมือ (`ROWS`, `MILK`) อ่านจากภาพกระดานในคู่มือ ระยะกลับมิโชอากังคำนวณเอง · คำตอบของผู้ออกแบบจาก RulesPal เขียนกำกับว่า "คำตอบนอกคู่มือ" · มิโชอากังนับเป็นช่องของเป้าหมายทิศหรือไม่ ยังไม่ยืนยัน
 
 ## รายชื่อคู่มือ
 
@@ -174,6 +176,7 @@ python tools/check_manual.py --all
 | `forest_shuffle.html` | Forest Shuffle |
 | `happy_little_dinosaurs.html` | Happy Little Dinosaurs |
 | `hues_and_cues.html` | Hues and Cues |
+| `mariposas.html` | Mariposas (ผีเสื้อจักรพรรดิ) |
 | `monopoly.html` | Monopoly |
 | `mycelia.html` | Mycelia (ไมซีเลีย) |
 | `sagrada.html` | Sagrada |
