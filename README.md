@@ -127,7 +127,9 @@ python tools/check_manual.py --all
 - CSS กล่องขั้นตอนใช้ `.steps > li` ไม่ใช่ `.steps li` (กันรายการย่อยกลายเป็นขั้นตอนใหม่)
 
 ### หมายเหตุรายเกม
-- **Azul:** มีแค่ Master Chocolatier ไม่มีภาคอื่น
+- **Azul:** มี 2 กล่อง คือ Master Chocolatier และ Queen's Garden (คนละเกม ไม่ใช่ภาคเสริมของกัน)
+- **Azul: Queen's Garden:** กล่องเป็นฉบับไทยของ Tower Tactic Games ชื่อ "สวนพฤกษาราชินี" 2–4 คน 45–60 นาที ไม่มีภาคเสริม หาคู่มือไทย PDF ไม่ได้ อิงคู่มือ EN 2025 + DE 2021 ชื่อลายภาษาไทยตั้งเอง
+  แต้มท้ายรอบใช้เลขบนวงล้อ (เช่น ดอกระฆัง 3) ไม่ใช่ค่าลาย 1–6 · ตัวเลขของกระดานด้านพลิกยังไม่ยืนยัน (อ่านจากภาพเล็กในคู่มือแหล่งเดียว) · ปุ่ม "ดูตัวอย่าง" ในเครื่องคิดคะแนนสวนต้องได้ 81 ตามตัวอย่างในคู่มือ
 - **Splendor:** ที่เล่นประจำคือ The Orient แบบ 5 คน (กฎบ้าน)
 - **Table Cooking:** กล่องเป็นฉบับแรก (ตลาดใช้เม็ดขาว ไม่มีเซฟ) ไม่ใช่ 2nd Edition ที่ขายตอนนี้
 - **Avalon:** มีภาคเสริม Avalon X ฉบับไทย (Lancelot · Excalibur · Plot Cards) ชื่อการ์ดพล็อตภาษาไทยในคู่มือแปลเอง
@@ -163,6 +165,7 @@ python tools/check_manual.py --all
 | `6_nimmt.html` | 6 nimmt! |
 | `7_wonders_architects.html` | 7 Wonders Architects |
 | `azul_master_chocolatier.html` | Azul: Master Chocolatier |
+| `azul_queens_garden.html` | Azul: Queen's Garden (สวนพฤกษาราชินี) |
 | `bears_vs_babies.html` | Bears vs Babies |
 | `canvas.html` | Canvas |
 | `carcassonne_big_box.html` | Carcassonne Big Box (เล่มต้นแบบ) |
