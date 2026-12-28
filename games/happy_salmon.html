@@ -1,0 +1,550 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- web-icons: favicon + ไอคอนหน้าจอโฮม (มาตรฐานทุกหน้า) --><link rel="icon" href="../icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="theme-color" content="#5f3c1f"></head><body>
+<title>Happy Salmon ฉบับไทย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Chakra+Petch:wght@500;600&display=swap">
+<style>
+/* Layout: hero band (สีประจำเกม) + คอลัมน์อ่านพร้อมสารบัญด้านข้างแบบ sticky · เปลี่ยนเฉพาะค่าสีใน :root ให้เข้ากับกล่องเกม */
+:root{
+  --bg:#fbf3ee;
+  --surface:#fffdfb;
+  --surface-2:#f3e4dc;
+  --fg:#2e1c1f;
+  --muted:#73595b;
+  --line:#e3cdc4;
+  --accent:#b5283d;          /* ชมพูแซลมอนของกล่อง (เข้มขึ้นให้อ่านง่าย) */
+  --accent-strong:#dd4a57;
+  --accent-soft:#eff3b4;
+  --blue:#1c66b8;
+  --blue-soft:#dfeaf7;
+  --green:#4f7a12;
+  --green-soft:#e6efc9;
+  --band-1:#7d1a30;          /* hero ไล่สีจาก band-1 → band-2 */
+  --band-2:#c23a4b;
+  --band-fg:#fff6f2;
+  --gold:#e2ee3c;            /* เขียวมะนาวของกล่อง */
+  --good:#3a7a1c;
+  --bad:#bd2424;
+  --font-display:"Mali","Leelawadee UI","Tahoma",sans-serif;
+  --font-body:"Sarabun","Leelawadee UI","Tahoma",sans-serif;
+  --font-tag:"Chakra Petch","Sarabun","Tahoma",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1a1214;--surface:#251a1d;--surface-2:#35262a;--fg:#f7eae6;--muted:#c4aaa8;--line:#4b373b;
+    --accent:#ff9aa0;--accent-strong:#ff7f88;--accent-soft:#363c10;--blue:#93c2f2;--blue-soft:#182a40;
+    --green:#c3da62;--green-soft:#28310f;--band-1:#4a0e1c;--band-2:#7d2331;--band-fg:#fff6f2;--gold:#e2ee3c;
+    --good:#a5d85a;--bad:#ff7d72;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1a1214;--surface:#251a1d;--surface-2:#35262a;--fg:#f7eae6;--muted:#c4aaa8;--line:#4b373b;
+    --accent:#ff9aa0;--accent-strong:#ff7f88;--accent-soft:#363c10;--blue:#93c2f2;--blue-soft:#182a40;
+    --green:#c3da62;--green-soft:#28310f;--band-1:#4a0e1c;--band-2:#7d2331;--band-fg:#fff6f2;--gold:#e2ee3c;
+    --good:#a5d85a;--bad:#ff7d72;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+a{color:var(--accent)}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.3;text-wrap:balance;margin:0}
+h2{font-size:1.8rem}
+h3{font-size:1.2rem}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{background:linear-gradient(175deg,var(--band-1) 0%,var(--band-2) 100%);color:var(--band-fg);overflow:hidden}
+.hero .wrap{padding-block:40px 36px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.eyebrow{font-family:var(--font-tag);font-size:.82rem;letter-spacing:.08em;opacity:.85}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.4rem);margin-top:6px}
+.hero h1 span{display:block;font-size:.46em;color:var(--gold);margin-top:4px;font-weight:500}
+.hero .lede{margin-top:14px;font-size:1.06rem;max-width:34em;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 14px;min-width:0}
+.fact b{display:block;font-family:var(--font-tag);font-size:1.3rem;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.fact small{font-size:.84rem;opacity:.85}
+.hero-art svg{width:100%;height:auto;display:block}
+.exp-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.xb{font-family:var(--font-tag);font-size:.76rem;font-weight:600;border-radius:999px;padding:2px 10px;color:#fff;text-decoration:none}
+
+/* layout */
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;padding-block:36px 64px}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;font-size:.92rem;max-height:calc(100vh - 32px);overflow:auto}
+.toc p{font-family:var(--font-tag);color:var(--muted);font-size:.78rem;letter-spacing:.08em;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.toc a{display:flex;gap:8px;align-items:center;padding:3px 10px;border-radius:8px;color:var(--fg);text-decoration:none}
+.toc a:hover,.toc a:focus-visible{background:var(--surface-2)}
+.toc a i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c,var(--muted))}
+.toc .sep{font-family:var(--font-tag);font-size:.72rem;color:var(--muted);letter-spacing:.08em;padding:10px 10px 2px}
+main{min-width:0;display:grid;gap:60px}
+section{display:grid;gap:16px;min-width:0;scroll-margin-top:16px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-head .tag{font-family:var(--font-tag);font-size:.78rem;color:var(--accent);letter-spacing:.08em}
+.prose{max-width:46em;display:grid;gap:12px}
+p.prose{display:block} /* <p> ที่มีตัวหนาข้างใน ห้ามเป็น grid ไม่งั้นข้อความแตกบรรทัด */
+.prose ul,.prose ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.en{font-family:var(--font-body);font-size:.85em;color:var(--muted);font-style:normal}
+
+.callout{background:var(--accent-soft);border-radius:14px;padding:16px 18px;max-width:48em}
+.callout.blue{background:var(--blue-soft)}
+.callout.green{background:var(--green-soft)}
+.callout h3{font-size:1.12rem;margin-bottom:6px}
+.callout ul,.callout ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.note{font-size:.9rem;color:var(--muted);max-width:48em}
+.unverified{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--bad);color:#fff;vertical-align:2px}
+.house{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--blue);color:#fff;vertical-align:2px}
+
+/* score formula chips */
+.formula{display:flex;flex-wrap:wrap;gap:10px;max-width:52em}
+.fm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px;min-width:0;flex:1 1 200px}
+.fm small{font-family:var(--font-tag);font-size:.74rem;letter-spacing:.06em;color:var(--muted)}
+.fm b{font-family:var(--font-tag);font-weight:600;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.fm.zero b{color:var(--bad)}
+.fm.end{background:var(--surface-2)}
+
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;margin:0}
+.figure figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.figure .scroll{overflow-x:auto}
+.figure svg{display:block;width:100%;height:auto}
+.figure svg.wide{min-width:560px}
+
+/* svg tokens: ใช้ class เหล่านี้ใน SVG เพื่อให้สีเปลี่ยนตามโหมดมืด */
+.s-fg{fill:var(--fg)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent-strong)} .s-good{fill:var(--good)} .s-bad{fill:var(--bad)} .s-blue{fill:var(--blue)}
+.s-surface{fill:var(--surface)} .s-surface2{fill:var(--surface-2)}
+.s-stroke-fg{stroke:var(--fg)} .s-stroke-muted{stroke:var(--muted)} .s-stroke-acc{stroke:var(--accent-strong)} .s-stroke-bad{stroke:var(--bad)}
+svg text{font-family:var(--font-body)}
+svg .disp{font-family:var(--font-display);font-weight:600}
+svg .tagf{font-family:var(--font-tag);font-weight:600}
+
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.type{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
+.type h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.08rem}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;counter-reset:s;max-width:52em}
+/* child combinators only: lists nested inside a step stay normal bullet lists */
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;position:relative;padding-bottom:20px}
+.steps>li::before{content:counter(s);font-family:var(--font-tag);font-weight:600;font-size:1.05rem;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--band-1);color:var(--gold);z-index:1}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.steps h3{font-size:1.12rem;margin-top:8px}
+.steps .body{display:grid;gap:6px;min-width:0}
+.steps .body ul{margin:0;padding-left:1.2em;display:grid;gap:4px;list-style:disc}
+.steps .body li{display:list-item;padding:0}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-tag);font-weight:600;background:var(--surface-2);font-size:.88rem;letter-spacing:.02em}
+tr:last-child td{border-bottom:0}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--font-tag);font-weight:600;text-align:center}
+tr.grp td{background:var(--surface-2);font-family:var(--font-display);font-size:1.02rem;padding-block:6px}
+td .zero{color:var(--bad);font-weight:600}
+
+.xhead{border-radius:16px;padding:18px;display:grid;gap:8px;color:#fff;background:var(--c)}
+.xhead h2{color:#fff}
+.xhead p{opacity:.95;max-width:46em}
+.xhead .tag{font-family:var(--font-tag);font-size:.78rem;letter-spacing:.08em;opacity:.9}
+.xmeta{display:flex;flex-wrap:wrap;gap:6px}
+.xmeta span{background:rgba(255,255,255,.16);border-radius:999px;padding:0 10px;font-family:var(--font-tag);font-size:.78rem}
+
+/* tools */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:inherit;font-family:var(--font-tag);font-weight:600;font-size:.9rem;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--band-1);border-color:var(--band-1);color:var(--gold)}
+.field-l{font-family:var(--font-tag);font-size:.78rem;color:var(--muted);letter-spacing:.05em;display:block;margin-bottom:4px}
+.inrow{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.inrow input[type=number]{font:inherit;font-family:var(--font-tag);font-weight:600;width:84px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;text-align:center;font-variant-numeric:tabular-nums}
+.chk{display:flex;align-items:center;gap:8px;font-size:.95rem;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--accent-strong)}
+.result{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--accent-soft);border-radius:12px;padding:12px 16px}
+.result b{font-family:var(--font-tag);font-size:2.4rem;font-weight:600;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums;grid-row:span 2}
+.result span{font-family:var(--font-tag);font-size:.95rem}
+.result small{color:var(--muted);font-size:.86rem}
+.pad input{font:inherit;width:100%;min-width:64px;height:38px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:0 8px}
+.pad input[type=number]{font-family:var(--font-tag);font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.pad td,.pad th{padding:6px 8px}
+.pad tfoot td{font-family:var(--font-tag);font-weight:600;font-size:1.1rem;background:var(--surface-2)}
+.pad .win{color:var(--good)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-width:52em}
+details summary{cursor:pointer;font-family:var(--font-display);font-size:1.05rem;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.faq{display:grid;gap:8px}
+.verdict{font-family:var(--font-tag);font-weight:600;color:var(--good)}
+dl.gl{display:grid;grid-template-columns:minmax(130px,max-content) minmax(0,1fr);gap:8px 18px;margin:0;max-width:52em}
+dl.gl dt{font-family:var(--font-display);font-weight:600}
+dl.gl dd{margin:0}
+
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted);font-size:.9rem}
+footer ul{margin:6px 0 0;padding-left:1.2em}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  .toc{position:static;max-height:none}
+  .toc ol{display:flex;flex-wrap:wrap;gap:6px}
+  .toc .sep{display:none}
+  .toc a{background:var(--surface-2);font-size:.84rem;padding:2px 10px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-art{max-width:400px}
+  dl.gl{grid-template-columns:minmax(0,1fr)}
+  dl.gl dd{margin-bottom:6px}
+}
+
+/* เฉพาะเล่มนี้ */
+table.mini,#pad{min-width:0}
+.type>svg{width:100%;height:auto;border-radius:12px}
+.type .call{background:var(--accent-soft);border-radius:8px;padding:4px 10px;font-size:.93rem}
+.types{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.names input{font:inherit;width:100%;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);padding:0 10px}
+.tool .btn:disabled{opacity:.45;cursor:default}
+.drill{display:grid;gap:4px;justify-items:center;text-align:center;max-width:340px}
+.drill svg{width:100%;height:auto}
+.drill b{font:600 1.7rem/1.3 var(--font-display);color:var(--accent)}
+.timer{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.timer>b{font:600 2.8rem/1 var(--font-tag);font-variant-numeric:tabular-nums;min-width:4ch;color:var(--accent)}
+@media (max-width:480px){.tool{padding:14px 12px}}
+</style>
+<!-- shelf-home: ปุ่มกลับชั้นคู่มือ (มาตรฐานทุกเล่ม) -->
+<a class="shelf-home" href="../index.html" aria-label="กลับไปชั้นคู่มือบอร์ดเกม"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="5" height="10" rx="1"/><rect x="9.5" y="9" width="5" height="7" rx="1"/><rect x="16" y="4" width="5" height="12" rx="1" transform="rotate(8 18.5 10)"/><rect x="1" y="17" width="22" height="3" rx="1"/></svg><span>ชั้นคู่มือ</span></a>
+<style>.shelf-home{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:#5f3c1f;color:#f6ecd9;font:600 14px/1 "Chakra Petch","Sarabun","Leelawadee UI","Tahoma",sans-serif;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:transform .15s ease,background .15s ease}.shelf-home svg{width:20px;height:20px;fill:currentColor;flex:none}.shelf-home:hover{background:#7a4f2c;transform:translateY(-2px)}.shelf-home:focus-visible{outline:3px solid #f0c869;outline-offset:3px}body{padding-bottom:72px}@media (prefers-reduced-motion:reduce){.shelf-home{transition:none}.shelf-home:hover{transform:none}}</style>
+<!-- to-top: ปุ่มกลับบนสุด (มาตรฐานทุกเล่ม ลอยเหนือปุ่มชั้นคู่มือ) -->
+<a class="to-top is-hidden" href="#" aria-label="กลับไปบนสุด" title="กลับไปบนสุด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 4.5 12h5v7.5h5V12h5z"/></svg></a>
+<style>.to-top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:50;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#5f3c1f;color:#f6ecd9;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:opacity .2s ease,visibility .2s ease,transform .15s ease,background .15s ease}.to-top svg{width:22px;height:22px;fill:currentColor}.to-top:hover{background:#7a4f2c;transform:translateY(-2px)}.to-top:focus-visible{outline:3px solid #f0c869;outline-offset:3px}.to-top.is-hidden{opacity:0;visibility:hidden;pointer-events:none}@media (prefers-reduced-motion:reduce){.to-top{transition:none}.to-top:hover{transform:none}}</style>
+<script>(function(){var b=document.querySelector(".to-top");if(!b)return;var r=matchMedia("(prefers-reduced-motion: reduce)");function u(){b.classList.toggle("is-hidden",scrollY<400)}addEventListener("scroll",u,{passive:true});u();b.addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:r.matches?"auto":"smooth"})})})();</script>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">คู่มือภาษาไทย · เกมหลัก ไม่มีภาคเสริม · อิงคู่มือทางการ (Exploding Kittens)</div>
+      <h1>Happy Salmon<span>ปลาปุริเย่ · เกมตะโกนหาคู่ทำท่า 90 วินาที</span></h1>
+      <p class="lede">ทุกคนถือการ์ดคนละ 12 ใบ เปิดใบบนสุดแล้วตะโกนชื่อท่าบนการ์ดพร้อมกันทั้งวง เจอคนที่ตะโกนตรงกันก็ทำท่าด้วยกัน ทิ้งการ์ด แล้วไปใบถัดไป ใครทิ้งครบ 12 ใบก่อนชนะ ไม่มีตา ไม่มีแต้ม อ่านหน้านี้ 2 นาทีก็เล่นได้เลย</p>
+      <div class="facts">
+        <div class="fact"><b>3–8</b><small>ผู้เล่น</small></div>
+        <div class="fact"><b>90</b><small>วินาที (ตามกล่อง)</small></div>
+        <div class="fact"><b>6+</b><small>อายุ</small></div>
+        <div class="fact"><b>96</b><small>การ์ด</small></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 340 250" style="overflow:visible"><circle cx="170" cy="126" r="112" fill="#d9e62b"/><g transform="translate(98 118) rotate(-14) scale(1.35 1.35)"><g stroke="#2b1a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-34 0L-56-18Q-50 0-56 18z" fill="#8fbf2f"/><ellipse cx="0" cy="0" rx="40" ry="24" fill="#8fbf2f"/><path d="M-22 14Q4 30 34 12Q10 16-22 14z" fill="#f2666d" stroke="none"/><path d="M-6 6q-8 12 6 14q8-4 4-13" fill="#8fbf2f"/><circle cx="22" cy="-7" r="5.500" fill="#2b1a1e"/><circle cx="24" cy="-9" r="1.800" fill="#fff" stroke="none"/><path d="M28 5q5 2 8-1" fill="none"/></g></g><g transform="translate(244 118) rotate(14) scale(-1.35 1.35)"><g stroke="#2b1a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-34 0L-56-18Q-50 0-56 18z" fill="#f58a4b"/><ellipse cx="0" cy="0" rx="40" ry="24" fill="#f58a4b"/><path d="M-22 14Q4 30 34 12Q10 16-22 14z" fill="#ffd2c4" stroke="none"/><path d="M-6 6q-8 12 6 14q8-4 4-13" fill="#f58a4b"/><circle cx="22" cy="-7" r="5.500" fill="#2b1a1e"/><circle cx="24" cy="-9" r="1.800" fill="#fff" stroke="none"/><path d="M28 5q5 2 8-1" fill="none"/></g></g><path d="M171 74v-22M149 80l-12-17M193 80l12-17" stroke="#c22f43" stroke-width="6" stroke-linecap="round"/><g fill="#fff" stroke="#2b1a1e" stroke-width="2.400" stroke-linejoin="round"><path d="M22 8h112q12 0 12 12v14q0 12-12 12H76l-12 14-2-14H22q-12 0-12-12V20q0-12 12-12z"/><path d="M208 192h112q12 0 12 12v14q0 12-12 12H208q-12 0-12-12v-14q0-12 12-12h32l12-14 2 14z"/></g><text x="78" y="33" text-anchor="middle" font-size="17" fill="#c22f43" class="disp">ชนครีบ!</text><text x="264" y="217" text-anchor="middle" font-size="17" fill="#c22f43" class="disp">ชนครีบ!</text></svg></div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="สารบัญ">
+    <p>สารบัญ</p>
+    <ol>
+      <li><a href="#summary">สรุป 1 นาที</a></li>
+      <li><a href="#actions">ท่าทั้ง 4</a></li>
+      <li><a href="#box">ในกล่องมีอะไร</a></li>
+      <li><a href="#setup">เตรียมเกม</a></li>
+      <li><a href="#three">ถ้าเล่น 3 คน</a></li>
+      <li><a href="#turn">หนึ่งรอบเล่น</a></li>
+      <li><a href="#stuck">หาคู่ไม่ได้</a></li>
+      <li><a href="#end">จบเกม</a></li>
+      <li><a href="#silent">โหมดเงียบ</a></li>
+      <li class="sep">ใช้ตอนเล่น</li>
+      <li><a href="#tools">ซ้อมท่า & จดผู้ชนะ</a></li>
+      <li><a href="#faq">ข้อที่ชอบเถียงกัน</a></li>
+      <li><a href="#glossary">ศัพท์</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="summary">
+      <div class="sec-head"><span class="tag">เริ่มที่นี่</span><h2>สรุปทั้งเกมใน 1 นาที</h2></div>
+      <div class="callout">
+        <h3>ทุกคนทำพร้อมกัน</h3>
+        <ol>
+          <li><b>หยิบการ์ดคนละสี</b> สีละ 12 ใบ สับแล้วคว่ำไว้ในมือ ยืนล้อมวง</li>
+          <li><b>นับถอยหลังจาก 3</b> พลิกสำรับหงายขึ้น ให้เห็นแค่ใบบนสุด</li>
+          <li><b>ตะโกนชื่อท่า</b> บนการ์ดของตัวเอง หาคนที่ตะโกนคำเดียวกัน</li>
+          <li><b>ทำท่าด้วยกัน</b> แล้วทั้งคู่ทิ้งการ์ดใบนั้น ไปใบถัดไปทันที</li>
+          <li><b>หาคู่ไม่ได้</b> สอดใบนั้นไว้ใต้สำรับ แล้วตะโกนใบใหม่</li>
+        </ol>
+      </div>
+      <div class="formula" aria-label="เงื่อนไขชนะ">
+        <div class="fm end"><small>วิธีชนะ</small><b>ทิ้งครบ 12 ใบก่อน</b></div>
+        <div class="fm"><small>ในสำรับแต่ละคน</small><b>4 ท่า × 3 ใบ = 12</b></div>
+        <div class="fm zero"><small>แต้ม</small><b>ไม่มี</b></div>
+      </div>
+      <p class="note">เล่น 3 คน ต้องปรับสำรับก่อนเริ่ม ดู<a href="#three">กติกา 3 คน</a></p>
+    </section>
+
+    <section id="actions">
+      <div class="sec-head"><span class="tag">จำแค่นี้ก็เล่นได้</span><h2>ท่าทั้ง 4 <span class="en">Actions</span></h2></div>
+      <p class="prose">ลองทำท่ากับคนข้าง ๆ คนละครั้งก่อนเริ่มเกม จะได้ไม่ต้องหยุดถามกลางรอบ</p>
+      <div class="types">
+        <div class="type"><svg viewBox="0 0 240 130" role="img" aria-label="สองคนตบฝ่ามือกัน"><rect width="240" height="130" rx="12" class="s-surface2"/><g transform="translate(97 78) rotate(12) scale(1 1)"><g fill="#a9c918" stroke="#2b1a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-11 14V62H11V14"/><rect x="-16" y="-34" width="8" height="30" rx="4"/><rect x="-8" y="-40" width="8" height="34" rx="4"/><rect x="0" y="-38" width="8" height="34" rx="4"/><rect x="8" y="-31" width="8" height="28" rx="4"/><path d="M15 2q12-12 15-7t-14 21z"/><path d="M-16-12H16V8Q14 19 0 19T-16 8z"/></g></g><g transform="translate(143 78) rotate(-12) scale(-1 1)"><g fill="#f2666d" stroke="#2b1a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-11 14V62H11V14"/><rect x="-16" y="-34" width="8" height="30" rx="4"/><rect x="-8" y="-40" width="8" height="34" rx="4"/><rect x="0" y="-38" width="8" height="34" rx="4"/><rect x="8" y="-31" width="8" height="28" rx="4"/><path d="M15 2q12-12 15-7t-14 21z"/><path d="M-16-12H16V8Q14 19 0 19T-16 8z"/></g></g><path d="M120 26v-14M106 30l-9-10M134 30l9-10" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round"/></svg><h3>ไฮไฟว์ <span class="en">High Five</span></h3><p>เอาฝ่ามือตบฝ่ามือของอีกคน</p><p class="call"><b>เรียกคู่:</b> ชูมือเหนือหัว</p></div>
+        <div class="type"><svg viewBox="0 0 240 130" role="img" aria-label="สองคนชนหน้าหมัดกัน"><rect width="240" height="130" rx="12" class="s-surface2"/><g transform="translate(103 68) rotate(0) scale(1 1)"><g fill="#a9c918" stroke="#2b1a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-70-12H-14V12H-70"/><rect x="-22" y="-20" width="38" height="40" rx="12"/><path d="M2-10H16M2 0H16M2 10H16M-14-20q12 2 14 14" fill="none"/></g></g><g transform="translate(139 68) rotate(0) scale(-1 1)"><g fill="#f2666d" stroke="#2b1a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-70-12H-14V12H-70"/><rect x="-22" y="-20" width="38" height="40" rx="12"/><path d="M2-10H16M2 0H16M2 10H16M-14-20q12 2 14 14" fill="none"/></g></g><path d="M121 38v-14M107 42l-9-10M135 42l9-10" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round"/></svg><h3>ชนครีบ <span class="en">Fish Bump</span></h3><p>กำหมัด แล้วชนหน้าหมัดกันเบา ๆ</p><p class="call"><b>เรียกคู่:</b> ยื่นหมัดออกไปข้างหน้า</p></div>
+        <div class="type"><svg viewBox="0 0 240 130" role="img" aria-label="สองคนตบท่อนแขนของกันและกัน"><rect width="240" height="130" rx="12" class="s-surface2"/><g transform="translate(104 78) rotate(0) scale(-1 1)"><g fill="#a9c918" stroke="#2b1a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-86-11H0V11H-86"/><path d="M-6-13Q14-17 34-10Q40-6 34-1Q40 3 33 7Q20 14-6 12z"/><path d="M2-13Q10-25 20-21Q20-14 14-13" /></g></g><g transform="translate(136 55) rotate(0) scale(1 1)"><g fill="#f2666d" stroke="#2b1a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-86-11H0V11H-86"/><path d="M-6-13Q14-17 34-10Q40-6 34-1Q40 3 33 7Q20 14-6 12z"/><path d="M2-13Q10-25 20-21Q20-14 14-13" /></g></g><path d="M154 22q8-6 16 0M160 12q8-6 16 0M66 112q8 6 16 0M60 121q8 6 16 0" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round"/></svg><h3>แฮปปี้แซลมอน <span class="en">Happy Salmon</span></h3><p>ตบท่อนแขนของกันและกัน <b>อย่างน้อย 2 ครั้ง</b> เหมือนหางปลาสะบัด</p><p class="call"><b>เรียกคู่:</b> ยื่นมือออกไปแล้วส่ายไปมา</p></div>
+        <div class="type"><svg viewBox="0 0 240 130" role="img" aria-label="สองคนสลับที่ยืนกัน"><rect width="240" height="130" rx="12" class="s-surface2"/><path d="M74 44Q120 8 166 40M166 90Q120 126 74 92" fill="none" class="s-stroke-acc" stroke-width="4" stroke-linecap="round"/><path d="M152 38L168 42L164 26M88 95L72 90L76 107" fill="none" class="s-stroke-acc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(58 68) rotate(0) scale(0.62 0.62)"><g stroke="#2b1a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-34 0L-56-18Q-50 0-56 18z" fill="#a9c918"/><ellipse cx="0" cy="0" rx="40" ry="24" fill="#a9c918"/><path d="M-22 14Q4 30 34 12Q10 16-22 14z" fill="#f2666d" stroke="none"/><path d="M-6 6q-8 12 6 14q8-4 4-13" fill="#a9c918"/><circle cx="22" cy="-7" r="5.500" fill="#2b1a1e"/><circle cx="24" cy="-9" r="1.800" fill="#fff" stroke="none"/><path d="M28 5q5 2 8-1" fill="none"/></g></g><g transform="translate(182 68) rotate(0) scale(-0.62 0.62)"><g stroke="#2b1a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-34 0L-56-18Q-50 0-56 18z" fill="#f2666d"/><ellipse cx="0" cy="0" rx="40" ry="24" fill="#f2666d"/><path d="M-22 14Q4 30 34 12Q10 16-22 14z" fill="#ffd2c4" stroke="none"/><path d="M-6 6q-8 12 6 14q8-4 4-13" fill="#f2666d"/><circle cx="22" cy="-7" r="5.500" fill="#2b1a1e"/><circle cx="24" cy="-9" r="1.800" fill="#fff" stroke="none"/><path d="M28 5q5 2 8-1" fill="none"/></g></g></svg><h3>สลับที่ <span class="en">Switch It Up</span></h3><p>สลับที่ยืนกันรอบโต๊ะ <b>ถือการ์ดของตัวเองไปด้วย</b></p><p class="call"><b>เรียกคู่:</b> ชูนิ้วเดียวแล้วหมุนวน</p></div>
+      </div>
+      <p class="note">ชื่อ "ชนครีบ" และ "แฮปปี้แซลมอน" ตรงกับการ์ดฉบับไทย ส่วน "ไฮไฟว์" และ "สลับที่" <span class="unverified">ยังไม่ยืนยัน</span> ว่าการ์ดฉบับไทยเขียนแบบนี้หรือเปล่า ให้ตะโกนตามคำบนการ์ดในกล่อง</p>
+    </section>
+
+    <section id="box">
+      <div class="sec-head"><span class="tag">อุปกรณ์</span><h2>ในกล่องมีอะไร <span class="en">Contents</span></h2></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ของในกล่อง</th><th class="num">จำนวน</th><th>รายละเอียด</th></tr></thead>
+          <tbody>
+            <tr><td><b>การ์ดท่า</b><br><span class="en">Cards</span></td><td class="num">96</td><td>8 สี สีละ 12 ใบ ทุกสีเหมือนกันหมด</td></tr>
+            <tr><td>ในแต่ละสี<br><span class="en">Personal deck</span></td><td class="num">12</td><td>ไฮไฟว์ 3 · ชนครีบ 3 · แฮปปี้แซลมอน 3 · สลับที่ 3</td></tr>
+            <tr><td><b>คู่มือ</b><br><span class="en">Rules</span></td><td class="num">1</td><td>แผ่นเดียว</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose">มุมการ์ดแต่ละสีมีสัญลักษณ์ต่างกัน เช่น สี่เหลี่ยม สามเหลี่ยม หัวใจ ใครแยกสียากให้ดูสัญลักษณ์แทน</p>
+      <p class="note">ถ้ากล่องของคุณพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <section id="setup">
+      <div class="sec-head"><span class="tag">ก่อนเริ่ม</span><h2>เตรียมเกม <span class="en">Setup</span></h2></div>
+      <ol class="steps">
+        <li><div class="body"><h3>เคลียร์พื้นที่ <span class="en">Clear some space</span></h3><p>เอาเก้าอี้ออก ยืนล้อมโต๊ะเล็ก ๆ ที่ทุกคนเอื้อมถึงกัน ถ้าไม่มีโต๊ะก็ยืนล้อมวงเฉย ๆ ได้</p></div></li>
+        <li><div class="body"><h3>แยกการ์ดตามสี <span class="en">Separate by color</span></h3><p>จะได้ 8 สำรับ สำรับละ 12 ใบ</p></div></li>
+        <li><div class="body"><h3>เลือกคนละสี <span class="en">Choose a deck color</span></h3><p>สีที่เหลือเก็บกลับลงกล่อง ไม่ใช้ (3 คน ให้ดู<a href="#three">กติกา 3 คน</a>ก่อนเก็บ)</p></div></li>
+        <li><div class="body"><h3>สับและคว่ำไว้ในมือ <span class="en">Shuffle, face down</span></h3><p>ห้ามแอบดูลำดับการ์ด</p></div></li>
+      </ol>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th class="num">ผู้เล่น</th><th class="num">ใช้กี่สี</th><th class="num">เหลือในกล่อง</th><th class="num">การ์ดในเกม</th><th>ต้องปรับสำรับไหม</th></tr></thead>
+          <tbody>
+            <tr><td class="num">3</td><td class="num">3</td><td class="num">5 สี</td><td class="num">3 × 12 = 36</td><td><b>ต้องปรับ</b> เอาชนครีบออก แล้วเติมจากสีที่เหลือ 1 สี</td></tr>
+            <tr><td class="num">4</td><td class="num">4</td><td class="num">4 สี</td><td class="num">4 × 12 = 48</td><td>ไม่ต้อง</td></tr>
+            <tr><td class="num">5</td><td class="num">5</td><td class="num">3 สี</td><td class="num">5 × 12 = 60</td><td>ไม่ต้อง</td></tr>
+            <tr><td class="num">6</td><td class="num">6</td><td class="num">2 สี</td><td class="num">6 × 12 = 72</td><td>ไม่ต้อง</td></tr>
+            <tr><td class="num">7</td><td class="num">7</td><td class="num">1 สี</td><td class="num">7 × 12 = 84</td><td>ไม่ต้อง</td></tr>
+            <tr><td class="num">8</td><td class="num">8</td><td class="num">0</td><td class="num">8 × 12 = 96</td><td>ไม่ต้อง</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="three">
+      <div class="sec-head"><span class="tag">เฉพาะ 3 คน</span><h2>ถ้าเล่น 3 คน <span class="en">Three Player Variant</span></h2></div>
+      <figure class="figure"><div class="scroll"><svg class="wide" viewBox="0 0 640 244" role="img" aria-label="กติกาสามคน เอาชนครีบออกและเติมสามท่าที่เหลือ"><rect x="6" y="6" width="628" height="232" rx="14" class="s-surface2"/><text x="98" y="34" text-anchor="middle" font-size="16" class="s-bad disp">เอาออก</text><g transform="rotate(0 77.0 99.0)"><rect x="42" y="52" width="70" height="94" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="47" y="57" width="60" height="84" rx="4" fill="none" stroke="#1c66b8" stroke-width="2"/><path d="M47 57h16l-16 16zM107 141h-16l16-16z" fill="#1c66b8"/><text x="77.0" y="104.0" text-anchor="middle" font-size="13" fill="#1c66b8" class="disp"></text></g><g transform="rotate(0 101.0 104.0)"><rect x="66" y="57" width="70" height="94" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="71" y="62" width="60" height="84" rx="4" fill="none" stroke="#1c66b8" stroke-width="2"/><path d="M71 62h16l-16 16zM131 146h-16l16-16z" fill="#1c66b8"/><text x="101.0" y="109.0" text-anchor="middle" font-size="13" fill="#1c66b8" class="disp"></text></g><g transform="rotate(0 125.0 109.0)"><rect x="90" y="62" width="70" height="94" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="95" y="67" width="60" height="84" rx="4" fill="none" stroke="#1c66b8" stroke-width="2"/><path d="M95 67h16l-16 16zM155 151h-16l16-16z" fill="#1c66b8"/><text x="125.0" y="114.0" text-anchor="middle" font-size="13" fill="#1c66b8" class="disp">ชนครีบ</text></g><text x="98" y="190" text-anchor="middle" font-size="14" class="s-fg">ชนครีบ 3 ใบ</text><text x="98" y="212" text-anchor="middle" font-size="13.5" class="s-muted">ใส่กล่อง</text><path d="M184 106L216 106M207.5 100.8L216 106L207.5 111.2" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="318" y="34" text-anchor="middle" font-size="16" class="s-good disp">เติมจากสำรับที่ไม่มีคนเลือก</text><g transform="rotate(0 254.0 95.0)"><rect x="224" y="52" width="60" height="86" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="229" y="57" width="50" height="76" rx="4" fill="none" stroke="#c22f6b" stroke-width="2"/><path d="M229 57h16l-16 16zM279 133h-16l16-16z" fill="#c22f6b"/><text x="254.0" y="100.0" text-anchor="middle" font-size="12" fill="#c22f6b" class="disp">ไฮไฟว์</text></g><g transform="rotate(0 318.0 95.0)"><rect x="288" y="52" width="60" height="86" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="293" y="57" width="50" height="76" rx="4" fill="none" stroke="#c22f6b" stroke-width="2"/><path d="M293 57h16l-16 16zM343 133h-16l16-16z" fill="#c22f6b"/><text x="318.0" y="100.0" text-anchor="middle" font-size="12" fill="#c22f6b" class="disp">สลับที่</text></g><g transform="rotate(0 382.0 95.0)"><rect x="352" y="52" width="60" height="86" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="357" y="57" width="50" height="76" rx="4" fill="none" stroke="#c22f6b" stroke-width="2"/><path d="M357 57h16l-16 16zM407 133h-16l16-16z" fill="#c22f6b"/><text x="382.0" y="92.9" text-anchor="middle" font-size="9.5" fill="#c22f6b" class="disp">แฮปปี้</text><text x="382.0" y="107.1" text-anchor="middle" font-size="9.5" fill="#c22f6b" class="disp">แซลมอน</text></g><text x="318" y="190" text-anchor="middle" font-size="14" class="s-fg">อย่างละ 1 ใบต่อคน</text><text x="318" y="212" text-anchor="middle" font-size="13.5" class="s-muted">คนละสีไม่เป็นไร</text><path d="M424 106L456 106M447.5 100.8L456 106L447.5 111.2" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="544" y="34" text-anchor="middle" font-size="16" class="s-acc disp">ได้ 12 ใบ</text><rect x="466" y="56" width="156" height="29" rx="9" fill="#fff" stroke="#2b1a1e" stroke-width="1.600"/><text x="544" y="76" text-anchor="middle" font-size="14" fill="#2b1a1e" class="disp">ไฮไฟว์ × 4</text><rect x="466" y="92" width="156" height="29" rx="9" fill="#fff" stroke="#2b1a1e" stroke-width="1.600"/><text x="544" y="112" text-anchor="middle" font-size="14" fill="#2b1a1e" class="disp">สลับที่ × 4</text><rect x="466" y="128" width="156" height="29" rx="9" fill="#fff" stroke="#2b1a1e" stroke-width="1.600"/><text x="544" y="148" text-anchor="middle" font-size="14" fill="#2b1a1e" class="disp">แฮปปี้แซลมอน × 4</text><text x="544" y="190" text-anchor="middle" font-size="14" class="s-fg">4 + 4 + 4 = 12</text><text x="544" y="212" text-anchor="middle" font-size="13.5" class="s-muted">แล้วเล่นตามปกติ</text></svg></div><figcaption>ทำแบบนี้ทั้ง 3 คน สำรับที่ไม่มีคนเลือก 1 สำรับมีพอเติมให้ครบพอดี</figcaption></figure>
+      <ol class="steps">
+        <li><div class="body"><h3>เอาชนครีบออก <span class="en">Remove Fish Bump</span></h3><p>ทุกคนดึงชนครีบ 3 ใบออกจากสำรับตัวเอง ใส่กล่อง เหลือคนละ 9 ใบ</p></div></li>
+        <li><div class="body"><h3>เติมให้ครบ 12 ใบ <span class="en">From an unclaimed deck</span></h3><p>หยิบสำรับที่ไม่มีคนเลือกมา 1 สี แจกไฮไฟว์ สลับที่ แฮปปี้แซลมอน ให้ทุกคนอย่างละ 1 ใบ</p></div></li>
+        <li><div class="body"><h3>สับแล้วเล่นตามปกติ <span class="en">Play as normal</span></h3><p>ทุกคนจะมี 3 ท่า ท่าละ 4 ใบ การ์ดคนละสีปนกันไม่เป็นไร</p></div></li>
+      </ol>
+    </section>
+
+    <section id="turn">
+      <div class="sec-head"><span class="tag">หัวใจของเกม</span><h2>หนึ่งรอบเล่น <span class="en">Gameplay</span></h2></div>
+      <figure class="figure"><div class="scroll"><svg class="wide" viewBox="0 0 760 226" role="img" aria-label="เปิดใบบนสุด ตะโกนหาคู่ ทำท่า ทิ้งการ์ด"><rect x="6" y="6" width="748" height="214" rx="14" class="s-surface2"/><g transform="rotate(0 94.0 84.0)"><rect x="52" y="28" width="84" height="112" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="57" y="33" width="74" height="102" rx="4" fill="none" stroke="#1c66b8" stroke-width="2"/><path d="M57 33h16l-16 16zM131 135h-16l16-16z" fill="#1c66b8"/><text x="94.0" y="89.0" text-anchor="middle" font-size="14" fill="#1c66b8" class="disp">ชนครีบ</text></g><text x="94" y="172" text-anchor="middle" font-size="15" class="s-fg disp">1 เปิดใบบนสุด</text><text x="94" y="196" text-anchor="middle" font-size="13.5" class="s-muted">เห็นได้ทีละใบ</text><path d="M150 84L186 84M177.5 78.8L186 84L177.5 89.2" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="204" y="26" width="104" height="34" rx="17" fill="#fff" stroke="#2b1a1e" stroke-width="2"/><text x="256" y="49" text-anchor="middle" font-size="15" fill="#2b1a1e" class="disp">ไฮไฟว์!</text><rect x="228" y="68" width="104" height="34" rx="17" fill="#d9e62b" stroke="#2b1a1e" stroke-width="2"/><text x="280" y="91" text-anchor="middle" font-size="15" fill="#2b1a1e" class="disp">ชนครีบ!</text><rect x="204" y="110" width="104" height="34" rx="17" fill="#fff" stroke="#2b1a1e" stroke-width="2"/><text x="256" y="133" text-anchor="middle" font-size="15" fill="#2b1a1e" class="disp">สลับที่!</text><text x="268" y="172" text-anchor="middle" font-size="15" class="s-fg disp">2 ตะโกนหาคู่</text><text x="268" y="196" text-anchor="middle" font-size="13.5" class="s-muted">ทุกคนพร้อมกัน</text><path d="M346 84L382 84M373.5 78.8L382 84L373.5 89.2" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(462 84) rotate(0) scale(0.95 0.95)"><g fill="#a9c918" stroke="#2b1a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-70-12H-14V12H-70"/><rect x="-22" y="-20" width="38" height="40" rx="12"/><path d="M2-10H16M2 0H16M2 10H16M-14-20q12 2 14 14" fill="none"/></g></g><g transform="translate(496 84) rotate(0) scale(-0.95 0.95)"><g fill="#f2666d" stroke="#2b1a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-70-12H-14V12H-70"/><rect x="-22" y="-20" width="38" height="40" rx="12"/><path d="M2-10H16M2 0H16M2 10H16M-14-20q12 2 14 14" fill="none"/></g></g><path d="M479 56v-14M465 60l-9-10M493 60l9-10" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round"/><text x="479" y="172" text-anchor="middle" font-size="15" class="s-fg disp">3 ทำท่าด้วยกัน</text><text x="479" y="196" text-anchor="middle" font-size="13.5" class="s-muted">ครบท่าแล้วค่อยทิ้ง</text><path d="M572 84L606 84M597.5 78.8L606 84L597.5 89.2" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(-18 666.0 83.0)"><rect x="634" y="40" width="64" height="86" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="639" y="45" width="54" height="76" rx="4" fill="none" stroke="#c22f6b" stroke-width="2"/><path d="M639 45h16l-16 16zM693 121h-16l16-16z" fill="#c22f6b"/><text x="666.0" y="88.0" text-anchor="middle" font-size="14" fill="#c22f6b" class="disp"></text></g><g transform="rotate(14 692.0 79.0)"><rect x="660" y="36" width="64" height="86" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="665" y="41" width="54" height="76" rx="4" fill="none" stroke="#6a3da8" stroke-width="2"/><path d="M665 41h16l-16 16zM719 117h-16l16-16z" fill="#6a3da8"/><text x="692.0" y="84.0" text-anchor="middle" font-size="14" fill="#6a3da8" class="disp"></text></g><g transform="rotate(-3 678.0 83.0)"><rect x="646" y="40" width="64" height="86" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="651" y="45" width="54" height="76" rx="4" fill="none" stroke="#1c66b8" stroke-width="2"/><path d="M651 45h16l-16 16zM705 121h-16l16-16z" fill="#1c66b8"/><text x="678.0" y="88.0" text-anchor="middle" font-size="12" fill="#1c66b8" class="disp">ชนครีบ</text></g><text x="680" y="172" text-anchor="middle" font-size="15" class="s-fg disp">4 ทิ้งการ์ด</text><text x="680" y="196" text-anchor="middle" font-size="13.5" class="s-muted">ไปใบถัดไปทันที</text></svg></div><figcaption>วนแบบนี้จนการ์ดหมดมือ ไม่มีตา ไม่ต้องรอใคร</figcaption></figure>
+      <ol class="steps">
+        <li><div class="body"><h3>นับถอยหลังจาก 3 <span class="en">Count down from three</span></h3><p>พลิกสำรับในมือให้หงายขึ้นพร้อมกัน เห็นแค่ใบบนสุดใบเดียว</p></div></li>
+        <li><div class="body"><h3>ตะโกนหาคู่ <span class="en">Shout</span></h3><p>ตะโกนชื่อท่าบนการ์ดไปเรื่อย ๆ พร้อมทำท่าเรียกคู่ และฟังว่าใครตะโกนคำเดียวกัน</p></div></li>
+        <li><div class="body"><h3>ทำท่าด้วยกัน <span class="en">Perform the action</span></h3><p>เจอคู่แล้วทำท่านั้นให้ครบก่อน</p></div></li>
+        <li><div class="body"><h3>ทิ้งการ์ด <span class="en">Discard</span></h3><p>ทั้งสองคนทิ้งใบบนสุดลงโต๊ะ ลงพื้น หรือที่ไหนก็ได้ที่เร็วที่สุด แล้วตะโกนใบถัดไปทันที</p></div></li>
+      </ol>
+      <div class="callout blue"><h3>ไม่มีตา <span class="en">There are no turns!</span></h3><p>ทุกคนเล่นพร้อมกันตลอด ไม่ต้องรอใคร หลายคู่ทำท่าพร้อมกันได้</p></div>
+      <div class="callout green"><h3>เคล็ดลับมือใหม่</h3>
+        <ul>
+          <li>ทำท่าเรียกคู่ไปด้วยเสมอ เวลาทุกคนตะโกนพร้อมกันจะมองเห็นง่ายกว่าฟัง</li>
+          <li>จำไว้ว่าใครเพิ่งตะโกนท่าอะไร พอท่านั้นขึ้นมาบนมือเราจะได้หันไปหาเลย</li>
+          <li>ถอดแหวนและนาฬิกาก่อนเล่น ท่าแฮปปี้แซลมอนตบโดนพอดี</li>
+        </ul></div>
+    </section>
+
+    <section id="stuck">
+      <div class="sec-head"><span class="tag">ใช้บ่อย</span><h2>หาคู่ไม่ได้ <span class="en">Can't find a partner?</span></h2></div>
+      <figure class="figure"><div class="scroll"><svg class="wide" viewBox="0 0 640 208" role="img" aria-label="สอดการ์ดที่หาคู่ไม่ได้ไว้ใต้สำรับ"><rect x="6" y="6" width="628" height="196" rx="14" class="s-surface2"/><g transform="rotate(0 134.0 90.0)"><rect x="92" y="34" width="84" height="112" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="97" y="39" width="74" height="102" rx="4" fill="none" stroke="#1c66b8" stroke-width="2"/><path d="M97 39h16l-16 16zM171 141h-16l16-16z" fill="#1c66b8"/><text x="134.0" y="95.0" text-anchor="middle" font-size="14" fill="#1c66b8" class="disp"></text></g><g transform="rotate(0 129.0 95.0)"><rect x="87" y="39" width="84" height="112" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="92" y="44" width="74" height="102" rx="4" fill="none" stroke="#1c66b8" stroke-width="2"/><path d="M92 44h16l-16 16zM166 146h-16l16-16z" fill="#1c66b8"/><text x="129.0" y="100.0" text-anchor="middle" font-size="14" fill="#1c66b8" class="disp"></text></g><g transform="rotate(0 124.0 100.0)"><rect x="82" y="44" width="84" height="112" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="87" y="49" width="74" height="102" rx="4" fill="none" stroke="#1c66b8" stroke-width="2"/><path d="M87 49h16l-16 16zM161 151h-16l16-16z" fill="#1c66b8"/><text x="124.0" y="105.0" text-anchor="middle" font-size="14" fill="#1c66b8" class="disp"></text></g><g transform="rotate(0 119.0 105.0)"><rect x="77" y="49" width="84" height="112" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="82" y="54" width="74" height="102" rx="4" fill="none" stroke="#1c66b8" stroke-width="2"/><path d="M82 54h16l-16 16zM156 156h-16l16-16z" fill="#1c66b8"/><text x="119.0" y="110.0" text-anchor="middle" font-size="14" fill="#1c66b8" class="disp"></text></g><g transform="rotate(0 134.0 90.0)"><rect x="92" y="34" width="84" height="112" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="97" y="39" width="74" height="102" rx="4" fill="none" stroke="#1c66b8" stroke-width="2"/><path d="M97 39h16l-16 16zM171 141h-16l16-16z" fill="#1c66b8"/><text x="134.0" y="95.0" text-anchor="middle" font-size="14" fill="#1c66b8" class="disp">สลับที่</text></g><text x="130" y="186" text-anchor="middle" font-size="14" class="s-fg">ไม่มีใครตะโกนตรงกัน</text><path d="M200 60Q262 62 262 104T212 146" fill="none" class="s-stroke-acc" stroke-width="3.500" stroke-linecap="round"/><path d="M224 136L210 146L225 154" fill="none" class="s-stroke-acc" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/><text x="318" y="98" text-anchor="middle" font-size="15" class="s-acc disp">สอดไว้</text><text x="318" y="120" text-anchor="middle" font-size="15" class="s-acc disp">ใต้สำรับ</text><path d="M368 104L412 104M403.5 98.8L412 104L403.5 109.2" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(0 479.0 105.0)"><rect x="437" y="49" width="84" height="112" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="442" y="54" width="74" height="102" rx="4" fill="none" stroke="#1c66b8" stroke-width="2"/><path d="M442 54h16l-16 16zM516 156h-16l16-16z" fill="#1c66b8"/><text x="479.0" y="110.0" text-anchor="middle" font-size="14" fill="#1c66b8" class="disp"></text></g><g transform="rotate(0 484.0 100.0)"><rect x="442" y="44" width="84" height="112" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="447" y="49" width="74" height="102" rx="4" fill="none" stroke="#1c66b8" stroke-width="2"/><path d="M447 49h16l-16 16zM521 151h-16l16-16z" fill="#1c66b8"/><text x="484.0" y="105.0" text-anchor="middle" font-size="14" fill="#1c66b8" class="disp"></text></g><g transform="rotate(0 489.0 95.0)"><rect x="447" y="39" width="84" height="112" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="452" y="44" width="74" height="102" rx="4" fill="none" stroke="#1c66b8" stroke-width="2"/><path d="M452 44h16l-16 16zM526 146h-16l16-16z" fill="#1c66b8"/><text x="489.0" y="100.0" text-anchor="middle" font-size="14" fill="#1c66b8" class="disp"></text></g><g transform="rotate(0 494.0 90.0)"><rect x="452" y="34" width="84" height="112" rx="8" fill="#fff" stroke="#2b1a1e" stroke-width="1.800"/><rect x="457" y="39" width="74" height="102" rx="4" fill="none" stroke="#1c66b8" stroke-width="2"/><path d="M457 39h16l-16 16zM531 141h-16l16-16z" fill="#1c66b8"/><text x="494.0" y="85.2" text-anchor="middle" font-size="13" fill="#1c66b8" class="disp">แฮปปี้</text><text x="494.0" y="104.8" text-anchor="middle" font-size="13" fill="#1c66b8" class="disp">แซลมอน</text></g><text x="490" y="186" text-anchor="middle" font-size="14" class="s-fg">ตะโกนใบใหม่ได้ทันที</text></svg></div><figcaption>ใบที่สอดไว้ยังไม่หายไป เดี๋ยวก็วนกลับมาให้หาคู่อีก</figcaption></figure>
+      <p class="prose">ถ้าไม่มีใครตะโกนตรงกับเรา สอดการ์ดใบนั้นไว้ใต้สำรับ แล้วเล่นใบใหม่ได้เลย แต่ใบเดิมจะวนกลับมา <b>ยังไงก็ต้องหาคู่ให้มันจนได้</b> เช่น เหลือ 2 ใบแล้วสอดไป 1 ใบ ก็ยังเหลือ 2 ใบเท่าเดิม</p>
+    </section>
+
+    <section id="end">
+      <div class="sec-head"><span class="tag">ตัดสินผล</span><h2>จบเกม <span class="en">How to Win</span></h2></div>
+      <p class="prose">คนแรกที่ทิ้งการ์ดครบทั้ง 12 ใบชนะ และเกมจบทันที เกมนี้<b>ไม่มีการนับแต้ม</b> คนที่เหลือการ์ดกี่ใบก็แพ้เท่ากัน</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>สถานการณ์</th><th>ผล</th></tr></thead>
+          <tbody>
+            <tr><td>เหลือใบสุดท้าย หาคู่ได้ ทำท่าครบ แล้วทิ้ง</td><td><b>ชนะ</b> 12 − 12 = เหลือ 0 ใบ</td></tr>
+            <tr><td>ทิ้งไปแล้ว 11 ใบ แต่ใบสุดท้ายยังหาคู่ไม่ได้</td><td>ยังไม่ชนะ 12 − 11 = เหลือ 1 ใบ</td></tr>
+            <tr><td>สองคนทำท่าสุดท้ายด้วยกันและหมดมือพร้อมกัน</td><td>คู่มือไม่ได้บอกไว้ ตกลงกันก่อนเริ่ม จะชนะคู่ หรือดูว่าใครทิ้งถึงโต๊ะก่อนก็ได้</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><h3>เล่นต่ออีกรอบ</h3><p>แยกการ์ดกลับเป็นสำรับละสี สับใหม่ แล้วเริ่มได้เลย ถ้าอยากหาแชมป์ของคืนนี้ จด<a href="#t-win">จำนวนรอบที่ชนะ</a>ไว้ได้ แต่เป็นวิธีที่คู่มือนี้เสริมให้ ไม่ใช่กติกาทางการ</p></div>
+      <p class="note">ถ้ากล่องพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <section id="silent">
+      <div class="sec-head"><span class="tag">กติกาทางการอีกแบบ</span><h2>โหมดเงียบ <span class="en">Silent Variant</span></h2></div>
+      <p class="prose">เล่นเหมือนเดิมทุกอย่าง แต่<b>ห้ามออกเสียงเลย</b> ใช้ท่าเรียกคู่แทนการตะโกน เหมาะกับที่ที่เสียงดังไม่ได้</p>
+      <div class="tbl-wrap">
+        <table class="mini">
+          <thead><tr><th>การ์ด</th><th>ท่าเรียกคู่</th></tr></thead>
+          <tbody>
+            <tr><td>ไฮไฟว์</td><td>ชูมือเหนือหัว</td></tr>
+            <tr><td>ชนครีบ</td><td>ยื่นหมัด</td></tr>
+            <tr><td>แฮปปี้แซลมอน</td><td>ส่ายมือเหมือนครีบปลา</td></tr>
+            <tr><td>สลับที่</td><td>ชูนิ้วเดียวแล้วหมุน</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="sec-head"><span class="tag">เครื่องมือ</span><h2>ซ้อมท่า และจดผู้ชนะ</h2></div>
+      <div class="tool" id="t-drill">
+        <h3>ซ้อมท่าก่อนเริ่ม</h3>
+        <p class="note">กดแล้วทำท่าที่ขึ้นกับคนข้าง ๆ ให้เร็วที่สุด สัก 5–6 ครั้งก็พร้อมเล่น</p>
+        <div class="drill" id="d-out" aria-live="polite"></div>
+        <div><button type="button" class="btn" id="d-next">สุ่มท่า</button></div>
+      </div>
+
+      <div class="tool" id="t-win">
+        <h3>จับเวลาและจดผู้ชนะ</h3>
+        <p class="note">เกมนี้ไม่มีแต้ม เครื่องมือนี้จึงนับจำนวนรอบที่ชนะแทน ใช้เล่นหลายรอบแล้วหาแชมป์ (ไม่ใช่กติกาทางการ)</p>
+        <div class="inrow"><label><span class="field-l">จำนวนผู้เล่น</span><input type="number" inputmode="numeric" id="pad-n" min="3" max="8" value="4"></label><p class="note" id="n-msg"></p></div>
+        <div class="names" id="names"></div>
+        <div class="timer"><b id="tm">0:00</b><button type="button" class="btn" id="tm-go">3 2 1 เริ่ม!</button><button type="button" class="btn" id="tm-rs">ล้างเวลา</button></div>
+        <div><span class="field-l">รอบนี้ใครชนะ (ชนะพร้อมกันกดได้มากกว่า 1 คน)</span><div class="seg" id="who"></div></div>
+        <div class="seg"><button type="button" class="btn" id="g-save">บันทึกรอบนี้</button><button type="button" class="btn" id="g-undo">ลบรอบล่าสุด</button></div>
+        <p class="note" id="g-msg" aria-live="polite"></p>
+      </div>
+
+      <div class="tool">
+        <h3>สมุดคะแนน</h3>
+        <div class="tbl-wrap pad"><table id="pad"></table></div>
+        <p id="pad-msg" aria-live="polite"></p>
+        <div><button type="button" class="btn" id="pad-clear">ล้างทุกรอบ</button></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head"><span class="tag">จบดราม่า</span><h2>ข้อที่ชอบเถียงกัน</h2></div>
+      <div class="faq">
+        <details open><summary>สามคนตะโกนคำเดียวกัน ทำพร้อมกัน 3 คนได้ไหม?</summary><p><span class="verdict">ไม่ได้ จับคู่ได้ทีละ 2 คน</span> สองคนแรกที่ทำท่าครบได้ทิ้งการ์ด คนที่สามต้องหาคู่ใหม่</p></details>
+        <details><summary>สอดการ์ดไว้ใต้สำรับได้กี่ครั้ง?</summary><p><span class="verdict">คู่มือไม่จำกัด</span> ทำได้ทุกครั้งที่หาคู่ไม่เจอ แต่ใบนั้นยังต้องหาคู่ให้ได้ก่อนถึงจะชนะ</p></details>
+        <details><summary>จับคู่กับคนเดิมติด ๆ กันได้ไหม?</summary><p><span class="verdict">ได้</span> ถ้าใบถัดไปตรงกันอีกก็ทำต่อได้เลย</p></details>
+        <details><summary>แฮปปี้แซลมอนต้องตบกี่ครั้ง?</summary><p><span class="verdict">อย่างน้อย 2 ครั้ง</span> ถ้าเคยเล่นฉบับเก่าของ North Star Games ฉบับนั้นเขียนไว้ 3 ครั้งขึ้นไป</p></details>
+        <details><summary>สลับที่แล้ว การ์ดในมือสลับด้วยไหม?</summary><p><span class="verdict">ไม่สลับ</span> ย้ายแค่ตัวคน ถือสำรับของตัวเองไปด้วย</p></details>
+        <details><summary>เปิดดูใบถัดไปล่วงหน้าได้ไหม?</summary><p><span class="verdict">ไม่ได้</span> เห็นได้แค่ใบบนสุดใบเดียว</p></details>
+        <details><summary>มีคนชนะแล้ว เล่นต่อหาที่ 2 ได้ไหม?</summary><p><span class="verdict">ตามคู่มือ เกมจบแล้ว</span> ใช้เวลาแค่ 90 วินาที เริ่มรอบใหม่สนุกกว่า</p></details>
+        <details><summary>เล่น 2 คนได้ไหม?</summary><p><span class="verdict">ไม่ได้</span> กล่องรองรับ 3–8 คน และคู่มือไม่มีกติกา 2 คน</p></details>
+      </div>
+    </section>
+
+    <section id="glossary">
+      <div class="sec-head"><span class="tag">คำศัพท์</span><h2>ศัพท์</h2></div>
+      <dl class="gl">
+        <dt>สำรับ <span class="en">Personal deck</span></dt><dd>การ์ด 12 ใบของแต่ละคน</dd>
+        <dt>คู่ <span class="en">Partner</span></dt><dd>คนที่ใบบนสุดเป็นท่าเดียวกับเราในตอนนั้น</dd>
+        <dt>ทิ้ง <span class="en">Discard</span></dt><dd>เอาการ์ดออกจากมือหลังทำท่าครบ</dd>
+        <dt>ท่าเรียกคู่ <span class="en">How to get attention</span></dt><dd>ท่ามือที่ทำระหว่างตะโกน ให้คนอื่นเห็นว่าเราหาท่าอะไรอยู่</dd>
+        <dt>สำรับที่ไม่มีคนเลือก <span class="en">Unclaimed deck</span></dt><dd>สีที่เหลือในกล่อง ใช้เติมการ์ดตอนเล่น 3 คน</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>คู่มือฉบับนี้เรียบเรียงเป็นภาษาไทยจาก<b>คู่มือทางการ Happy Salmon ฉบับภาษาอังกฤษ รุ่น 3–8 คน (Exploding Kittens 2024)</b> ภาพประกอบทั้งหมดวาดใหม่เพื่ออธิบายกติกา ไม่ใช่ภาพจากเกมจริง ถ้าตรงไหนต่างจากคู่มือในกล่องของคุณ ให้ยึดคู่มือในกล่อง</p>
+    <ul>
+      <li><a href="https://cdn.shopify.com/s/files/1/0345/9180/1483/files/HS-CORE_Instructions_12JUN24_Web-compressed_1_030cec11-82e3-4435-95c4-3c487db760bf.pdf" target="_blank" rel="noopener">คู่มือทางการรุ่น 3–8 คน · Exploding Kittens (PDF)</a></li>
+      <li><a href="https://cdn.shopify.com/s/files/1/0345/9180/1483/files/HS-SM_Instructions_16JAN2025_Web-compressed.pdf" target="_blank" rel="noopener">คู่มือทางการรุ่นกล่องเล็ก 3–6 คน · Exploding Kittens (PDF)</a></li>
+      <li><a href="https://www.explodingkittens.com/products/happy-salmon" target="_blank" rel="noopener">หน้าสินค้า Happy Salmon · Exploding Kittens</a></li>
+      <li><a href="https://www.kingpandagames.com/happy-salmon-versions/" target="_blank" rel="noopener">King Panda Games: เทียบแต่ละรุ่น</a></li>
+      <li><a href="https://ultraboardgames.com/happy-salmon/game-rules.php" target="_blank" rel="noopener">UltraBoardGames: กติกาฉบับเก่าของ North Star Games</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+/* ---------- สรุปรอบที่ชนะ ---------- */
+/* log = [{w:[ลำดับผู้ชนะ], t:วินาที หรือ null}] */
+function tally(n,log){
+  const r=Array.from({length:n},()=>({win:0,best:null}));
+  log.forEach(g=>g.w.forEach(p=>{if(p<n){r[p].win++;if(g.t&&(r[p].best===null||g.t<r[p].best))r[p].best=g.t;}}));
+  return r;
+}
+function leaders(r){const m=Math.max.apply(null,r.map(x=>x.win));return m?r.map((x,i)=>x.win===m?i:-1).filter(i=>i>=0):[];}
+function deal(n){return n===3?{d:3,box:4,play:36}:{d:n,box:8-n,play:n*12};}
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,Math.floor(Number(v))||0));
+
+/* ---------- ซ้อมท่า ---------- */
+const ACT=[['ไฮไฟว์','ตบฝ่ามือกัน'],['ชนครีบ','ชนหน้าหมัดกัน'],['แฮปปี้แซลมอน','ตบท่อนแขนกันอย่างน้อย 2 ครั้ง'],['สลับที่','สลับที่ยืนกัน']];
+const PIC=[...document.querySelectorAll('#actions .type>svg')];
+let last=-1;
+function drill(i){last=i;$('d-out').innerHTML=(PIC[i]?PIC[i].outerHTML:'')+'<b>'+ACT[i][0]+'!</b><span>'+ACT[i][1]+'</span>';}
+$('d-next').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*4);}while(i===last);drill(i);});
+drill(0);
+
+/* ---------- ข้อมูลวง ---------- */
+const KEY='happy-salmon-pad-v1',padN=$('pad-n'),MIN=Number(padN.min),MAX=Number(padN.max);
+let st=load(KEY);
+if(!st||!Array.isArray(st.names)||!Array.isArray(st.log))st={n:4,names:[],log:[]};
+st.n=clamp(st.n,MIN,MAX);
+st.log=st.log.filter(g=>g&&Array.isArray(g.w)).map(g=>({w:g.w.map(Number).filter(p=>p>=0&&p<MAX),t:Number(g.t)||null}));
+const save=()=>store(KEY,st);
+const nm=p=>st.names[p]||'ผู้เล่น '+(p+1);
+let pick=[];
+function drawNames(){
+  let h='';for(let p=0;p<st.n;p++)h+='<label><span class="field-l">ผู้เล่น '+(p+1)+'</span><input type="text" maxlength="20" data-name="'+p+'" value="'+esc(st.names[p]||'')+'" placeholder="ผู้เล่น '+(p+1)+'"></label>';
+  $('names').innerHTML=h;
+  const d=deal(st.n);
+  $('n-msg').textContent=st.n===3?'ใช้ 3 สี ปรับสำรับตามกติกา 3 คนก่อน':'ใช้ '+d.d+' สี เก็บลงกล่อง '+d.box+' สี';
+}
+function drawWho(){let h='';for(let p=0;p<st.n;p++)h+='<button type="button" data-w="'+p+'" aria-pressed="'+pick.includes(p)+'">'+esc(nm(p))+'</button>';$('who').innerHTML=h;}
+function drawPad(){
+  const r=tally(st.n,st.log),L=leaders(r);
+  $('pad').innerHTML='<thead><tr><th>ผู้เล่น</th><th class="num">ชนะ (รอบ)</th><th class="num">เร็วสุด</th></tr></thead><tbody>'+r.map((x,p)=>'<tr><td>'+esc(nm(p))+'</td><td class="num'+(L.includes(p)?' win':'')+'" data-total="'+p+'">'+x.win+'</td><td class="num">'+(x.best?mmss(x.best):'–')+'</td></tr>').join('')+'</tbody>';
+  $('pad-msg').textContent=!L.length?'ยังไม่ได้บันทึกรอบไหน':'เล่นไป '+st.log.length+' รอบ · '+(L.length>1?L.map(nm).join(' · ')+' นำร่วมกันที่ ':nm(L[0])+' นำที่ ')+r[L[0]].win+' รอบ';
+  $('g-undo').disabled=!st.log.length;
+}
+
+/* ---------- จับเวลา ---------- */
+let sec=0,t0=0,tick=null,mode='',ac=null;
+function beep(f,d){try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}catch(e){}}
+function showT(txt){$('tm').textContent=txt===undefined?mmss(sec):txt;$('tm-go').textContent=mode==='run'?'มีคนชนะแล้ว หยุด!':mode==='cd'?'ยกเลิก':'3 2 1 เริ่ม!';}
+function halt(){clearInterval(tick);tick=null;mode='';}
+$('tm-go').addEventListener('click',()=>{
+  if(mode==='run'){sec=Math.max(1,Math.round((Date.now()-t0)/1000));halt();showT();return;}
+  if(mode==='cd'){halt();sec=0;showT();return;}
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(e){}
+  sec=0;mode='cd';t0=Date.now()+3000;let c=3;showT('3');beep(520,.12);
+  tick=setInterval(()=>{
+    const d=t0-Date.now();
+    if(d>0){const k=Math.ceil(d/1000);if(k!==c){c=k;beep(520,.12);showT(String(k));}return;}
+    if(mode==='cd'){mode='run';beep(1040,.4);}
+    sec=Math.floor(-d/1000);showT();
+  },100);
+});
+$('tm-rs').addEventListener('click',()=>{halt();sec=0;showT();});
+
+/* ---------- บันทึก ---------- */
+$('who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=+b.dataset.w;pick=pick.includes(p)?pick.filter(x=>x!==p):pick.concat(p);drawWho();});
+$('g-save').addEventListener('click',()=>{
+  if(!pick.length){$('g-msg').textContent='เลือกผู้ชนะก่อน';return;}
+  if(mode){$('g-msg').textContent='หยุดเวลาก่อนบันทึก';return;}
+  st.log.push({w:pick.slice().sort(),t:sec||null});save();
+  $('g-msg').textContent='บันทึกรอบ '+st.log.length+' แล้ว: '+pick.map(nm).join(' · ')+(sec?' ใช้เวลา '+mmss(sec):'');
+  pick=[];sec=0;showT();drawWho();drawPad();
+});
+$('g-undo').addEventListener('click',()=>{st.log.pop();save();$('g-msg').textContent='ลบรอบล่าสุดแล้ว';drawPad();});
+$('pad-clear').addEventListener('click',()=>{st.log=[];save();$('g-msg').textContent='';drawPad();});
+$('names').addEventListener('input',e=>{const d=e.target.dataset;if(d.name===undefined)return;st.names[+d.name]=e.target.value;save();drawWho();drawPad();});
+padN.addEventListener('change',()=>{st.n=clamp(padN.value,MIN,MAX);padN.value=st.n;pick=pick.filter(p=>p<st.n);save();drawNames();drawWho();drawPad();});
+padN.value=st.n;drawNames();drawWho();drawPad();showT();
+})();
+</script>
+</body></html>
