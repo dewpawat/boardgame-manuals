@@ -1,0 +1,887 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- web-icons: favicon + ไอคอนหน้าจอโฮม (มาตรฐานทุกหน้า) --><link rel="icon" href="../icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="theme-color" content="#5f3c1f"></head><body>
+<title>Overbooked ฉบับไทย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Chakra+Petch:wght@500;600&display=swap">
+<style>
+/* Layout: hero band (สีประจำเกม) + คอลัมน์อ่านพร้อมสารบัญด้านข้างแบบ sticky · เปลี่ยนเฉพาะค่าสีใน :root ให้เข้ากับกล่องเกม */
+:root{
+  --bg:#faf1ee;
+  --surface:#fffdfb;
+  --surface-2:#f3e0dc;
+  --fg:#33202a;
+  --muted:#77606a;
+  --line:#e6cdc9;
+  --accent:#a93453;          /* ชมพูแดงของกล่อง */
+  --accent-strong:#c4456a;
+  --accent-soft:#fbe0e2;
+  --blue:#2a5f9e;
+  --blue-soft:#dfeaf6;
+  --green:#3d7a4c;
+  --green-soft:#e0efdf;
+  --band-1:#54202f;          /* hero ไล่สีจาก band-1 → band-2 */
+  --band-2:#a4475a;
+  --band-fg:#fff3ec;
+  --gold:#ffd45c;            /* เหลืองผ้าพันคอแอร์ */
+  --good:#2b7a45;
+  --bad:#c0302c;
+  --x-a:#7a4a9c; --x-b:#b0502a; --x-c:#2c6b86;
+  --font-display:"Mali","Leelawadee UI","Tahoma",sans-serif;
+  --font-body:"Sarabun","Leelawadee UI","Tahoma",sans-serif;
+  --font-tag:"Chakra Petch","Sarabun","Tahoma",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1a1115;--surface:#24181d;--surface-2:#33232a;--fg:#f5e6e4;--muted:#bfa4a9;--line:#46323a;
+    --accent:#ff9db0;--accent-strong:#f58aa2;--accent-soft:#431f2b;--blue:#93b9ec;--blue-soft:#1b2738;
+    --green:#93cc9c;--green-soft:#1c2d20;--band-1:#2c111a;--band-2:#5c2435;--band-fg:#fff3ec;--gold:#ffd45c;
+    --good:#74d08c;--bad:#ff7d72;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1a1115;--surface:#24181d;--surface-2:#33232a;--fg:#f5e6e4;--muted:#bfa4a9;--line:#46323a;
+    --accent:#ff9db0;--accent-strong:#f58aa2;--accent-soft:#431f2b;--blue:#93b9ec;--blue-soft:#1b2738;
+    --green:#93cc9c;--green-soft:#1c2d20;--band-1:#2c111a;--band-2:#5c2435;--band-fg:#fff3ec;--gold:#ffd45c;
+    --good:#74d08c;--bad:#ff7d72;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+a{color:var(--accent)}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.3;text-wrap:balance;margin:0}
+h2{font-size:1.8rem}
+h3{font-size:1.2rem}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{background:linear-gradient(175deg,var(--band-1) 0%,var(--band-2) 100%);color:var(--band-fg);overflow:hidden}
+.hero .wrap{padding-block:40px 36px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.eyebrow{font-family:var(--font-tag);font-size:.82rem;letter-spacing:.08em;opacity:.85}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.4rem);margin-top:6px}
+.hero h1 span{display:block;font-size:.46em;color:var(--gold);margin-top:4px;font-weight:500}
+.hero .lede{margin-top:14px;font-size:1.06rem;max-width:34em;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 14px;min-width:0}
+.fact b{display:block;font-family:var(--font-tag);font-size:1.3rem;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.fact small{font-size:.84rem;opacity:.85}
+.hero-art svg{width:100%;height:auto;display:block}
+.exp-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.xb{font-family:var(--font-tag);font-size:.76rem;font-weight:600;border-radius:999px;padding:2px 10px;color:#fff;text-decoration:none}
+
+/* layout */
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;padding-block:36px 64px}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;font-size:.92rem;max-height:calc(100vh - 32px);overflow:auto}
+.toc p{font-family:var(--font-tag);color:var(--muted);font-size:.78rem;letter-spacing:.08em;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.toc a{display:flex;gap:8px;align-items:center;padding:3px 10px;border-radius:8px;color:var(--fg);text-decoration:none}
+.toc a:hover,.toc a:focus-visible{background:var(--surface-2)}
+.toc a i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c,var(--muted))}
+.toc .sep{font-family:var(--font-tag);font-size:.72rem;color:var(--muted);letter-spacing:.08em;padding:10px 10px 2px}
+main{min-width:0;display:grid;gap:60px}
+section{display:grid;gap:16px;min-width:0;scroll-margin-top:16px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-head .tag{font-family:var(--font-tag);font-size:.78rem;color:var(--accent);letter-spacing:.08em}
+.prose{max-width:46em;display:grid;gap:12px}
+p.prose{display:block} /* <p> ที่มีตัวหนาข้างใน ห้ามเป็น grid ไม่งั้นข้อความแตกบรรทัด */
+.prose ul,.prose ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.en{font-family:var(--font-body);font-size:.85em;color:var(--muted);font-style:normal}
+
+.callout{background:var(--accent-soft);border-radius:14px;padding:16px 18px;max-width:48em}
+.callout.blue{background:var(--blue-soft)}
+.callout.green{background:var(--green-soft)}
+.callout h3{font-size:1.12rem;margin-bottom:6px}
+.callout ul,.callout ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.note{font-size:.9rem;color:var(--muted);max-width:48em}
+.unverified{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--bad);color:#fff;vertical-align:2px}
+.house{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--blue);color:#fff;vertical-align:2px}
+
+/* score formula chips */
+.formula{display:flex;flex-wrap:wrap;gap:10px;max-width:52em}
+.fm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px;min-width:0;flex:1 1 200px}
+.fm small{font-family:var(--font-tag);font-size:.74rem;letter-spacing:.06em;color:var(--muted)}
+.fm b{font-family:var(--font-tag);font-weight:600;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.fm.zero b{color:var(--bad)}
+.fm.end{background:var(--surface-2)}
+
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;margin:0}
+.figure figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.figure .scroll{overflow-x:auto}
+.figure svg{display:block;width:100%;height:auto}
+.figure svg.wide{min-width:560px}
+
+/* svg tokens: ใช้ class เหล่านี้ใน SVG เพื่อให้สีเปลี่ยนตามโหมดมืด */
+.s-fg{fill:var(--fg)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent-strong)} .s-good{fill:var(--good)} .s-bad{fill:var(--bad)} .s-blue{fill:var(--blue)}
+.s-surface{fill:var(--surface)} .s-surface2{fill:var(--surface-2)}
+.s-stroke-fg{stroke:var(--fg)} .s-stroke-muted{stroke:var(--muted)} .s-stroke-acc{stroke:var(--accent-strong)} .s-stroke-bad{stroke:var(--bad)}
+svg text{font-family:var(--font-body)}
+svg .disp{font-family:var(--font-display);font-weight:600}
+svg .tagf{font-family:var(--font-tag);font-weight:600}
+
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.type{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
+.type h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.08rem}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;counter-reset:s;max-width:52em}
+/* child combinators only: lists nested inside a step stay normal bullet lists */
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;position:relative;padding-bottom:20px}
+.steps>li::before{content:counter(s);font-family:var(--font-tag);font-weight:600;font-size:1.05rem;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--band-1);color:var(--gold);z-index:1}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.steps h3{font-size:1.12rem;margin-top:8px}
+.steps .body{display:grid;gap:6px;min-width:0}
+.steps .body ul{margin:0;padding-left:1.2em;display:grid;gap:4px;list-style:disc}
+.steps .body li{display:list-item;padding:0}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-tag);font-weight:600;background:var(--surface-2);font-size:.88rem;letter-spacing:.02em}
+tr:last-child td{border-bottom:0}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--font-tag);font-weight:600;text-align:center}
+tr.grp td{background:var(--surface-2);font-family:var(--font-display);font-size:1.02rem;padding-block:6px}
+td .zero{color:var(--bad);font-weight:600}
+
+.xhead{border-radius:16px;padding:18px;display:grid;gap:8px;color:#fff;background:var(--c)}
+.xhead h2{color:#fff}
+.xhead p{opacity:.95;max-width:46em}
+.xhead .tag{font-family:var(--font-tag);font-size:.78rem;letter-spacing:.08em;opacity:.9}
+.xmeta{display:flex;flex-wrap:wrap;gap:6px}
+.xmeta span{background:rgba(255,255,255,.16);border-radius:999px;padding:0 10px;font-family:var(--font-tag);font-size:.78rem}
+
+/* tools */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:inherit;font-family:var(--font-tag);font-weight:600;font-size:.9rem;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--band-1);border-color:var(--band-1);color:var(--gold)}
+.field-l{font-family:var(--font-tag);font-size:.78rem;color:var(--muted);letter-spacing:.05em;display:block;margin-bottom:4px}
+.inrow{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.inrow input[type=number]{font:inherit;font-family:var(--font-tag);font-weight:600;width:84px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;text-align:center;font-variant-numeric:tabular-nums}
+.chk{display:flex;align-items:center;gap:8px;font-size:.95rem;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--accent-strong)}
+.result{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--accent-soft);border-radius:12px;padding:12px 16px}
+.result b{font-family:var(--font-tag);font-size:2.4rem;font-weight:600;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums;grid-row:span 2}
+.result span{font-family:var(--font-tag);font-size:.95rem}
+.result small{color:var(--muted);font-size:.86rem}
+.pad input{font:inherit;width:100%;min-width:64px;height:38px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:0 8px}
+.pad input[type=number]{font-family:var(--font-tag);font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.pad td,.pad th{padding:6px 8px}
+.pad tfoot td{font-family:var(--font-tag);font-weight:600;font-size:1.1rem;background:var(--surface-2)}
+.pad .win{color:var(--good)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-width:52em}
+details summary{cursor:pointer;font-family:var(--font-display);font-size:1.05rem;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.faq{display:grid;gap:8px}
+.verdict{font-family:var(--font-tag);font-weight:600;color:var(--good)}
+dl.gl{display:grid;grid-template-columns:minmax(130px,max-content) minmax(0,1fr);gap:8px 18px;margin:0;max-width:52em}
+dl.gl dt{font-family:var(--font-display);font-weight:600}
+dl.gl dd{margin:0}
+
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted);font-size:.9rem}
+footer ul{margin:6px 0 0;padding-left:1.2em}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  .toc{position:static;max-height:none}
+  .toc ol{display:flex;flex-wrap:wrap;gap:6px}
+  .toc .sep{display:none}
+  .toc a{background:var(--surface-2);font-size:.84rem;padding:2px 10px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-art{max-width:400px}
+  dl.gl{grid-template-columns:minmax(0,1fr)}
+  dl.gl dd{margin-bottom:6px}
+}
+
+/* เฉพาะเล่มนี้ */
+.nb{font-style:normal;white-space:nowrap}
+.st-good{stroke:var(--good)}
+.cardbg{fill:#fff6ee;stroke:#b8606c}
+.pax{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid #3a2b33;font:700 14px/1 var(--font-body);font-style:normal;flex:none}
+.pax.R{background:#d8433b;color:#fff}.pax.W{background:#fff;color:#3a2b33}.pax.B{background:#2f6fc4;color:#fff}.pax.Y{background:#f3c22f;color:#3a2b10}.pax.G{background:#3b9152;color:#fff}
+.ico{width:26px;height:26px;fill:currentColor;color:var(--x-a);flex:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ico{color:#c9a4e6}}
+:root[data-theme="dark"] .ico{color:#c9a4e6}
+#c-paint button{display:inline-flex;align-items:center;gap:6px}
+#c-plane{display:grid;gap:4px;max-width:560px;width:100%}
+.st{aspect-ratio:1;min-width:0;padding:0;border:1px solid var(--line);border-radius:22%;background:var(--surface-2);cursor:pointer;display:grid;place-items:center}
+.st .pax{width:80%;height:80%;font-size:clamp(9px,2.6vw,16px)}
+.st.bad{border:2px dashed var(--bad)}
+.tool select{font:inherit;height:40px;max-width:100%;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);padding:0 8px}
+.tool .inrow label{min-width:0}
+.chk[hidden]{display:none}
+table.mini{min-width:0}
+table.mini td{padding:6px 14px}
+.pt{color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.pad .pt{display:block;text-align:center;min-height:1.3em}
+.tool .seg button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent-strong)}
+#pad{min-width:0}
+@media (max-width:480px){.tool{padding:14px 12px}#c-plane{gap:3px}}
+</style>
+<!-- shelf-home: ปุ่มกลับชั้นคู่มือ (มาตรฐานทุกเล่ม) -->
+<a class="shelf-home" href="../index.html" aria-label="กลับไปชั้นคู่มือบอร์ดเกม"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="5" height="10" rx="1"/><rect x="9.5" y="9" width="5" height="7" rx="1"/><rect x="16" y="4" width="5" height="12" rx="1" transform="rotate(8 18.5 10)"/><rect x="1" y="17" width="22" height="3" rx="1"/></svg><span>ชั้นคู่มือ</span></a>
+<style>.shelf-home{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:#5f3c1f;color:#f6ecd9;font:600 14px/1 "Chakra Petch","Sarabun","Leelawadee UI","Tahoma",sans-serif;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:transform .15s ease,background .15s ease}.shelf-home svg{width:20px;height:20px;fill:currentColor;flex:none}.shelf-home:hover{background:#7a4f2c;transform:translateY(-2px)}.shelf-home:focus-visible{outline:3px solid #f0c869;outline-offset:3px}body{padding-bottom:72px}@media (prefers-reduced-motion:reduce){.shelf-home{transition:none}.shelf-home:hover{transform:none}}</style>
+<!-- to-top: ปุ่มกลับบนสุด (มาตรฐานทุกเล่ม ลอยเหนือปุ่มชั้นคู่มือ) -->
+<a class="to-top is-hidden" href="#" aria-label="กลับไปบนสุด" title="กลับไปบนสุด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 4.5 12h5v7.5h5V12h5z"/></svg></a>
+<style>.to-top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:50;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#5f3c1f;color:#f6ecd9;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:opacity .2s ease,visibility .2s ease,transform .15s ease,background .15s ease}.to-top svg{width:22px;height:22px;fill:currentColor}.to-top:hover{background:#7a4f2c;transform:translateY(-2px)}.to-top:focus-visible{outline:3px solid #f0c869;outline-offset:3px}.to-top.is-hidden{opacity:0;visibility:hidden;pointer-events:none}@media (prefers-reduced-motion:reduce){.to-top{transition:none}.to-top:hover{transform:none}}</style>
+<script>(function(){var b=document.querySelector(".to-top");if(!b)return;var r=matchMedia("(prefers-reduced-motion: reduce)");function u(){b.classList.toggle("is-hidden",scrollY<400)}addEventListener("scroll",u,{passive:true});u();b.addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:r.matches?"auto":"smooth"})})})();</script>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">คู่มือภาษาไทย · เกมหลัก ไม่มีภาคเสริม · อิงคู่มือทางการฉบับอังกฤษ (Randomskill Games / Jumbo)</div>
+      <h1>Overbooked<span>โอเวอร์บุ๊ค นั่งอยู่ฟินๆ <i class="nb">อ้าว บินเฉย</i> · จัดที่นั่งบนเครื่องบินให้ลงล็อก</span></h1>
+      <p class="lede">คุณเป็นพนักงานสายการบินที่ขายตั๋วเกินที่นั่ง ทุกตาหยิบการ์ด 1 ใบ แล้วจัดผู้โดยสารลงเครื่องบินของตัวเองตามรูปบนการ์ดเป๊ะ ๆ ถ้าทับที่ใคร คนนั้นตกเครื่องและแต้มติดลบ เกมจบเมื่อผู้โดยสารสีใดสีหนึ่งหมด ใครทำให้คู่รัก เด็ก และแก๊งเพื่อนได้นั่งถูกใจที่สุดชนะ เล่นง่ายแต่<b>นับแต้มท้ายเกมชวนงง</b> เล่มนี้จึงมีเครื่องคิดคะแนนให้</p>
+      <div class="facts">
+        <div class="fact"><b>1–4</b><small>ผู้เล่น</small></div>
+        <div class="fact"><b>30</b><small>นาที (ตามกล่อง)</small></div>
+        <div class="fact"><b>150</b><small>ผู้โดยสาร 5 สี</small></div>
+        <div class="fact"><b>40–50</b><small>ที่นั่งต่อเครื่อง</small></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 340 250" data-fig="hero"></svg></div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="สารบัญ">
+    <p>สารบัญ</p>
+    <ol>
+      <li><a href="#summary">สรุป 1 นาที</a></li>
+      <li><a href="#box">ในกล่องมีอะไร</a></li>
+      <li><a href="#setup">เตรียมเกม</a></li>
+      <li><a href="#turn">ในตาของคุณ</a></li>
+      <li><a href="#seat">กติกาจัดที่นั่ง</a></li>
+      <li><a href="#bump">ตกเครื่อง</a></li>
+      <li><a href="#happy">ใครนั่งแบบไหนได้แต้ม</a></li>
+      <li><a href="#end">จบเกม & นับแต้ม</a></li>
+      <li class="sep">เล่นคล่องแล้วค่อยใส่</li>
+      <li><a href="#symbols" style="--c:var(--x-a)"><i></i>สัญลักษณ์ & การ์ดใหญ่</a></li>
+      <li><a href="#events" style="--c:var(--x-b)"><i></i>การ์ดเหตุการณ์</a></li>
+      <li><a href="#solo" style="--c:var(--x-c)"><i></i>เล่นคนเดียว</a></li>
+      <li class="sep">ใช้ตอนเล่น</li>
+      <li><a href="#calc">เครื่องคิดคะแนน</a></li>
+      <li><a href="#tools">สมุดคะแนน</a></li>
+      <li><a href="#faq">ข้อที่ชอบเถียงกัน</a></li>
+      <li><a href="#glossary">ศัพท์</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="summary">
+      <div class="sec-head"><span class="tag">เริ่มที่นี่</span><h2>สรุปทั้งเกมใน 1 นาที</h2></div>
+      <div class="callout">
+        <h3>ในตาของคุณ ทำ 3 อย่าง</h3>
+        <ol>
+          <li><b>หยิบการ์ด 1 ใบ</b> จาก 4 ใบที่เปิดอยู่ ใบหน้าสุดฟรี อยากข้ามใบไหนให้วางคูปอง 1 ใบบนใบนั้น</li>
+          <li><b>จัดผู้โดยสารลงที่นั่ง</b> สีและตำแหน่งต้องตรงกับรูปบนการ์ด หมุนการ์ดได้ แต่ห้ามคร่อมทางเดิน ที่นั่งซ้ำคนเก่า คนเก่าตกเครื่อง</li>
+          <li><b>เติมการ์ด</b> เลื่อนใบที่เหลือไปข้างหน้า แล้วเปิดใบใหม่ต่อท้ายแถว</li>
+        </ol>
+      </div>
+      <div class="formula" aria-label="สูตรแต้มเกมหลัก">
+        <div class="fm end"><small>แดง · คู่รักติดกัน 2 คนพอดี</small><b>+5 / คู่</b></div>
+        <div class="fm end"><small>ขาว · เด็กที่ผู้ใหญ่ล้อมครบ</small><b>+3 / คน</b></div>
+        <div class="fm end"><small>น้ำเงิน เหลือง เขียว · กลุ่มใหญ่สุดของแต่ละสี</small><b>+1 / คน (ใหญ่สุดในวง +2)</b></div>
+        <div class="fm end"><small>คูปองที่เหลือ</small><b>+1 / 2 ใบ</b></div>
+        <div class="fm end zero"><small>ที่นั่งว่าง</small><b>−1 / ที่</b></div>
+        <div class="fm end zero"><small>คนตกเครื่อง</small><b>−2 / คน (มากสุดในวง −2 เพิ่ม)</b></div>
+      </div>
+      <p class="note">แต้มทั้งหมดนับ<b>หลังจบเกมเท่านั้น</b> ระหว่างเล่นไม่ต้องจดอะไร</p>
+    </section>
+
+    <section id="box">
+      <div class="sec-head"><span class="tag">อุปกรณ์</span><h2>ในกล่องมีอะไร</h2></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>ของในกล่อง</th><th class="num">จำนวน</th><th>ใช้ทำอะไร</th></tr></thead>
+        <tbody>
+          <tr><td><b>ผู้โดยสาร</b><br><span class="en">Passengers</span></td><td class="num">150</td><td>5 สี สีละ 30 · แดง ขาว น้ำเงิน เหลือง เขียว</td></tr>
+          <tr><td><b>การ์ดผู้โดยสาร</b><br><span class="en">Passenger cards</span></td><td class="num">72</td><td>บอกสีและตำแหน่งของผู้โดยสารที่ต้องจัดลงเครื่อง</td></tr>
+          <tr><td><b>การ์ดใหญ่</b><br><span class="en">Large / extra difficult cards</span></td><td class="num">9</td><td>ใบยาก เก็บไว้ก่อน ใส่เมื่อ<a href="#symbols">เล่นคล่องแล้ว</a></td></tr>
+          <tr><td><b>การ์ดเหตุการณ์</b><br><span class="en">Event cards</span></td><td class="num">15</td><td>เงื่อนไขแต้มพิเศษ ไม่ใช้ในเกมแรก ดู<a href="#events">ครบทุกใบ</a></td></tr>
+          <tr><td><b>คูปอง</b><br><span class="en">Vouchers</span></td><td class="num">24</td><td>จ่ายเพื่อข้ามการ์ดในแถว</td></tr>
+          <tr><td><b>กระดานเครื่องบิน</b><br><span class="en">Player boards</span></td><td class="num">4</td><td>คนละแผ่น มีสองหน้า หน้าหนึ่งสำหรับ 1–3 คน อีกหน้าสำหรับ 4 คน</td></tr>
+        </tbody></table></div>
+      <p class="note">จำนวนในตารางตรวจจากคู่มืออังกฤษ 2 ฉบับ (Randomskill และ Jumbo) ส่วนจำนวนชิ้นในกล่องไทยเอง <span class="unverified">ยังไม่ยืนยัน</span> อาจมีชิ้นสำรองเพิ่มมา · ฉบับ Jumbo มีกระดานโถงผู้โดยสาร เคาน์เตอร์ หอบังคับการ และกระดานนับแต้มเพิ่ม ถ้ากล่องคุณไม่มี ก็ไม่ได้ขาดอะไร วิธีเล่นเหมือนกัน · ถ้ากล่องพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+      <h3>รู้จักผู้โดยสาร 5 สี</h3>
+      <div class="types">
+        <div class="type"><h3><i class="pax R">♥</i>แดง · คู่รัก</h3><p>อยากนั่งกันสองคน มีคนที่สามมาติดเมื่อไร หมดโรแมนติก</p></div>
+        <div class="type"><h3><i class="pax W">ด</i>ขาว · เด็ก</h3><p>ต้องมีผู้ใหญ่นั่งประกบทุกด้าน</p></div>
+        <div class="type"><h3><i class="pax B">น</i><i class="pax Y">ล</i><i class="pax G">ข</i>กลุ่มเพื่อน</h3><p>น้ำเงิน เหลือง เขียว อยากนั่งติดกับสีเดียวกันเป็นกลุ่มใหญ่ ๆ</p></div>
+      </div>
+      <p class="note">ทุกภาพในคู่มือใช้ตัวอักษรกำกับสี: ♥ แดง · ด เด็ก (ขาว) · น น้ำเงิน · ล เหลือง · ข เขียว</p>
+    </section>
+
+    <section id="setup">
+      <div class="sec-head"><span class="tag">ก่อนเริ่ม</span><h2>เตรียมเกม</h2></div>
+      <ol class="steps">
+        <li><div class="body"><h3>รับเครื่องบิน <span class="en">Player board</span></h3><p>คนละ 1 แผ่น หงายหน้าให้ตรงจำนวนผู้เล่น <b>1–3 คนใช้หน้าที่มี 3 โซน</b> · <b>4 คนใช้หน้าที่มี 2 โซน</b></p></div></li>
+        <li><div class="body"><h3>กองผู้โดยสาร <span class="en">Passengers</span></h3><p>วางผู้โดยสารทั้งหมดไว้กลางโต๊ะ แยกสีไว้จะหยิบง่าย <b>เล่น 1 หรือ 2 คน เอาออกสีละ 10</b></p></div></li>
+        <li><div class="body"><h3>แจกคูปอง <span class="en">Vouchers</span></h3><p>คนละ <b>6 ใบ</b> (เล่นคนเดียวได้ตามระดับความยาก ดู<a href="#solo">เล่นคนเดียว</a>)</p></div></li>
+        <li><div class="body"><h3>เปิดแถวการ์ด <span class="en">Card display</span></h3><p>สับการ์ดผู้โดยสาร 72 ใบ คว่ำเป็นกองไว้ทางซ้าย แล้วเปิด <b>4 ใบ</b>เรียงไปทางขวา ใบขวาสุดคือใบหน้าแถว (ใกล้ประตูขึ้นเครื่อง)</p></div></li>
+        <li><div class="body"><h3>เก็บของที่ยังไม่ใช้</h3><p>เกมแรกเอาการ์ดใหญ่ 9 ใบและการ์ดเหตุการณ์ 15 ใบใส่กล่องไว้ และไม่ต้องสนใจสัญลักษณ์ที่มุมการ์ด</p></div></li>
+        <li><div class="body"><h3>คนเล่นก่อน <span class="en">First player</span></h3><p>ฉบับ Randomskill ให้คนที่ได้กระดานสายการบิน Singa Airlines เริ่ม หรือจะเลือกวิธีไหนก็ได้ ฉบับ Jumbo ให้<b>คนที่ลงเครื่องบินมาล่าสุด</b>เริ่ม จำไว้ให้ดีว่าใครเริ่ม เพราะต้องใช้ตอนจบเกม แล้ววนไปทางซ้าย</p></div></li>
+      </ol>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>จำนวนผู้เล่น</th><th class="num">1 คน</th><th class="num">2 คน</th><th class="num">3 คน</th><th class="num">4 คน</th></tr></thead>
+        <tbody>
+          <tr><td><b>หน้ากระดาน</b></td><td class="num">3 โซน</td><td class="num">3 โซน</td><td class="num">3 โซน</td><td class="num">2 โซน</td></tr>
+          <tr><td><b>ที่นั่งต่อแถว</b> (มี 5 แถว)</td><td class="num">3+4+3</td><td class="num">3+4+3</td><td class="num">3+4+3</td><td class="num">4+4</td></tr>
+          <tr><td><b>ที่นั่งรวมต่อเครื่อง</b></td><td class="num">50</td><td class="num">50</td><td class="num">50</td><td class="num">40</td></tr>
+          <tr><td><b>ผู้โดยสารต่อสี</b></td><td class="num">20</td><td class="num">20</td><td class="num">30</td><td class="num">30</td></tr>
+          <tr><td><b>คูปองต่อคน</b></td><td class="num">6 / 4 / 2</td><td class="num">6</td><td class="num">6</td><td class="num">6</td></tr>
+        </tbody></table></div>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" data-fig="planes" role="img" aria-label="ผังที่นั่ง หน้า 1 ถึง 3 คนมี 3 โซน 50 ที่นั่ง หน้า 4 คนมี 2 โซน 40 ที่นั่ง"></svg></div>
+        <figcaption>แถบว่างระหว่างโซนคือ<b>ทางเดิน</b> <span class="en">aisle</span> นั่งไม่ได้ และตัดให้สองฝั่ง<b>ไม่ติดกัน</b></figcaption>
+      </figure>
+    </section>
+
+    <section id="turn">
+      <div class="sec-head"><span class="tag">หัวใจของเกม</span><h2>ในตาของคุณ <span class="en">Game Turn</span></h2></div>
+      <ol class="steps">
+        <li><div class="body"><h3>เลือกการ์ด 1 ใบ <span class="en">Pick a passenger card</span></h3>
+          <ul>
+            <li>ใบ<b>หน้าแถว</b> (ไกลจากกองจั่วที่สุด) หยิบฟรี</li>
+            <li>อยากได้ใบถัดไป ต้องวางคูปองของตัวเอง <b>1 ใบบนการ์ดทุกใบที่ข้าม</b></li>
+            <li>ถ้าใบที่หยิบมีคูปองวางอยู่ คูปองนั้น<b>เป็นของคุณ</b> แต่เอามาจ่ายค่าข้ามในตาเดียวกันไม่ได้</li>
+          </ul></div></li>
+        <li><div class="body"><h3>จัดผู้โดยสารลงที่นั่ง <span class="en">Seat the passengers</span></h3><p>หยิบผู้โดยสารจากกองกลางตามสีบนการ์ด แล้ววางลงเครื่องบินของตัวเองตาม<a href="#seat">กติกาจัดที่นั่ง</a> วางการ์ดที่ใช้แล้วหงายไว้ข้างกระดาน</p></div></li>
+        <li><div class="body"><h3>เติมแถว <span class="en">Refill the display</span></h3><p>เลื่อนการ์ดที่เหลือไปหน้าแถว <b>คูปองบนการ์ดเลื่อนตามไปด้วย</b> แล้วเปิดใบใหม่จากกองลงช่องที่ว่างท้ายแถว จบตา คนซ้ายมือเล่นต่อ</p></div></li>
+      </ol>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" data-fig="queue" role="img" aria-label="หยิบการ์ดใบที่สามจากหน้าแถว ต้องวางคูปองบนสองใบแรก แล้วเลื่อนแถวและเติมใบใหม่"></svg></div>
+        <figcaption>ตัวอย่าง: อยากได้ใบที่ 3 ต้องข้ามใบที่ 1 และ 2 จึงจ่าย <b>2 คูปอง</b> ถ้าอยากได้ใบที่ 4 จ่าย 3 คูปอง คนถัดไปหยิบใบที่ 1 ฟรีและได้คูปองบนใบนั้นไปด้วย</figcaption>
+      </figure>
+      <div class="callout green"><h3>คำแนะนำเกมแรก</h3><p>ช่วงต้นเกมที่นั่งยังโล่ง หยิบใบฟรีและเก็บคูปองที่คนอื่นทิ้งไว้ก่อน คูปองมีค่าที่สุดช่วงท้าย ตอนที่การ์ดส่วนใหญ่วางไม่ลงแล้ว ถ้าคูปองหมด คุณต้องหยิบใบหน้าแถวสถานเดียว</p></div>
+    </section>
+
+    <section id="seat">
+      <div class="sec-head"><span class="tag">วางให้ตรงรูป</span><h2>กติกาจัดที่นั่ง <span class="en">Placement Rules</span></h2></div>
+      <div class="prose"><ul>
+        <li>ผู้โดยสารต้องนั่งตาม<b>ตำแหน่งบนการ์ดเป๊ะ ๆ</b> ทั้งสีและระยะห่าง</li>
+        <li><b>หมุนการ์ดได้</b>ทุกทิศ แต่<b>ห้ามกลับด้าน</b>เหมือนส่องกระจก</li>
+        <li>ช่องเปล่าบนการ์ดมีไว้บอกระยะเท่านั้น ที่นั่งตรงนั้นจะว่างหรือมีคนอยู่ก็ได้ ไม่มีผลอะไร</li>
+        <li>ทุกคนบนการ์ดต้องอยู่ใน<b>โซนเดียวกัน</b> ห้ามคร่อมทางเดิน ห้ามนั่งบนทางเดิน ห้ามล้นออกนอกเครื่อง</li>
+        <li>ต้องวาง<b>ครบทุกคน</b> จะเลือกทิ้งบางคนไม่ได้</li>
+      </ul></div>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" data-fig="rotate" role="img" aria-label="การ์ดหมุนได้แต่กลับด้านแบบกระจกไม่ได้"></svg></div>
+        <figcaption>ลองหมุนการ์ดจริงบนโต๊ะ ถ้าหมุนแล้วได้รูปนั้น แปลว่าวางได้</figcaption>
+      </figure>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" data-fig="zone" role="img" aria-label="วางทั้งใบในโซนเดียวได้ วางคร่อมทางเดินไม่ได้"></svg></div>
+        <figcaption>ซ้าย: ทั้งใบอยู่ในโซนเดียว วางได้ · ขวา: รูปถูกทางเดินผ่ากลาง วางไม่ได้</figcaption>
+      </figure>
+      <h3>การ์ดเลือกที่นั่ง <span class="en">Window, Middle and Aisle cards</span></h3>
+      <p class="prose">บางใบไม่ได้บอกรูปแบบ แต่มีไอคอนบอกว่าผู้โดยสารอยากนั่งตรงไหน ใบแบบนี้แต่ละคน<b>ไม่ต้องติดกันและอยู่คนละโซนได้</b> ขอแค่นั่งให้ถูกชนิดที่นั่ง</p>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" data-fig="pref" role="img" aria-label="ตำแหน่งที่นั่งริมหน้าต่าง ตรงกลาง และติดทางเดิน บนกระดานทั้งสองหน้า"></svg></div>
+        <figcaption><b>หน้าต่าง</b> = คอลัมน์ริมลำตัวเครื่อง · <b>ทางเดิน</b> = คอลัมน์ติดทางเดิน · <b>กลาง</b> = ที่เหลือ โซน 3 ที่มีกลาง 1 คอลัมน์ โซน 4 ที่มีกลาง 2 คอลัมน์ (นิยามที่นั่งกลางเป็นคำตอบนอกคู่มือ ผู้เล่นบน BGG เข้าใจตรงกัน)</figcaption>
+      </figure>
+    </section>
+
+    <section id="bump">
+      <div class="sec-head"><span class="tag">อ้าว บินเฉย</span><h2>ตกเครื่อง <span class="en">Overbooked</span></h2></div>
+      <p class="prose">ถ้าผู้โดยสารใหม่ต้องนั่งทับที่คนเก่า <b>คนใหม่ได้นั่ง คนเก่าลุกออก</b>ไปรอที่ช่องตกเครื่องข้างกระดานของคุณ และอยู่ตรงนั้นจนจบเกม กลับขึ้นเครื่องไม่ได้</p>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" data-fig="bump" role="img" aria-label="วางการ์ดทับผู้โดยสารเก่า 1 คน คนเก่าย้ายไปช่องตกเครื่อง"></svg></div>
+        <figcaption>วางการ์ด 3 คน ทับเหลืองที่นั่งอยู่ก่อน 1 คน เหลืองตกเครื่อง = <b>−2 แต้ม</b>ท้ายเกม และถ้าคุณมีคนตกเครื่องมากสุดในวง (หรือเสมอมากสุด) โดนหักเพิ่มอีก 2</figcaption>
+      </figure>
+      <div class="callout"><h3>ตกเครื่องไม่ได้แย่เสมอไป</h3><p>เสียคนตกเครื่อง 1 คนคือ −2 แต่ถ้าการสลับนั้นทำให้ได้คู่รัก (+5) หรือปลดคนที่สามที่มาติดคู่รัก ก็ยังคุ้ม เช่น +5 − 2 = <b>กำไร 3 แต้ม</b></p></div>
+    </section>
+
+    <section id="happy">
+      <div class="sec-head"><span class="tag">จัดยังไงให้ถูกใจ</span><h2>ใครนั่งแบบไหนได้แต้ม</h2></div>
+      <div class="callout blue"><h3>"ติดกัน" แปลว่าอะไร <span class="en">Connected / Side by side</span></h3><p>หน้า หลัง ซ้าย ขวา ในโซนเดียวกันเท่านั้น <b>แนวทแยงไม่นับ</b> และ<b>คนละฝั่งทางเดินไม่นับ</b></p></div>
+
+      <h3>คู่รัก (แดง) <span class="en">Couples</span></h3>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" data-fig="red" role="img" aria-label="แดงติดกัน 2 คนได้ 5 แต้ม ติดกัน 3 คนได้ 0 แนวทแยงและข้ามทางเดินไม่นับ"></svg></div>
+        <figcaption>แดงติดกัน<b>พอดี 2 คน</b> = 5 แต้ม ตั้งหรือนอนก็ได้ ติดกันตั้งแต่ 3 คน = 0 ทั้งกลุ่ม · ตัวอย่าง 4 คู่ = 4 × 5 = 20 แต้ม</figcaption>
+      </figure>
+
+      <h3>เด็ก (ขาว) <span class="en">Protected child / Surrounded child</span></h3>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" data-fig="kid" role="img" aria-label="เด็กต้องมีผู้ใหญ่ครบทุกที่นั่งที่ติดกัน มุมเครื่องใช้แค่ 2 คน ริมใช้ 3 คน"></svg></div>
+        <figcaption>ที่นั่ง<b>ทุกที่ที่ติดกับเด็ก</b>ต้องมีคนนั่ง และคนนั้นต้องไม่ใช่เด็ก กลางโซนใช้ผู้ใหญ่ 4 คน ริมโซน 3 คน มุมโซนแค่ 2 คน ด้านที่เป็นทางเดินหรือผนังไม่ต้องมีใคร · ตัวอย่าง เด็กถูกล้อม 3 คน = 3 × 3 = 9 แต้ม</figcaption>
+      </figure>
+
+      <h3>กลุ่มเพื่อน (น้ำเงิน เหลือง เขียว) <span class="en">Largest connected group</span></h3>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" data-fig="group" role="img" aria-label="นับเฉพาะกลุ่มใหญ่สุดของสี เทียบกับผู้เล่นอื่น"></svg></div>
+        <figcaption>แต่ละสีนับ<b>เฉพาะกลุ่มใหญ่สุดกลุ่มเดียว</b>ของคุณ คนที่กลุ่มใหญ่สุดในวง (หรือเสมอใหญ่สุด) ได้คูณ 2 คนอื่นได้คนละ 1 แต้มตามปกติ ไม่ใช่ศูนย์</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>ตัวอย่างสีน้ำเงิน</th><th class="num">กลุ่มใหญ่สุด</th><th>แต้ม</th></tr></thead>
+        <tbody>
+          <tr><td>ฟ้าใส</td><td class="num">7</td><td>ใหญ่สุดในวง 7 × 2 = <b>14</b></td></tr>
+          <tr><td>ก้อง</td><td class="num">7</td><td>เสมอใหญ่สุด 7 × 2 = <b>14</b></td></tr>
+          <tr><td>มะลิ</td><td class="num">5</td><td>5 × 1 = <b>5</b></td></tr>
+        </tbody></table></div>
+      <p class="note">ทำแบบเดียวกันแยกทีละสี น้ำเงิน เหลือง เขียว เทียบกันคนละรอบ</p>
+    </section>
+
+    <section id="end">
+      <div class="sec-head"><span class="tag">ตัดสินผล</span><h2>จบเกม และนับแต้ม</h2></div>
+      <ol class="steps">
+        <li><div class="body"><h3>ผู้โดยสารสีใดสีหนึ่งหมดกอง <span class="en">Ending the Game</span></h3><p>รอบนี้คือรอบสุดท้าย เล่นต่อจน<b>ทุกคนได้เล่นจำนวนตาเท่ากัน</b> คือจบที่คนนั่งก่อนถึงคนเริ่มเกม ตัวอย่าง: เล่น 4 คน สีเขียวหมดในตาของคนที่ 2 คนที่ 3 และ 4 ได้เล่นอีกคนละตา แล้วจบ</p></div></li>
+        <li><div class="body"><h3>ถ้าหยิบการ์ดที่มีสีซึ่งหมดแล้ว</h3><p>ข้ามเฉพาะคนที่ไม่มีของ คนที่เหลือบนการ์ดยังต้องวางครบ ถ้าการ์ดต้องใช้เขียว 2 คนแต่เหลือ 1 คน คุณเลือกเองว่าจะวางตำแหน่งไหน</p></div></li>
+        <li><div class="body"><h3>รวมแต้ม <span class="en">Scoring</span></h3><p>นับตามตาราง ใครมากสุดชนะ ใช้<a href="#calc">เครื่องคิดคะแนน</a>แล้วส่งเข้า<a href="#tools">สมุดคะแนน</a>ได้เลย</p></div></li>
+      </ol>
+      <figure class="figure">
+        <div class="scroll"><svg class="wide" data-fig="demo" role="img" aria-label="เครื่องบินตัวอย่างตอนจบเกม"></svg></div>
+        <figcaption>เครื่องบินตัวอย่างตอนจบเกม (หน้า 3 โซน) ลองนับเองก่อนดูเฉลยในตาราง หรือกด "ดูตัวอย่าง" ในเครื่องคิดคะแนน</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>สิ่งที่นับ</th><th>แต้ม</th><th>ตัวอย่างจากภาพ</th></tr></thead>
+        <tbody>
+          <tr><td><b>คู่รัก</b> <span class="en">Couples</span></td><td>+5 ต่อคู่ (ติดกันพอดี 2 คน)</td><td>4 คู่ = 20</td></tr>
+          <tr><td><b>เด็กที่ถูกล้อม</b> <span class="en">Protected children</span></td><td>+3 ต่อคน</td><td>3 คน = 9</td></tr>
+          <tr><td><b>กลุ่มน้ำเงินใหญ่สุด</b></td><td>+1 ต่อคน · ใหญ่สุดในวง +2 ต่อคน</td><td>6 คน เพื่อนใหญ่กว่า = 6</td></tr>
+          <tr><td><b>กลุ่มเหลืองใหญ่สุด</b></td><td>เหมือนกัน</td><td>7 คน ใหญ่สุดในวง = 14</td></tr>
+          <tr><td><b>กลุ่มเขียวใหญ่สุด</b></td><td>เหมือนกัน</td><td>7 คน เสมอใหญ่สุด = 14</td></tr>
+          <tr><td><b>คูปองเหลือ</b> <span class="en">Vouchers</span></td><td>+1 ต่อ 2 ใบ ปัดเศษทิ้ง</td><td>3 ใบ = 1</td></tr>
+          <tr><td><b>ที่นั่งว่าง</b> <span class="en">Empty seats</span></td><td><span class="zero">−1</span> ต่อที่</td><td>4 ที่ = −4</td></tr>
+          <tr><td><b>คนตกเครื่อง</b> <span class="en">Overbooked passengers</span></td><td><span class="zero">−2</span> ต่อคน</td><td>2 คน = −4</td></tr>
+          <tr><td><b>ตกเครื่องมากสุดในวง</b></td><td><span class="zero">−2</span> เพิ่ม (เสมอโดนทุกคน)</td><td>ไม่ใช่คนที่มากสุด = 0</td></tr>
+          <tr><td><b>รวม</b></td><td></td><td>20 + 9 + 6 + 14 + 14 + 1 − 4 − 4 = <b>56 แต้ม</b></td></tr>
+        </tbody></table></div>
+      <div class="callout blue"><h3>เสมอกัน <span class="en">Tiebreaker</span></h3><p>คู่มือทั้งสองฉบับ<b>ไม่มีกติกาตัดสินเสมอ</b> คำตอบนอกคู่มือบน BGG คือชนะร่วมกัน</p></div>
+      <p class="note">ถ้ากล่องพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <section id="symbols">
+      <div class="xhead" style="--c:var(--x-a)"><span class="tag">ADVANCED RULES · ใส่เมื่อเล่นคล่องแล้ว</span><h2>สัญลักษณ์มุมการ์ด & การ์ดใหญ่</h2><p>กติกาเสริมในกล่อง เลือกใส่ทีละอย่างได้ ตกลงกันก่อนเริ่มเกม</p><div class="xmeta"><span>สัญลักษณ์ 4 แบบ</span><span>การ์ดใหญ่ 9 ใบ</span></div></div>
+      <h3>สัญลักษณ์มุมการ์ด <span class="en">Suits / Symbols</span></h3>
+      <p class="prose">การ์ดส่วนใหญ่มีสัญลักษณ์ที่มุม หยิบใบไหนก็ได้พลังของใบนั้น</p>
+      <div class="types">
+        <div class="type"><h3><svg class="ico" data-ico="swap" aria-hidden="true"></svg>แทนที่ฟรี</h3><span class="en">May replace without overbooking</span><p>คนเก่าที่โดนทับกลับไปกองกลาง ไม่นับว่าตกเครื่อง กี่คนก็ได้ในใบนั้น</p></div>
+        <div class="type"><h3><svg class="ico" data-ico="aisle" aria-hidden="true"></svg>ข้ามทางเดิน</h3><span class="en">May straddle aisles</span><p>วางรูปคร่อมทางเดินได้ ทำเหมือนไม่มีทางเดินคั่น ตัวทางเดินไม่นับเป็นช่อง</p></div>
+        <div class="type"><h3><svg class="ico" data-ico="omit" aria-hidden="true"></svg>ตัดออก 1 คน</h3><span class="en">May omit one passenger</span><p>เลือกไม่วางผู้โดยสาร 1 คนบนการ์ด คนนั้นอยู่กองกลางต่อ</p></div>
+        <div class="type"><h3><svg class="ico" data-ico="star" aria-hidden="true"></svg>ดาว +1</h3><span class="en">1 extra point</span><p>เก็บการ์ดไว้ ท้ายเกมได้ใบละ 1 แต้ม เช่น 4 ใบ = 4 แต้ม</p></div>
+      </div>
+      <p class="note">ผู้เล่นบน BGG อ้างใบแก้คำผิดว่าคู่มือบางพิมพ์สลับคำอธิบายของ "ข้ามทางเดิน" กับ "ดาว +1" ให้ยึดตามรูป: รูปที่นั่งสองฝั่ง = ข้ามทางเดิน รูปดาว = +1 แต้ม</p>
+      <h3>การ์ดใหญ่ <span class="en">Large cards / Extra difficult cards</span></h3>
+      <p class="prose">9 ใบที่รูปกว้างจนวางยากมาก สับรวมกับกองปกติ หรือสลับแทนบางใบก็ได้ ใบที่กว้าง 5 ช่องใส่ในโซนเดียวไม่ได้ ต้องอาศัยสัญลักษณ์ข้ามทางเดิน จึงควรใช้คู่กับกติกาสัญลักษณ์</p>
+      <h3>นับแต้มแบบขั้นสูง <span class="en">Advanced scoring</span> <span class="unverified">ยังไม่ยืนยัน</span></h3>
+      <p class="prose">มีเฉพาะในคู่มือ Randomskill ฉบับ Jumbo ไม่มี และยังไม่รู้ว่าคู่มือไทยในกล่องมีหรือไม่ เปิดดูในกล่องก่อนใช้</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>เรื่อง</th><th>เปลี่ยนเป็น</th></tr></thead>
+        <tbody>
+          <tr><td><b>ทางเดิน</b></td><td>ตอนนับแต้ม สองฝั่งทางเดินถือว่าติดกัน (ตอนวางยังห้ามคร่อมเหมือนเดิม)</td></tr>
+          <tr><td><b>เด็กที่ถูกล้อม</b></td><td>คนละ 5 · คนที่มีมากสุดได้อีก 5</td></tr>
+          <tr><td><b>คู่รัก</b></td><td>คู่ละ 5 · คนที่มีคู่แนวนอนมากสุดได้ 5</td></tr>
+          <tr><td><b>กลุ่มเพื่อนทุกกลุ่ม ทุกสี</b></td><td>3–4 คน = 5 · 5–6 คน = 10 · 7–8 คน = 15 · 9 คนขึ้นไป = 20</td></tr>
+          <tr><td><b>จำนวนกลุ่ม (3 คนขึ้นไป)</b></td><td>มีกลุ่มมากสุดได้กลุ่มละ 2 · อันดับสองได้กลุ่มละ 1</td></tr>
+        </tbody></table></div>
+      <p class="note">ตัวอย่าง: มีกลุ่ม 4, 6 และ 9 คน = 5 + 10 + 20 = 35 แต้ม ถ้ามีกลุ่มมากสุดในวง ได้เพิ่ม 3 × 2 = 6 · เครื่องคิดคะแนนในหน้านี้ใช้แต้มแบบพื้นฐาน</p>
+    </section>
+
+    <section id="events">
+      <div class="xhead" style="--c:var(--x-b)"><span class="tag">EVENT CARDS · ใส่เมื่อเล่นคล่องแล้ว</span><h2>การ์ดเหตุการณ์</h2><p>สับแล้วเปิด 1 หรือ 2 ใบก่อนเริ่มเกม ทุกคนใช้เงื่อนไขเดียวกัน นับเพิ่มจากแต้มปกติท้ายเกม</p><div class="xmeta"><span>15 ใบ</span><span>เปิดใช้ 1–2 ใบ</span></div></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>การ์ด (ชื่อไทยแปลเอง)</th><th class="num">แต้ม</th><th>ได้เมื่อ</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="3">คู่รักและเด็ก</td></tr>
+          <tr><td><b>เด็กน้อยน่ารัก</b><br><span class="en">Adorable Babies / Adorable Kids</span></td><td class="num">+4</td><td>ต่อเด็กที่ถูกล้อม และไม่ได้นั่งริมหน้าต่าง ริมทางเดิน แถวแรก หรือแถวสุดท้าย</td></tr>
+          <tr><td><b>ครอบครัวเที่ยวด้วยกัน</b><br><span class="en">Family Vacation</span></td><td class="num">+3</td><td>ต่อคู่รักที่มีคนใดคนหนึ่งนั่งติดเด็กที่ถูกล้อม</td></tr>
+          <tr><td><b>ทริปคู่รัก</b><br><span class="en">Couples' Retreat</span></td><td class="num">+4</td><td>ต่อโซนที่มีคู่รักอย่างน้อย 3 คู่</td></tr>
+          <tr><td><b>ปิดเทอม</b><br><span class="en">School Holidays</span></td><td class="num">+4</td><td>ต่อโซนที่มีเด็กถูกล้อมอย่างน้อย 3 คน</td></tr>
+          <tr><td><b>เด็กป่วน</b><br><span class="en">Kids Gone Wild</span></td><td class="num">−2</td><td>ต่อเด็กที่ไม่ถูกล้อม</td></tr>
+          <tr><td><b>คริสต์มาสเหงา ๆ</b><br><span class="en">Lonely Christmas</span></td><td class="num">−3</td><td>ต่อแดงที่นั่งเดี่ยว ไม่ติดแดงคนอื่นเลย</td></tr>
+          <tr class="grp"><td colspan="3">กลุ่มเพื่อน</td></tr>
+          <tr><td><b>รวมแก๊ง</b><br><span class="en">Buddy Time</span></td><td class="num">+5</td><td>ต่อโซนที่มีครบทั้งกลุ่มน้ำเงิน เหลือง และเขียว กลุ่มละ 3 คนขึ้นไป</td></tr>
+          <tr><td><b>สามคนกำลังดี</b><br><span class="en">Three's Company</span></td><td class="num">+3</td><td>ต่อกลุ่มเพื่อนที่มีพอดี 3 คน</td></tr>
+          <tr><td><b>เพื่อนหาย</b><br><span class="en">Missing Friends</span></td><td class="num">+5</td><td>ต่อสี (น้ำเงิน เหลือง เขียว) ที่ทั้งเครื่องมีรวมกันไม่เกิน 3 คน</td></tr>
+          <tr class="grp"><td colspan="3">ที่นั่ง</td></tr>
+          <tr><td><b>ที่นั่งมุม</b><br><span class="en">Corner Seats</span></td><td class="num">+6</td><td>มุมเครื่องทั้ง 4 มุมเป็นคนละสีกันหมด</td></tr>
+          <tr><td><b>แถวทางออกฉุกเฉิน</b><br><span class="en">Emergency Exit Assistance</span></td><td class="num">+10</td><td>แถวกลาง (แถวที่ 3) เต็มตลอดความกว้างเครื่อง</td></tr>
+          <tr><td><b>เที่ยวบินเต็ม</b><br><span class="en">Full Flight</span></td><td class="num">+4</td><td>ต่อคอลัมน์ที่เต็มทั้ง 5 ที่จากหัวถึงท้าย</td></tr>
+          <tr><td><b>ปลากระป๋อง</b><br><span class="en">Like Sardines</span></td><td class="num">+3</td><td>ต่อที่นั่งเต็ม 9 ที่ในกรอบ 3 × 3 (<a href="#faq">นับซ้อนได้ไหม ดูที่นี่</a>)</td></tr>
+          <tr><td><b>วิวริมหน้าต่าง</b><br><span class="en">Meteor Shower / Beautiful Sunset</span></td><td class="num">+1</td><td>ต่อที่นั่งริมหน้าต่างที่มีคน 2 ที่ เช่น 7 ที่ = 3 แต้ม</td></tr>
+          <tr><td><b>โลว์ซีซัน</b><br><span class="en">Low Season Blues</span></td><td class="num">+5</td><td>คนที่มีกลุ่มที่นั่งว่างติดกันใหญ่สุดในวง (เสมอได้ทุกคน)</td></tr>
+        </tbody></table></div>
+      <p class="note">ร้านไทยเคยแถมการ์ดโปรโม 2 ใบชื่อ "การเว้นระยะห่างทางสังคม" และ "วันสงกรานต์" หาข้อความกติกาของสองใบนี้ไม่ได้ <span class="unverified">ยังไม่ยืนยัน</span> ถ้ามีในกล่องให้อ่านจากหน้าการ์ด</p>
+    </section>
+
+    <section id="solo">
+      <div class="xhead" style="--c:var(--x-c)"><span class="tag">SOLO VARIANT</span><h2>เล่นคนเดียว</h2><p>ไม่นับแต้ม เลือกภารกิจ 1 ข้อแล้วทำให้ครบก่อนคูปองหมด</p><div class="xmeta"><span>3 ภารกิจ</span><span>3 ระดับความยาก</span></div></div>
+      <ol class="steps">
+        <li><div class="body"><h3>เตรียม <span class="en">Setup</span></h3><p>เตรียมแบบ 2 คน (เอาผู้โดยสารออกสีละ 10) ใช้เครื่องบิน 1 แผ่น หน้า 3 โซน รับคูปองตามระดับ <b>ง่าย 6 · กลาง 4 · ยาก 2</b></p></div></li>
+        <li><div class="body"><h3>เลือกการ์ดได้ฟรีทั้ง 4 ใบ</h3><p>ไม่ต้องจ่ายคูปองเพื่อข้าม แต่ถ้าอยาก<b>เอาการ์ดใบไหนออกจากแถว</b> จ่าย 1 คูปอง</p></div></li>
+        <li><div class="body"><h3>คูปองคือชีวิต</h3><ul><li>คนตกเครื่อง 1 คน เสีย <b>1 คูปอง</b></li><li>เติมโซนไหนเต็มทั้งโซน ได้ <b>2 คูปอง</b></li><li>คูปองหมดเมื่อไร <b>แพ้ทันที</b></li></ul></div></li>
+      </ol>
+      <p class="prose">ตัวอย่าง: ระดับกลางเริ่ม 4 ใบ ทำคนตกเครื่อง 2 คน เหลือ 2 ใบ แล้วเติมโซนซ้ายเต็ม ได้คืน 2 กลับมาเป็น 4 ใบ</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>ภารกิจ</th><th>ต้องมี</th><th>และต้องมีอีก 1 อย่าง</th></tr></thead>
+        <tbody>
+          <tr><td><b>เพื่อนกันตลอดไป</b><br><span class="en">Best Friends Forever / Friends weekend</span></td><td>กลุ่มน้ำเงิน เหลือง เขียว สีละ 1 กลุ่ม กลุ่มละ 6 คนขึ้นไป</td><td>คู่รัก 3 คู่ <b>หรือ</b> เด็กถูกล้อม 3 คน</td></tr>
+          <tr><td><b>ทริปคู่รัก</b><br><span class="en">Couples Retreat / Romantic city trip</span></td><td>คู่รัก 5 คู่ขึ้นไป และแต่ละคู่ต้องไม่ติดกับคู่อื่น</td><td>กลุ่มเพื่อนสีใดก็ได้ 5 คน <b>หรือ</b> เด็กถูกล้อม 3 คน</td></tr>
+          <tr><td><b>ปิดเทอมแล้ว</b><br><span class="en">School's Out / School trip</span></td><td>เด็กถูกล้อม 8 คนขึ้นไป</td><td>กลุ่มเพื่อนสีใดก็ได้ 5 คน <b>หรือ</b> คู่รัก 3 คู่</td></tr>
+        </tbody></table></div>
+      <p class="note">ภารกิจทริปคู่รัก: ฉบับ Randomskill ใช้คำว่าคู่รักที่ "ถูกล้อม" (surrounded couples) โดยไม่ได้อธิบายเพิ่ม ฉบับ Jumbo เขียนชัดกว่าว่าแต่ละคู่ต้องไม่ติดกัน ในตารางใช้แบบ Jumbo</p>
+    </section>
+
+    <section id="calc">
+      <div class="sec-head"><span class="tag">เครื่องมือ</span><h2>เครื่องคิดคะแนนท้ายเกม</h2></div>
+      <p class="prose">เลือกสีแล้วแตะที่นั่งให้เหมือนเครื่องบินของคุณ ระบบหาคู่รัก เด็กที่ถูกล้อม และกลุ่มใหญ่สุดให้เอง ที่นั่งที่มี<b>ขอบประสีแดง</b>คือเด็กหรือแดงที่ยังไม่ได้แต้ม ใช้เล็งระหว่างเกมก็ได้</p>
+      <div class="tool">
+        <div><span class="field-l">หน้ากระดาน</span><div class="seg" id="c-side"><button type="button" data-v="3">1–3 คน (3 โซน)</button><button type="button" data-v="4">4 คน (2 โซน)</button></div></div>
+        <div><span class="field-l">เลือกสี แล้วแตะที่นั่ง (แตะซ้ำสีเดิม = เอาออก)</span><div class="seg" id="c-paint"></div></div>
+        <div id="c-plane" role="group" aria-label="ผังที่นั่ง"></div>
+        <div class="inrow">
+          <label><span class="field-l">คูปองเหลือ</span><input type="number" inputmode="numeric" id="c-vou" min="0" max="24" value="0"></label>
+          <label><span class="field-l">คนตกเครื่อง</span><input type="number" inputmode="numeric" id="c-over" min="0" max="150" value="0"></label>
+          <label><span class="field-l">การ์ดดาว +1</span><input type="number" inputmode="numeric" id="c-star" min="0" max="81" value="0"></label>
+        </div>
+        <div><span class="field-l">เทียบกับคนอื่นในวง</span><div class="inrow" id="c-top"></div></div>
+        <div class="inrow">
+          <label><span class="field-l">การ์ดเหตุการณ์ใบที่ 1</span><select id="c-ev1"></select></label>
+          <label><span class="field-l">การ์ดเหตุการณ์ใบที่ 2</span><select id="c-ev2"></select></label>
+        </div>
+        <div class="result" aria-live="polite"><b id="c-total">0</b><span id="c-head">แต้มรวม</span><small id="c-sub"></small></div>
+        <div class="tbl-wrap"><table class="mini" id="c-break"></table></div>
+        <div class="inrow">
+          <label><span class="field-l">ส่งเข้าสมุดคะแนน ช่องของ</span><select id="c-who"></select></label>
+          <button type="button" class="btn" id="c-send">ส่งเข้าสมุด</button>
+          <button type="button" class="btn" id="c-demo">ดูตัวอย่าง</button>
+          <button type="button" class="btn" id="c-clear">ล้างเครื่องบิน</button>
+        </div>
+        <p class="note" id="c-msg" role="status"></p>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="sec-head"><span class="tag">เครื่องมือ</span><h2>สมุดคะแนน</h2></div>
+      <p class="prose">ใส่<b>จำนวนที่นับได้</b> ไม่ต้องคูณเอง ระบบเทียบทั้งวงให้ว่าใครกลุ่มใหญ่สุด (×2) และใครตกเครื่องมากสุด (−2) เบราว์เซอร์จะจำไว้จนกว่าจะกดล้าง</p>
+      <div class="tool">
+        <div class="inrow">
+          <label><span class="field-l">จำนวนผู้เล่น</span><input type="number" inputmode="numeric" id="pad-n" min="2" max="4" value="2"></label>
+          <button type="button" class="btn" id="pad-clear">ล้างสมุด</button>
+        </div>
+        <div class="tbl-wrap pad"><table id="pad"></table></div>
+        <p class="note" id="pad-msg" role="status"></p>
+      </div>
+      <p class="note">ช่อง "แต้มเหตุการณ์" ใส่เป็นแต้มตรง ๆ ติดลบได้ · ถ้าไม่มีใครตกเครื่องเลย สมุดจะไม่หัก −2 ของคนที่ตกเครื่องมากสุด (คู่มือไม่ได้พูดถึงกรณีนี้ และถ้าหักก็หักเท่ากันทุกคน อันดับไม่เปลี่ยน)</p>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head"><span class="tag">จบดราม่า</span><h2>ข้อที่ชอบเถียงกัน</h2></div>
+      <div class="faq">
+        <details open><summary>แดง 4 คนติดกันเป็นแถว นับเป็น 2 คู่ได้ไหม</summary><p><span class="verdict">ไม่ได้</span> แดงที่ติดกันตั้งแต่ 3 คนขึ้นไปได้ 0 ทั้งกลุ่ม ต้องแยกให้แต่ละคู่ไม่แตะกัน</p></details>
+        <details><summary>เด็กสองคนนั่งติดกัน แล้วรอบนอกเป็นผู้ใหญ่หมด ได้แต้มไหม</summary><p><span class="verdict">ไม่ได้ทั้งคู่</span> ทุกที่นั่งที่ติดกับเด็กต้องเป็นผู้ใหญ่ เด็กด้วยกันไม่นับเป็นคนดูแล</p></details>
+        <details><summary>เด็กนั่งริมทางเดิน ต้องมีผู้ใหญ่อีกฝั่งทางเดินไหม</summary><p><span class="verdict">ไม่ต้อง</span> ฝั่งตรงข้ามทางเดินไม่ถือว่าติดกัน นับแค่ที่นั่งหน้า หลัง และข้าง ๆ ในโซนเดียวกัน</p></details>
+        <details><summary>การ์ดวางไม่ลงเลยโดยไม่ทับใคร ขอข้ามตาได้ไหม</summary><p><span class="verdict">ไม่ได้</span> ต้องหยิบการ์ด 1 ใบและวางให้ครบทุกคนทุกตา ถ้าต้องทับก็ต้องทับ คนเก่าตกเครื่อง</p></details>
+        <details><summary>คูปองไม่พอ แต่ใบที่อยากได้มีคูปองวางอยู่ เอามาจ่ายก่อนได้ไหม</summary><p><span class="verdict">ไม่ได้</span> ต้องจ่ายด้วยคูปองที่มีอยู่ก่อนเท่านั้น คูปองบนการ์ดใช้ได้ตั้งแต่ตาถัดไป</p></details>
+        <details><summary>การ์ดหน้าต่าง/ทางเดิน/กลาง เป็นแค่คำแนะนำใช่ไหม</summary><p><span class="verdict">ไม่ใช่ ต้องทำตาม</span> คู่มือ Randomskill ให้วางในคอลัมน์ที่ระบุ คู่มือ Jumbo เขียนกำกวมกว่า แต่ผู้เล่นบน BGG ตอบตรงกันว่าบังคับ</p></details>
+        <details><summary>มีกลุ่มน้ำเงิน 5 คน กับ 4 คน แยกกัน นับรวม 9 ไหม</summary><p><span class="verdict">ไม่รวม</span> นับเฉพาะกลุ่มใหญ่สุดคือ 5 กลุ่ม 4 คนไม่ได้แต้ม (ยกเว้นเล่นแบบแต้มขั้นสูง)</p></details>
+        <details><summary>กลุ่มเสมอใหญ่สุดกับเพื่อน ใครได้คูณ 2</summary><p><span class="verdict">ได้ทุกคนที่เสมอ</span> เช่น เหลือง 6 คนเท่ากันสองคน ได้คนละ 12 แต้ม</p></details>
+        <details><summary>มีน้ำเงินแค่คนเดียวทั้งเครื่อง นับเป็นกลุ่มไหม</summary><p><span class="verdict">นับ ได้ 1 แต้ม</span> และได้ 2 ถ้าไม่มีใครมีกลุ่มน้ำเงินใหญ่กว่า เป็นคำตอบนอกคู่มือจากผู้เล่นบน BGG</p></details>
+        <details><summary>การ์ดปลากระป๋อง กรอบ 3 × 3 นับซ้อนกันได้ไหม</summary><p><span class="verdict">สองฉบับไม่ตรงกัน</span> Randomskill ห้ามนับซ้อน โซนหนึ่งจึงได้มากสุด 3 แต้ม ส่วน Jumbo ให้โซน 3 × 5 ที่เต็มนับซ้อนได้ รวมเป็น 9 แต้ม ตกลงกันก่อนเริ่ม เครื่องคิดคะแนนในหน้านี้ใช้แบบห้ามซ้อน</p></details>
+        <details><summary>การ์ดเพื่อนหาย แยกเหลือง 6 คนเป็นสองกลุ่ม กลุ่มละ 3 ได้ไหม</summary><p><span class="verdict">ไม่ได้</span> ผู้ออกแบบตอบบน BGG ว่านับจำนวนรวมทั้งเครื่องของสีนั้น ต้องไม่เกิน 3 คน และได้สีละ 5 แต้มครั้งเดียว</p></details>
+      </div>
+    </section>
+
+    <section id="glossary">
+      <div class="sec-head"><span class="tag">คำศัพท์</span><h2>ศัพท์</h2></div>
+      <dl class="gl">
+        <dt>โซน <span class="en">Section / Seating area</span></dt><dd>กลุ่มที่นั่งที่ไม่มีทางเดินคั่น การ์ด 1 ใบต้องวางให้จบในโซนเดียว</dd>
+        <dt>ทางเดิน <span class="en">Aisle</span></dt><dd>แถบว่างระหว่างโซน นั่งไม่ได้ และทำให้สองฝั่งไม่ติดกัน</dd>
+        <dt>ติดกัน <span class="en">Connected</span></dt><dd>หน้า หลัง ซ้าย ขวา ในโซนเดียวกัน ไม่รวมแนวทแยง</dd>
+        <dt>เด็กที่ถูกล้อม <span class="en">Protected child</span></dt><dd>เด็กที่ทุกที่นั่งติดกันมีผู้ใหญ่นั่งครบ</dd>
+        <dt>คูปอง <span class="en">Voucher</span></dt><dd>จ่ายเพื่อข้ามการ์ด เหลือท้ายเกม 2 ใบแลก 1 แต้ม</dd>
+        <dt>ตกเครื่อง <span class="en">Overbooked</span></dt><dd>ผู้โดยสารที่ถูกคนใหม่นั่งทับที่ −2 แต้มต่อคน</dd>
+        <dt>หน้าแถว <span class="en">Rightmost card / Gate</span></dt><dd>การ์ดใบไกลจากกองจั่วที่สุด หยิบฟรี</dd>
+        <dt>สัญลักษณ์ <span class="en">Suit</span></dt><dd>ไอคอนมุมการ์ด ใช้เฉพาะตอนเล่นกติกาเสริม</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>คู่มือฉบับนี้เรียบเรียงเป็นภาษาไทยจาก<b>คู่มือทางการภาษาอังกฤษของ Randomskill Games และของ Jumbo</b> เพราะหาคู่มือไทยของ Meanbook / Board Game Academy เป็นไฟล์ไม่ได้ จุดที่สองฉบับต่างกันเขียนกำกับไว้แล้ว ศัพท์และชื่อการ์ดภาษาไทยแปลเอง ภาพประกอบทั้งหมดวาดใหม่เพื่ออธิบายกติกา ไม่ใช่ภาพจากเกมจริง ถ้าตรงไหนต่างจากคู่มือในกล่องของคุณ ให้ยึดคู่มือในกล่อง</p>
+    <ul>
+      <li><a href="https://randomskill.games/overbooked/" target="_blank" rel="noopener">Overbooked Operator's Manual · Randomskill Games (ทางการ)</a></li>
+      <li><a href="https://cs.uwaterloo.ca/~dtompkin/archive/dtlib/base/Overbooked.pdf" target="_blank" rel="noopener">Overbooked Rules · Jumbo (ทางการ สำเนาในคลัง University of Waterloo)</a></li>
+      <li><a href="https://ultraboardgames.com/overbooked/game-rules.php" target="_blank" rel="noopener">UltraBoardGames · Overbooked Game Rules</a></li>
+      <li><a href="https://www.rulespal.com/overbooked/faq" target="_blank" rel="noopener">RulesPal · Overbooked FAQ (รวมคำตอบจาก BGG)</a></li>
+      <li><a href="https://www.bearboardbgs.com/product/282/" target="_blank" rel="noopener">BEARBoard · ข้อมูลกล่องฉบับไทย</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+/* ---------- ตัวคิดแต้มเครื่องบิน ---------- */
+/* แถวละ 1 ข้อความ เว้นวรรค = ทางเดิน · R คู่รัก W เด็ก B น้ำเงิน Y เหลือง G เขียว . ว่าง */
+const LAYOUT={3:[3,4,3],4:[4,4]};
+function parse(rows){return rows.map(r=>r.replace(/ /g,'').split(''));}
+function analyse(g,secs){
+  const H=g.length,W=g[0].length,sec=[];secs.forEach((n,i)=>{for(let k=0;k<n;k++)sec.push(i);});
+  const first=c=>c===0||sec[c-1]!==sec[c],last=c=>c===W-1||sec[c+1]!==sec[c];
+  const near=(r,c)=>[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(p=>p[0]>=0&&p[0]<H&&p[1]>=0&&p[1]<W&&sec[p[1]]===sec[c]);
+  const seen=g.map(r=>r.map(()=>false)),groups=[];
+  for(let r=0;r<H;r++)for(let c=0;c<W;c++){
+    if(seen[r][c])continue;
+    const t=g[r][c],q=[[r,c]],cells=[];seen[r][c]=true;
+    while(q.length){const p=q.pop();cells.push(p);near(p[0],p[1]).forEach(n=>{if(!seen[n[0]][n[1]]&&g[n[0]][n[1]]===t){seen[n[0]][n[1]]=true;q.push(n);}});}
+    groups.push({t:t,n:cells.length,s:sec[c],cells:cells});
+  }
+  const big=t=>Math.max.apply(null,[0].concat(groups.filter(x=>x.t===t).map(x=>x.n)));
+  const kids=[],safe=[];
+  g.forEach((row,r)=>row.forEach((t,c)=>{if(t!=='W')return;const ok=near(r,c).every(n=>'RBYG'.includes(g[n[0]][n[1]]));kids.push([r,c]);if(ok)safe.push([r,c]);}));
+  const couples=groups.filter(x=>x.t==='R'&&x.n===2),count=t=>g.reduce((a,row)=>a+row.filter(x=>x===t).length,0);
+  const full=(r,c)=>g[r][c]!=='.',S=secs.map((_,i)=>i),isSafe=n=>safe.some(k=>k[0]===n[0]&&k[1]===n[1]);
+  const friends=groups.filter(x=>'BYG'.includes(x.t));
+  const corners=[g[0][0],g[0][W-1],g[H-1][0],g[H-1][W-1]];
+  const block=s=>{for(let r=0;r+2<H;r++)for(let c=0;c+2<W;c++){if(sec[c]!==s||sec[c+2]!==s)continue;let ok=true;for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(!full(r+i,c+j))ok=false;if(ok)return true;}return false;};
+  const ev={
+    babies:4*safe.filter(k=>k[0]>0&&k[0]<H-1&&!first(k[1])&&!last(k[1])).length,
+    buddy:5*S.filter(s=>['B','Y','G'].every(t=>friends.some(x=>x.t===t&&x.s===s&&x.n>=3))).length,
+    corner:!corners.includes('.')&&new Set(corners).size===4?6:0,
+    retreat:4*S.filter(s=>couples.filter(x=>x.s===s).length>=3).length,
+    exit:g[2].every(x=>x!=='.')?10:0,
+    family:3*couples.filter(x=>x.cells.some(p=>near(p[0],p[1]).some(isSafe))).length,
+    flight:4*g[0].filter((_,c)=>g.every(row=>row[c]!=='.')).length,
+    wild:0-2*(kids.length-safe.length),
+    sardines:3*S.filter(block).length,
+    lonely:0-3*groups.filter(x=>x.t==='R'&&x.n===1).length,
+    meteor:Math.floor(g.reduce((a,row)=>a+(row[0]!=='.'?1:0)+(row[W-1]!=='.'?1:0),0)/2),
+    missing:5*['B','Y','G'].filter(t=>count(t)<=3).length,
+    school:4*S.filter(s=>safe.filter(k=>sec[k[1]]===s).length>=3).length,
+    three:3*friends.filter(x=>x.n===3).length
+  };
+  return {couples:couples.length,kids:safe.length,B:big('B'),Y:big('Y'),G:big('G'),empty:count('.'),hole:big('.'),ev:ev,
+    badKids:kids.filter(k=>!isSafe(k)),badReds:groups.filter(x=>x.t==='R'&&x.n!==2).reduce((a,x)=>a.concat(x.cells),[])};
+}
+const DEMO=['RRB BBYY GGG','BWB BWYY GWG','BBR BBRY GGY','YBR .BRY YYY','YY. GG.Y RR.'];
+
+/* ---------- ภาพประกอบ ---------- */
+const PAX={R:['#d8433b','#fff','♥'],W:['#ffffff','#3a2b33','ด'],B:['#2f6fc4','#fff','น'],Y:['#f3c22f','#3a2b10','ล'],G:['#3b9152','#fff','ข']};
+const NAME={R:'แดง คู่รัก',W:'ขาว เด็ก',B:'น้ำเงิน',Y:'เหลือง',G:'เขียว'};
+const txt=(x,y,s,o)=>{o=o||{};return '<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||'middle')+'" font-size="'+(o.s||14)+'" class="'+(o.c||'s-fg')+'">'+s+'</text>';};
+function pax(x,y,s,t,op){const p=PAX[t],r=s*.38;return '<g'+(op?' opacity="'+op+'"':'')+'><circle cx="'+(x+s/2)+'" cy="'+(y+s/2)+'" r="'+r+'" fill="'+p[0]+'" stroke="#3a2b33" stroke-width="1.2"/><text x="'+(x+s/2)+'" y="'+(y+s/2+r*.4)+'" text-anchor="middle" font-size="'+(r*1.15)+'" font-weight="700" fill="'+p[1]+'">'+p[2]+'</text></g>';}
+function seat(x,y,s,t,mark){
+  const m={x:'s-stroke-bad',o:'s-stroke-acc',g:'st-good'}[mark];
+  return '<rect x="'+(x+1.5)+'" y="'+(y+1.5)+'" width="'+(s-3)+'" height="'+(s-3)+'" rx="'+(s*.2)+'" class="'+(m||'s-stroke-muted')+' s-surface" stroke-width="'+(m?3:1)+'"'+(mark==='x'?' stroke-dasharray="5 3"':'')+'/>'+(t&&t!=='.'?pax(x,y,s,t):'');
+}
+/* rows: ข้อความแบบเดียวกับ DEMO · marks: {"แถว,คอลัมน์":"x|o|g"} (คอลัมน์ไม่นับทางเดิน) */
+function plane(x,y,s,rows,marks,gap){
+  marks=marks||{};gap=gap||s*.8;let h='';
+  rows.forEach((row,r)=>{let cx=x,c=0;for(const ch of row){if(ch===' '){cx+=gap;continue;}h+=seat(cx,y+r*s,s,ch,marks[r+','+c]);cx+=s;c++;}});
+  return h;
+}
+function card(x,y,rows,o){
+  o=o||{};const s=o.s||22,w=o.w||92,h=o.h||92,pw=rows[0].length*s,ph=rows.length*s;
+  let g='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="9" class="cardbg" stroke-width="1.5"/>';
+  rows.forEach((row,r)=>[...row].forEach((t,c)=>{const px=x+(w-pw)/2+c*s,py=y+(h-ph)/2+r*s;g+='<rect x="'+(px+1)+'" y="'+(py+1)+'" width="'+(s-2)+'" height="'+(s-2)+'" rx="4" fill="none" stroke="#b58f97" stroke-width=".8"/>';if(t!=='.')g+=pax(px,py,s,t);}));
+  return g;
+}
+const vou=(x,y)=>'<g><rect x="'+(x-15)+'" y="'+(y-9)+'" width="30" height="18" rx="4" fill="#e6568c" stroke="#5b2434" stroke-width="1.2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">คูปอง</text></g>';
+const arrow=(x,y,w)=>'<path d="M'+x+' '+(y-5)+'h'+(w-14)+'v-8l14 13l-14 13v-8h-'+(w-14)+'z" class="s-acc"/>';
+const ok=(x,y,s)=>txt(x,y,s,{c:'s-good disp',s:15}), no=(x,y,s)=>txt(x,y,s,{c:'s-bad disp',s:15});
+const FIG={
+  hero(){
+    let h='<g fill="#fff" opacity=".16"><ellipse cx="50" cy="40" rx="42" ry="13"/><ellipse cx="80" cy="30" rx="28" ry="14"/><ellipse cx="292" cy="216" rx="46" ry="13"/><ellipse cx="262" cy="206" rx="26" ry="13"/></g>';
+    h+='<path d="M58 250V104Q58 14 170 8Q282 14 282 104V250Z" fill="#fff4ec"/><path d="M58 250V104Q58 14 170 8Q282 14 282 104V250" fill="none" stroke="#ffd45c" stroke-width="5"/><path d="M118 58Q170 30 222 58L214 72Q170 50 126 72Z" fill="#5b2434"/>';
+    h+='<path d="M0 214L56 150V196L0 236ZM340 214L284 150V196L340 236Z" fill="#ffd45c"/>';
+    const rows=['RR.BB','YWGB.','YYGGR','.BGWR'];
+    rows.forEach((row,r)=>[...row].forEach((t,c)=>{const x=74+c*34+(c>2?22:0),y=92+r*37;h+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="30" height="31" rx="7" fill="#f3b9b4" stroke="#b8606c" stroke-width="1.4"/>';if(t!=='.')h+=pax(x,y,34,t);}));
+    return [340,250,h+'<g transform="rotate(14 306 70)"><rect x="284" y="46" width="46" height="46" rx="7" fill="#ffd45c"/>'+pax(286,49,40,'Y')+'</g>'+'<path d="M276 100q14 2 22-6" stroke="#ffd45c" stroke-width="3" fill="none" stroke-dasharray="4 4"/>'];
+  },
+  planes(){
+    const a=Array(5).fill('... .... ...'),b=Array(5).fill('.... ....');
+    return [640,226,txt(170,20,'หน้า 1–3 คน',{c:'s-fg disp',s:16})+plane(18,34,26,a)+txt(57,186,'โซน 3 × 5',{s:13})+txt(169,186,'โซน 4 × 5',{s:13})+txt(281,186,'โซน 3 × 5',{s:13})+txt(170,214,'15 + 20 + 15 = 50 ที่นั่ง',{c:'s-acc disp',s:15})
+      +txt(495,20,'หน้า 4 คน',{c:'s-fg disp',s:16})+plane(381,34,26,b)+txt(433,186,'โซน 4 × 5',{s:13})+txt(558,186,'โซน 4 × 5',{s:13})+txt(495,214,'20 + 20 = 40 ที่นั่ง',{c:'s-acc disp',s:15})];
+  },
+  queue(){
+    const c=[['B.','.R'],['YY','.W'],['RR'],['GGB']],x=[120,232,344,456];
+    const deck=y=>'<rect x="16" y="'+(y+5)+'" width="80" height="92" rx="9" fill="#5b2434"/><rect x="11" y="'+y+'" width="80" height="92" rx="9" fill="#a4475a" stroke="#5b2434" stroke-width="1.5"/><text x="51" y="'+(y+51)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">กองจั่ว</text>';
+    const gate=y=>'<path d="M572 '+(y+92)+'v-74q0-18 18-18h20q18 0 18 18v74z" class="s-surface2 s-stroke-muted" stroke-width="1.5"/>'+txt(600,y+44,'ประตู',{s:13})+txt(600,y+62,'ขึ้นเครื่อง',{s:11,c:'s-muted'});
+    let h=deck(44)+gate(44);
+    c.forEach((p,i)=>{h+=card(x[i],44,p);h+=txt(x[i]+46,34,['ใบที่ 4','ใบที่ 3','ใบที่ 2','ใบที่ 1 (ฟรี)'][i],{s:13,c:i===1?'s-acc disp':'s-muted'});});
+    h+='<rect x="228" y="40" width="100" height="100" rx="12" fill="none" class="s-stroke-acc" stroke-width="3.5"/>'+vou(390,126)+vou(502,126);
+    h+=txt(320,166,'หยิบใบที่ 3 จ่าย 2 คูปอง ↓ แล้วเลื่อนแถว เติมใบใหม่',{c:'s-acc disp',s:15});
+    h+=deck(182)+gate(182)+card(x[0],182,['W.','.G'])+card(x[1],182,c[0])+card(x[2],182,c[2])+card(x[3],182,c[3])+vou(390,264)+vou(502,264);
+    h+=txt(166,292,'ใบใหม่',{s:13,c:'s-acc'})+txt(278,292,'เลื่อนมา 1 ช่อง',{s:13,c:'s-muted'})+txt(446,292,'คูปองอยู่บนการ์ดต่อไป',{s:13,c:'s-muted'});
+    return [640,302,h];
+  },
+  rotate(){
+    const y=36;return [640,166,card(24,y,['B.','B.','RW'])+txt(70,24,'การ์ดของคุณ',{s:14})+arrow(128,y+46,40)+card(182,y,['RBB','W..'])+ok(228,24,'✓ หมุน 90°')+card(296,y,['WR','.B','.B'])+ok(342,24,'✓ หมุน 180°')
+      +'<line x1="424" y1="20" x2="424" y2="150" class="s-stroke-muted" stroke-dasharray="4 5"/>'+card(466,y,['.B','.B','WR'])+no(512,24,'✗ กลับด้าน')+txt(598,78,'เหมือน',{s:13,c:'s-muted'})+txt(598,96,'ส่องกระจก',{s:13,c:'s-muted'})+txt(228,150,'วางได้',{s:13,c:'s-muted'})+txt(342,150,'วางได้',{s:13,c:'s-muted'})+txt(512,150,'วางไม่ได้',{s:13,c:'s-muted'})];
+  },
+  zone(){
+    const a=['... ....','.YY ....','..R ....'],b=['... ....','..Y Y...','... R...'];
+    return [640,190,card(12,48,['YY','.R'])+txt(58,36,'การ์ด',{s:14})+ok(238,24,'✓ อยู่ในโซนเดียว')+plane(130,40,28,a,{'1,1':'g','1,2':'g','2,2':'g'},24)+no(500,24,'✗ คร่อมทางเดิน')+plane(390,40,28,b,{'1,2':'x','1,3':'x','2,3':'x'},24)+txt(226,150,'ทางเดิน',{s:12,c:'s-muted'})+txt(486,150,'ทางเดิน',{s:12,c:'s-muted'})+txt(320,180,'ผู้โดยสารทั้งใบต้องอยู่ฝั่งเดียวกันของทางเดิน',{s:14,c:'s-muted'})];
+  },
+  pref(){
+    const lab=(x,y,s,w)=>{const col={W:['ต','#2f6fc4'],M:['ก','#8a6f77'],A:['ท','#c4622a']}[w];return '<rect x="'+(x+1.5)+'" y="'+(y+1.5)+'" width="'+(s-3)+'" height="'+(s-3)+'" rx="6" fill="'+col[1]+'"/><text x="'+(x+s/2)+'" y="'+(y+s/2+5)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">'+col[0]+'</text>';};
+    const g=(x,y,s,row)=>{let h='';for(let r=0;r<3;r++){let cx=x;for(const ch of row){if(ch===' '){cx+=22;continue;}h+=lab(cx,y+r*s,s,ch);cx+=s;}}return h;};
+    return [640,170,txt(171,20,'หน้า 1–3 คน',{c:'s-fg disp',s:15})+g(14,32,27,'WMA AMMA AMW')+txt(493,20,'หน้า 4 คน',{c:'s-fg disp',s:15})+g(374,32,27,'WMMA AMMW')
+      +lab(108,132,24,'W')+txt(140,149,'หน้าต่าง',{a:'start',s:14})+lab(258,132,24,'M')+txt(290,149,'กลาง',{a:'start',s:14})+lab(398,132,24,'A')+txt(430,149,'ติดทางเดิน',{a:'start',s:14})];
+  },
+  bump(){
+    const s=32,before=['BB.','.YG','...'],after=['BB.','.RG','.RW'];
+    return [640,190,txt(72,22,'ก่อนวาง',{s:14})+plane(24,38,s,before,{'1,1':'x'})+'<text x="142" y="94" class="s-muted" font-size="24" text-anchor="middle">+</text>'+card(164,40,['R.','RW'])+txt(210,22,'การ์ด',{s:14})+arrow(276,86,48)+txt(396,22,'หลังวาง',{s:14})+plane(348,38,s,after,{'1,1':'g','2,1':'g','2,2':'g'})
+      +'<rect x="490" y="38" width="130" height="96" rx="12" class="s-surface2 s-stroke-bad" stroke-width="2" stroke-dasharray="6 4"/>'+pax(533,50,44,'Y')+txt(555,122,'ช่องตกเครื่อง',{s:13})+no(555,160,'−2 แต้ม')+txt(396,160,'คนใหม่ได้นั่งครบ 3 คน',{s:13,c:'s-muted'})];
+  },
+  red(){
+    const s=32,y=34;return [640,176,plane(22,y,s,['RR','..'])+ok(54,134,'+5')+txt(54,156,'ติดกัน 2 คน',{s:13})+plane(122,y,s,['R.','R.'])+ok(154,134,'+5')+txt(154,156,'หน้า-หลังก็ได้',{s:13})+plane(222,y,s,['RRR','...'],{'0,0':'x','0,1':'x','0,2':'x'})+no(270,134,'0')+txt(270,156,'3 คน หมดโรแมนติก',{s:13})+plane(370,y,s,['R.','.R'],{'0,0':'x','1,1':'x'})+no(402,134,'0')+txt(402,156,'ทแยง ไม่ติดกัน',{s:13})+plane(472,y,s,['.R R.','.. ..'],{'0,1':'x','0,2':'x'},22)+no(547,134,'0')+txt(547,156,'มีทางเดินคั่น',{s:13})];
+  },
+  kid(){
+    const s=30,y=28;return [640,178,plane(14,y,s,['.B.','YWG','.R.'],{'1,1':'g'})+ok(59,144,'+3 ครบ 4 ด้าน')+txt(59,166,'กลางโซน',{s:13,c:'s-muted'})
+      +plane(144,y,s,['.B.','.WG','.R.'],{'1,1':'x','1,0':'x'})+no(189,144,'0 ขาดซ้าย')+txt(189,166,'ยังมีที่ว่าง',{s:13,c:'s-muted'})
+      +'<line x1="273" y1="24" x2="273" y2="122" class="s-stroke-muted" stroke-width="4"/>'+plane(277,y,s,['Y..','WG.','B..'],{'1,0':'g'})+ok(322,144,'+3 ครบ 3 ด้าน')+txt(322,166,'ริมโซน',{s:13,c:'s-muted'})
+      +'<path d="M408 24V122H500" fill="none" class="s-stroke-muted" stroke-width="4"/>'+plane(412,y,s,['...','G..','WY.'],{'2,0':'g'})+ok(457,144,'+3 ครบ 2 ด้าน')+txt(457,166,'มุมโซน',{s:13,c:'s-muted'})
+      +plane(526,y,s,['BY.','WWG','RB.'],{'1,0':'x','1,1':'x'})+no(571,144,'0 ทั้งคู่')+txt(571,166,'เด็กติดเด็ก',{s:13,c:'s-muted'})];
+  },
+  group(){
+    const s=28,rows=['BB.. YYB','.BB. .B.','B.B. ...','B... ...'],m={'0,0':'g','0,1':'g','1,1':'g','1,2':'g','2,2':'g'};
+    return [640,176,plane(20,28,s,rows,m,24)+'<rect x="270" y="26" width="350" height="116" rx="12" class="s-surface2"/>'+txt(286,52,'กลุ่มใหญ่สุดของน้ำเงิน = 5 คน (กรอบเขียว)',{a:'start',s:15,c:'s-fg disp'})+txt(286,78,'กลุ่ม 2 คนมุมล่างซ้ายแตะแค่แนวทแยง จึงไม่รวม',{a:'start',s:14})+txt(286,100,'น้ำเงินอีกฝั่งทางเดินไม่รวม',{a:'start',s:14})+txt(286,128,'ได้ 5 แต้ม · ใหญ่สุดในวงได้ 10 แต้ม',{a:'start',s:15,c:'s-acc disp'})];
+  },
+  demo(){return [640,232,plane(119,16,37,DEMO,{},16)];}
+};
+document.querySelectorAll('[data-fig]').forEach(el=>{const f=FIG[el.dataset.fig]();el.setAttribute('viewBox','0 0 '+f[0]+' '+f[1]);el.innerHTML=f[2];});
+const ICO={
+  swap:'<rect x="2" y="3" width="10" height="10" rx="2"/><rect x="13" y="13" width="9" height="9" rx="2"/><path d="M15 4q5 0 5 6m-3-2l3 3l3-3" fill="none" stroke="currentColor" stroke-width="2"/>',
+  aisle:'<rect x="2" y="3" width="6" height="5" rx="1"/><rect x="2" y="10" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="3" width="6" height="5" rx="1"/><rect x="16" y="10" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M8 12.5h8" stroke="currentColor" stroke-width="2"/>',
+  omit:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="8" width="8" height="8" rx="2"/><path d="M5.6 5.6l12.8 12.8" stroke="currentColor" stroke-width="2"/>',
+  star:'<path d="M12 2l3 6.6l7.2.8l-5.4 4.8l1.6 7.1L12 17.6l-6.4 3.7l1.6-7.1L1.800 9.400l7.200-.8z"/>'
+};
+document.querySelectorAll('[data-ico]').forEach(el=>{el.setAttribute('viewBox','0 0 24 24');el.innerHTML=ICO[el.dataset.ico];});
+
+/* ---------- ของใช้ร่วม ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const whole=v=>Math.max(0,Math.floor(Number(v)||0));
+const sign=n=>n<0?'−'+(0-n):String(n);
+
+/* ---------- สมุดคะแนน ---------- */
+const KEY='overbooked-pad-v1';
+const CATS=[['couples','คู่รัก (คู่)'],['kids','เด็กถูกล้อม (คน)'],['B','กลุ่มน้ำเงินใหญ่สุด (คน)'],['Y','กลุ่มเหลืองใหญ่สุด (คน)'],['G','กลุ่มเขียวใหญ่สุด (คน)'],['vou','คูปองเหลือ (ใบ)'],['empty','ที่นั่งว่าง (ที่)'],['over','คนตกเครื่อง (คน)'],['star','การ์ดดาว +1 (ใบ)'],['ev','แต้มเหตุการณ์ (แต้ม)']];
+const padN=$('pad-n'),tbl=$('pad'),MIN=Number(padN.min),MAX=Number(padN.max);
+let st=load(KEY);
+if(!st||!Array.isArray(st.names)||!st.v||typeof st.v!=='object')st={n:MIN,names:[],v:{}};
+st.n=Math.min(MAX,Math.max(MIN,Number(st.n)||MIN));
+const pname=p=>st.names[p]||'ผู้เล่น '+(p+1);
+const raw=(k,p)=>(st.v[k]||[])[p];
+const num=(k,p)=>k==='ev'?Math.round(Number(raw(k,p))||0):whole(raw(k,p));
+const top=k=>{let m=0;for(let p=0;p<st.n;p++)m=Math.max(m,num(k,p));return m;};
+function pts(k,p){
+  const n=num(k,p);
+  switch(k){
+    case 'couples':return [n*5,''];
+    case 'kids':return [n*3,''];
+    case 'B':case 'Y':case 'G':return n>0&&n===top(k)?[n*2,'×2']:[n,''];
+    case 'vou':return [Math.floor(n/2),''];
+    case 'empty':return [0-n,''];
+    case 'over':return n>0&&n===top(k)?[0-n*2-2,'มากสุด']:[0-n*2,''];
+    default:return [n,''];
+  }
+}
+function renderPad(){
+  padN.value=st.n;
+  let h='<thead><tr><th>ใส่จำนวนที่นับได้</th>';
+  for(let p=0;p<st.n;p++)h+='<th><input type="text" data-name="'+p+'" value="'+esc(pname(p))+'" aria-label="ชื่อผู้เล่น '+(p+1)+'"></th>';
+  h+='</tr></thead><tbody>';
+  CATS.forEach(c=>{
+    h+='<tr><td>'+esc(c[1])+'</td>';
+    for(let p=0;p<st.n;p++){const v=raw(c[0],p);h+='<td><input type="number" '+(c[0]==='ev'?'':'inputmode="numeric" min="0" ')+'data-k="'+c[0]+'" data-p="'+p+'" value="'+(v===undefined||v===null?'':esc(v))+'" aria-label="'+esc(c[1])+' ผู้เล่น '+(p+1)+'"><small class="pt" data-pt="'+c[0]+p+'"></small></td>';}
+    h+='</tr>';
+  });
+  h+='</tbody><tfoot><tr><td>รวม</td>';
+  for(let p=0;p<st.n;p++)h+='<td class="num" data-total="'+p+'"></td>';
+  tbl.innerHTML=h+'</tr></tfoot>';
+  totals();
+}
+function totals(){
+  const t=[];let used=false;
+  for(let p=0;p<st.n;p++){
+    let s=0;
+    CATS.forEach(c=>{const r=pts(c[0],p),v=raw(c[0],p),has=v!==undefined&&v!==null&&v!=='';if(has)used=true;s+=r[0];tbl.querySelector('[data-pt="'+c[0]+p+'"]').textContent=has?'= '+sign(r[0])+(r[1]?' ('+r[1]+')':''):'';});
+    t.push(s);
+  }
+  const best=Math.max.apply(null,t),win=[];
+  t.forEach((s,p)=>{const el=tbl.querySelector('[data-total="'+p+'"]');el.textContent=sign(s);const w=used&&s===best;el.classList.toggle('win',w);if(w)win.push(pname(p));});
+  $('pad-msg').textContent=!used?'':win.length>1?'เสมอกันที่ '+sign(best)+' แต้ม: '+win.join(' และ ')+' (ไม่มีกติกาตัดสินเสมอ ถือว่าชนะร่วม)':win[0]+' นำอยู่ที่ '+sign(best)+' แต้ม';
+}
+tbl.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset.name!==undefined){st.names[Number(el.dataset.name)]=el.value;renderWho();totals();}
+  else if(el.dataset.k){const k=el.dataset.k;st.v[k]=st.v[k]||[];st.v[k][Number(el.dataset.p)]=el.value;totals();}
+  store(KEY,st);
+});
+padN.addEventListener('change',()=>{st.n=Math.min(MAX,Math.max(MIN,Math.floor(Number(padN.value))||MIN));store(KEY,st);renderPad();renderWho();});
+$('pad-clear').addEventListener('click',()=>{st={n:st.n,names:st.names,v:{}};store(KEY,st);renderPad();});
+
+/* ---------- เครื่องคิดคะแนน ---------- */
+const CKEY='overbooked-plane-v1';
+const EVENTS=[['','ไม่ใช้'],['babies','เด็กน้อยน่ารัก (Adorable Babies)'],['family','ครอบครัวเที่ยวด้วยกัน (Family Vacation)'],['retreat','ทริปคู่รัก (Couples\' Retreat)'],['school','ปิดเทอม (School Holidays)'],['wild','เด็กป่วน (Kids Gone Wild)'],['lonely','คริสต์มาสเหงา ๆ (Lonely Christmas)'],['buddy','รวมแก๊ง (Buddy Time)'],['three','สามคนกำลังดี (Three\'s Company)'],['missing','เพื่อนหาย (Missing Friends)'],['corner','ที่นั่งมุม (Corner Seats)'],['exit','แถวทางออกฉุกเฉิน (Emergency Exit)'],['flight','เที่ยวบินเต็ม (Full Flight)'],['sardines','ปลากระป๋อง (Like Sardines)'],['meteor','วิวริมหน้าต่าง (Meteor Shower)'],['low','โลว์ซีซัน (Low Season Blues)']];
+const TOPS=[['B','น้ำเงินใหญ่สุด/เสมอ'],['Y','เหลืองใหญ่สุด/เสมอ'],['G','เขียวใหญ่สุด/เสมอ'],['over','ตกเครื่องมากสุด/เสมอ'],['low','ที่ว่างติดกันใหญ่สุด/เสมอ']];
+const blank=side=>Array.from({length:5},()=>Array(LAYOUT[side].reduce((a,b)=>a+b,0)).fill('.'));
+const fresh=side=>({side:side,g:blank(side),vou:0,over:0,star:0,top:{},ev:['','']});
+const good=c=>c&&LAYOUT[c.side]&&Array.isArray(c.g)&&c.g.length===5&&c.g.every(r=>Array.isArray(r)&&r.length===blank(c.side)[0].length&&r.every(t=>'.RWBYG'.includes(t)&&t.length===1))&&c.top&&Array.isArray(c.ev);
+let cs=load(CKEY),brush='R';
+if(!good(cs))cs=fresh(3);
+EVENTS.forEach(e=>['c-ev1','c-ev2'].forEach(id=>$(id).insertAdjacentHTML('beforeend','<option value="'+e[0]+'">'+esc(e[1])+'</option>')));
+$('c-paint').innerHTML=['R','W','B','Y','G','.'].map(t=>'<button type="button" data-t="'+t+'">'+(t==='.'?'ลบ / ว่าง':'<i class="pax '+t+'">'+PAX[t][2]+'</i>'+NAME[t])+'</button>').join('');
+$('c-top').innerHTML=TOPS.map(t=>'<label class="chk" data-w="'+t[0]+'"><input type="checkbox" data-top="'+t[0]+'">'+t[1]+'</label>').join('');
+function renderWho(){const v=$('c-who').value;$('c-who').innerHTML=Array.from({length:st.n},(_,p)=>'<option value="'+p+'">'+esc(pname(p))+'</option>').join('');if(v!==''&&Number(v)<st.n)$('c-who').value=v;}
+function buildPlane(){
+  const L=LAYOUT[cs.side],box=$('c-plane');
+  box.style.gridTemplateColumns=L.map(n=>'repeat('+n+',minmax(0,1fr))').join(' minmax(6px,.5fr) ');
+  let h='';
+  cs.g.forEach((row,r)=>{let c=0;L.forEach((n,i)=>{if(i)h+='<span class="gap" aria-hidden="true"></span>';for(let k=0;k<n;k++,c++)h+='<button type="button" class="st" data-r="'+r+'" data-c="'+c+'"></button>';});});
+  box.innerHTML=h;
+}
+function evPoints(k,a){return k==='low'?(cs.top.low?5:0):(a.ev[k]||0);}
+function renderCalc(){
+  const a=analyse(cs.g,LAYOUT[cs.side]),bad=new Set(a.badKids.concat(a.badReds).map(p=>p.join()));
+  $('c-side').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.v)===cs.side)));
+  $('c-paint').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===brush)));
+  $('c-plane').querySelectorAll('.st').forEach(b=>{
+    const r=Number(b.dataset.r),c=Number(b.dataset.c),t=cs.g[r][c],x=bad.has(r+','+c);
+    b.innerHTML=t==='.'?'':'<i class="pax '+t+'">'+PAX[t][2]+'</i>';b.classList.toggle('bad',x);
+    b.setAttribute('aria-label','แถว '+(r+1)+' ที่ '+(c+1)+' '+(t==='.'?'ว่าง':NAME[t])+(x?' ยังไม่ได้แต้ม':''));
+  });
+  [['vou','c-vou'],['over','c-over'],['star','c-star']].forEach(x=>{if(document.activeElement!==$(x[1]))$(x[1]).value=cs[x[0]];});
+  $('c-top').querySelectorAll('input').forEach(i=>{i.checked=!!cs.top[i.dataset.top];});
+  $('c-top').querySelector('[data-w="low"]').hidden=!cs.ev.includes('low');
+  $('c-ev1').value=cs.ev[0];$('c-ev2').value=cs.ev[1];
+  const g=(t,n)=>[NAME[t]+' กลุ่มใหญ่สุด '+a[t]+' คน',a[t]*(cs.top[t]?2:1),cs.top[t]?a[t]+' × 2':a[t]+' × 1'];
+  const rows=[['คู่รัก '+a.couples+' คู่',a.couples*5,a.couples+' × 5'],['เด็กถูกล้อม '+a.kids+' คน',a.kids*3,a.kids+' × 3'],g('B'),g('Y'),g('G'),
+    ['คูปอง '+cs.vou+' ใบ',Math.floor(cs.vou/2),'2 ใบ = 1'],['ที่นั่งว่าง '+a.empty+' ที่',0-a.empty,a.empty+' × −1'],
+    ['ตกเครื่อง '+cs.over+' คน',0-cs.over*2-(cs.top.over&&cs.over?2:0),cs.over+' × −2'+(cs.top.over&&cs.over?' แล้ว −2':'')]];
+  if(cs.star)rows.push(['การ์ดดาว '+cs.star+' ใบ',cs.star,cs.star+' × 1']);
+  cs.ev.forEach(k=>{if(k)rows.push(['เหตุการณ์: '+EVENTS.find(e=>e[0]===k)[1],evPoints(k,a),k==='low'?'ที่ว่างติดกันมากสุด '+a.hole+' ที่':'']);});
+  const sum=rows.reduce((s,r)=>s+r[1],0);
+  $('c-break').innerHTML='<tbody>'+rows.map(r=>'<tr><td>'+esc(r[0])+'<br><small class="pt">'+esc(r[2])+'</small></td><td class="num">'+sign(r[1])+'</td></tr>').join('')+'</tbody>';
+  $('c-total').textContent=sign(sum);
+  $('c-sub').textContent=bad.size?'ขอบประสีแดง '+bad.size+' ที่ คือเด็กหรือแดงที่ยังไม่ได้แต้ม':'';
+  store(CKEY,cs);
+}
+$('c-side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||Number(b.dataset.v)===cs.side)return;const n=fresh(Number(b.dataset.v));n.vou=cs.vou;n.over=cs.over;n.star=cs.star;n.ev=cs.ev;cs=n;$('c-msg').textContent='เปลี่ยนหน้ากระดานแล้ว ผังที่นั่งเริ่มใหม่';buildPlane();renderCalc();});
+$('c-paint').addEventListener('click',e=>{const b=e.target.closest('button');if(b){brush=b.dataset.t;renderCalc();}});
+$('c-plane').addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const r=Number(b.dataset.r),c=Number(b.dataset.c);cs.g[r][c]=cs.g[r][c]===brush?'.':brush;$('c-msg').textContent='';renderCalc();});
+[['vou','c-vou'],['over','c-over'],['star','c-star']].forEach(x=>$(x[1]).addEventListener('input',()=>{cs[x[0]]=whole($(x[1]).value);renderCalc();}));
+$('c-top').addEventListener('change',e=>{cs.top[e.target.dataset.top]=e.target.checked;renderCalc();});
+['c-ev1','c-ev2'].forEach((id,i)=>$(id).addEventListener('change',()=>{const v=$(id).value;if(v&&cs.ev[1-i]===v)cs.ev[1-i]='';cs.ev[i]=v;renderCalc();}));
+$('c-demo').addEventListener('click',()=>{cs=fresh(3);cs.g=parse(DEMO);cs.vou=3;cs.over=2;cs.top={Y:true,G:true};$('c-msg').textContent='เครื่องบินตัวอย่างจากหัวข้อนับแต้ม ต้องได้ 56 แต้ม';buildPlane();renderCalc();});
+$('c-clear').addEventListener('click',()=>{cs=fresh(cs.side);$('c-msg').textContent='';renderCalc();});
+$('c-send').addEventListener('click',()=>{
+  const p=Number($('c-who').value)||0,a=analyse(cs.g,LAYOUT[cs.side]);
+  const d={couples:a.couples,kids:a.kids,B:a.B,Y:a.Y,G:a.G,empty:a.empty,vou:cs.vou,over:cs.over,star:cs.star,ev:cs.ev.reduce((s,k)=>s+(k?evPoints(k,a):0),0)};
+  Object.keys(d).forEach(k=>{st.v[k]=st.v[k]||[];st.v[k][p]=String(d[k]);});
+  store(KEY,st);renderPad();
+  $('c-msg').textContent='ส่งเข้าช่องของ '+pname(p)+' แล้ว สมุดจะเทียบกลุ่มใหญ่สุดกับคนอื่นให้เอง';
+});
+renderPad();renderWho();buildPlane();renderCalc();
+})();
+</script>
+</body></html>
