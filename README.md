@@ -163,6 +163,8 @@ python tools/check_manual.py --all
   แต้มขั้นสูง (Advanced scoring) มีเฉพาะฉบับ Randomskill การ์ดโปรโมไทย 2 ใบ และจำนวนชิ้นในกล่องไทย ยังไม่ยืนยัน · ปุ่ม "ดูตัวอย่าง" ในเครื่องคิดคะแนนต้องได้ 56 แต้ม
 - **Mandala Stones:** กล่องเป็นฉบับไทย/อังกฤษของ BOX&BREW (Board&Dice · CMON) ชื่อ "ศิลามันดาลา" 2–4 คน 30 นาที ไม่มีภาคเสริม หาคู่มือไทย PDF ไม่ได้ อิงคู่มือ EN 2021 ชื่อลายหิน (ดอกไม้ / ก้นหอย) ตั้งเอง
   ลำดับช่องก้นหอย (จบที่ก้อน 34 / 42 / 51) นับเองจากภาพ 2 แหล่งที่ตรงกัน · แต้มการ์ดเป้าหมายบางใบยังไม่ยืนยัน (ภาพแหล่งเดียว) · ปุ่ม "ดูตัวอย่าง" ต้องได้ม่วง 13 + มันดาลา 2 = 15
+- **Telestrations:** กล่องเป็นฉบับอังกฤษของ The Op "The Original" 4–8 คน อายุ 12+ (รุ่นก่อนปี 2025 มีลูกเต๋าและนาฬิกาทราย) ชื่อไทย "วาดวาดทายทาย" มาจากฉบับแปลไทย
+  2nd Edition ปี 2025 พิมพ์ 10+ ไม่มีลูกเต๋าและนาฬิกาทราย · คำในตัวสุ่มคำไทยแต่งเอง ไม่ใช่คำจากการ์ด · คู่มือไม่ระบุวิธีตัดสินเสมอและคำใกล้เคียง
 
 ## รายชื่อคู่มือ
 
@@ -196,6 +198,7 @@ python tools/check_manual.py --all
 | `stool_pigeon.html` | Stool Pigeon |
 | `table_cooking.html` | Table Cooking |
 | `tacta.html` | Tacta |
+| `telestrations.html` | Telestrations (วาดวาดทายทาย) |
 | `terraforming_mars.html` | Terraforming Mars |
 | `the_resistance_avalon.html` | The Resistance: Avalon |
 | `ticket_to_ride_europe.html` | Ticket to Ride: Europe |

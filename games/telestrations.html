@@ -1,0 +1,671 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- web-icons: favicon + ไอคอนหน้าจอโฮม (มาตรฐานทุกหน้า) --><link rel="icon" href="../icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="theme-color" content="#5f3c1f"></head><body>
+<title>Telestrations ฉบับไทย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Chakra+Petch:wght@500;600&display=swap">
+<style>
+/* Layout: hero band (สีประจำเกม) + คอลัมน์อ่านพร้อมสารบัญด้านข้างแบบ sticky · เปลี่ยนเฉพาะค่าสีใน :root ให้เข้ากับกล่องเกม */
+:root{
+  --bg:#eef2f8;
+  --surface:#ffffff;
+  --surface-2:#dfe7f3;
+  --fg:#1d2433;
+  --muted:#5a6579;
+  --line:#c8d3e4;
+  --accent:#0b51a8;          /* น้ำเงินของกล่อง */
+  --accent-strong:#1766c9;
+  --accent-soft:#fff3b8;
+  --blue:#0b51a8;
+  --blue-soft:#dbe8fa;
+  --green:#3b7a3f;
+  --green-soft:#e0f0dc;
+  --band-1:#06316b;          /* hero ไล่สีจาก band-1 → band-2 */
+  --band-2:#0b57b5;
+  --band-fg:#f4f8ff;
+  --gold:#ffd91a;            /* เหลืองของชื่อเกม */
+  --good:#24793a;
+  --bad:#c3322b;
+  --font-display:"Mali","Leelawadee UI","Tahoma",sans-serif;
+  --font-body:"Sarabun","Leelawadee UI","Tahoma",sans-serif;
+  --font-tag:"Chakra Petch","Sarabun","Tahoma",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141c;--surface:#19202c;--surface-2:#25303f;--fg:#e8edf6;--muted:#a5b1c4;--line:#344154;
+    --accent:#ffdf4a;--accent-strong:#f5cf2b;--accent-soft:#3a3310;--blue:#8fbcf5;--blue-soft:#162a45;
+    --green:#93cc9c;--green-soft:#1b2e20;--band-1:#041d42;--band-2:#0a3d82;--band-fg:#f4f8ff;--gold:#ffd91a;
+    --good:#74d08c;--bad:#ff7d72;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141c;--surface:#19202c;--surface-2:#25303f;--fg:#e8edf6;--muted:#a5b1c4;--line:#344154;
+    --accent:#ffdf4a;--accent-strong:#f5cf2b;--accent-soft:#3a3310;--blue:#8fbcf5;--blue-soft:#162a45;
+    --green:#93cc9c;--green-soft:#1b2e20;--band-1:#041d42;--band-2:#0a3d82;--band-fg:#f4f8ff;--gold:#ffd91a;
+    --good:#74d08c;--bad:#ff7d72;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+a{color:var(--accent)}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.3;text-wrap:balance;margin:0}
+h2{font-size:1.8rem}
+h3{font-size:1.2rem}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{background:linear-gradient(175deg,var(--band-1) 0%,var(--band-2) 100%);color:var(--band-fg);overflow:hidden}
+.hero .wrap{padding-block:40px 36px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.eyebrow{font-family:var(--font-tag);font-size:.82rem;letter-spacing:.08em;opacity:.85}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.4rem);margin-top:6px}
+.hero h1 span{display:block;font-size:.46em;color:var(--gold);margin-top:4px;font-weight:500}
+.hero .lede{margin-top:14px;font-size:1.06rem;max-width:34em;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 14px;min-width:0}
+.fact b{display:block;font-family:var(--font-tag);font-size:1.3rem;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.fact small{font-size:.84rem;opacity:.85}
+.hero-art svg{width:100%;height:auto;display:block}
+.exp-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.xb{font-family:var(--font-tag);font-size:.76rem;font-weight:600;border-radius:999px;padding:2px 10px;color:#fff;text-decoration:none}
+
+/* layout */
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;padding-block:36px 64px}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;font-size:.92rem;max-height:calc(100vh - 32px);overflow:auto}
+.toc p{font-family:var(--font-tag);color:var(--muted);font-size:.78rem;letter-spacing:.08em;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.toc a{display:flex;gap:8px;align-items:center;padding:3px 10px;border-radius:8px;color:var(--fg);text-decoration:none}
+.toc a:hover,.toc a:focus-visible{background:var(--surface-2)}
+.toc a i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c,var(--muted))}
+.toc .sep{font-family:var(--font-tag);font-size:.72rem;color:var(--muted);letter-spacing:.08em;padding:10px 10px 2px}
+main{min-width:0;display:grid;gap:60px}
+section{display:grid;gap:16px;min-width:0;scroll-margin-top:16px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-head .tag{font-family:var(--font-tag);font-size:.78rem;color:var(--accent);letter-spacing:.08em}
+.prose{max-width:46em;display:grid;gap:12px}
+p.prose{display:block} /* <p> ที่มีตัวหนาข้างใน ห้ามเป็น grid ไม่งั้นข้อความแตกบรรทัด */
+.prose ul,.prose ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.en{font-family:var(--font-body);font-size:.85em;color:var(--muted);font-style:normal}
+
+.callout{background:var(--accent-soft);border-radius:14px;padding:16px 18px;max-width:48em}
+.callout.blue{background:var(--blue-soft)}
+.callout.green{background:var(--green-soft)}
+.callout h3{font-size:1.12rem;margin-bottom:6px}
+.callout ul,.callout ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.note{font-size:.9rem;color:var(--muted);max-width:48em}
+.unverified{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--bad);color:#fff;vertical-align:2px}
+.house{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--blue);color:#fff;vertical-align:2px}
+
+/* score formula chips */
+.formula{display:flex;flex-wrap:wrap;gap:10px;max-width:52em}
+.fm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px;min-width:0;flex:1 1 200px}
+.fm small{font-family:var(--font-tag);font-size:.74rem;letter-spacing:.06em;color:var(--muted)}
+.fm b{font-family:var(--font-tag);font-weight:600;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.fm.zero b{color:var(--bad)}
+.fm.end{background:var(--surface-2)}
+
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;margin:0}
+.figure figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.figure .scroll{overflow-x:auto}
+.figure svg{display:block;width:100%;height:auto}
+.figure svg.wide{min-width:560px}
+
+/* svg tokens: ใช้ class เหล่านี้ใน SVG เพื่อให้สีเปลี่ยนตามโหมดมืด */
+.s-fg{fill:var(--fg)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent-strong)} .s-good{fill:var(--good)} .s-bad{fill:var(--bad)} .s-blue{fill:var(--blue)}
+.s-surface{fill:var(--surface)} .s-surface2{fill:var(--surface-2)}
+.s-stroke-fg{stroke:var(--fg)} .s-stroke-muted{stroke:var(--muted)} .s-stroke-acc{stroke:var(--accent-strong)} .s-stroke-bad{stroke:var(--bad)}
+svg text{font-family:var(--font-body)}
+svg .disp{font-family:var(--font-display);font-weight:600}
+svg .tagf{font-family:var(--font-tag);font-weight:600}
+
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.type{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
+.type h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.08rem}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;counter-reset:s;max-width:52em}
+/* child combinators only: lists nested inside a step stay normal bullet lists */
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;position:relative;padding-bottom:20px}
+.steps>li::before{content:counter(s);font-family:var(--font-tag);font-weight:600;font-size:1.05rem;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--band-1);color:var(--gold);z-index:1}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.steps h3{font-size:1.12rem;margin-top:8px}
+.steps .body{display:grid;gap:6px;min-width:0}
+.steps .body ul{margin:0;padding-left:1.2em;display:grid;gap:4px;list-style:disc}
+.steps .body li{display:list-item;padding:0}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-tag);font-weight:600;background:var(--surface-2);font-size:.88rem;letter-spacing:.02em}
+tr:last-child td{border-bottom:0}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--font-tag);font-weight:600;text-align:center}
+tr.grp td{background:var(--surface-2);font-family:var(--font-display);font-size:1.02rem;padding-block:6px}
+td .zero{color:var(--bad);font-weight:600}
+
+.xhead{border-radius:16px;padding:18px;display:grid;gap:8px;color:#fff;background:var(--c)}
+.xhead h2{color:#fff}
+.xhead p{opacity:.95;max-width:46em}
+.xhead .tag{font-family:var(--font-tag);font-size:.78rem;letter-spacing:.08em;opacity:.9}
+.xmeta{display:flex;flex-wrap:wrap;gap:6px}
+.xmeta span{background:rgba(255,255,255,.16);border-radius:999px;padding:0 10px;font-family:var(--font-tag);font-size:.78rem}
+
+/* tools */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:inherit;font-family:var(--font-tag);font-weight:600;font-size:.9rem;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--band-1);border-color:var(--band-1);color:var(--gold)}
+.field-l{font-family:var(--font-tag);font-size:.78rem;color:var(--muted);letter-spacing:.05em;display:block;margin-bottom:4px}
+.inrow{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.inrow input[type=number]{font:inherit;font-family:var(--font-tag);font-weight:600;width:84px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;text-align:center;font-variant-numeric:tabular-nums}
+.chk{display:flex;align-items:center;gap:8px;font-size:.95rem;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--accent-strong)}
+.result{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--accent-soft);border-radius:12px;padding:12px 16px}
+.result b{font-family:var(--font-tag);font-size:2.4rem;font-weight:600;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums;grid-row:span 2}
+.result span{font-family:var(--font-tag);font-size:.95rem}
+.result small{color:var(--muted);font-size:.86rem}
+.pad input{font:inherit;width:100%;min-width:64px;height:38px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:0 8px}
+.pad input[type=number]{font-family:var(--font-tag);font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.pad td,.pad th{padding:6px 8px}
+.pad tfoot td{font-family:var(--font-tag);font-weight:600;font-size:1.1rem;background:var(--surface-2)}
+.pad .win{color:var(--good)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-width:52em}
+details summary{cursor:pointer;font-family:var(--font-display);font-size:1.05rem;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.faq{display:grid;gap:8px}
+.verdict{font-family:var(--font-tag);font-weight:600;color:var(--good)}
+dl.gl{display:grid;grid-template-columns:minmax(130px,max-content) minmax(0,1fr);gap:8px 18px;margin:0;max-width:52em}
+dl.gl dt{font-family:var(--font-display);font-weight:600}
+dl.gl dd{margin:0}
+
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted);font-size:.9rem}
+footer ul{margin:6px 0 0;padding-left:1.2em}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  .toc{position:static;max-height:none}
+  .toc ol{display:flex;flex-wrap:wrap;gap:6px}
+  .toc .sep{display:none}
+  .toc a{background:var(--surface-2);font-size:.84rem;padding:2px 10px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-art{max-width:400px}
+  dl.gl{grid-template-columns:minmax(0,1fr)}
+  dl.gl dd{margin-bottom:6px}
+}
+
+/* เฉพาะเล่มนี้ */
+table.mini{min-width:0}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.names input,.tool select{font:inherit;width:100%;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);padding:0 10px}
+.tool .btn:disabled{opacity:.45;cursor:default}
+.step{border-left:6px solid var(--muted);border-radius:12px;background:var(--surface-2);padding:12px 16px;display:grid;gap:4px;min-height:148px;align-content:start}
+.step b{font:600 1.35rem/1.3 var(--font-display)}.step small{color:var(--muted);font-family:var(--font-tag)}
+.step.s{border-color:#1766c9}.step.g{border-color:#ffd91a}.step.p{border-color:var(--bad)}.step.r{border-color:var(--good)}
+.timer{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.timer>b{font:600 2.8rem/1 var(--font-tag);font-variant-numeric:tabular-nums;min-width:2.2ch;text-align:center;color:var(--accent)}.timer>b.low{color:var(--bad)}
+.wcard{margin:0;padding:14px 18px 14px 40px;border-radius:12px;background:#ffd91a;color:#1d2433;max-width:320px;font-size:1.05rem}
+.wcard:empty{display:none}
+.rows{display:grid;gap:10px}
+.row{display:grid;gap:6px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+#pad{min-width:0}.pad input{min-width:48px;padding:0 4px}
+@media (max-width:480px){.tool{padding:14px 12px}.pad td,.pad th{padding:5px 4px}}
+</style>
+<!-- shelf-home: ปุ่มกลับชั้นคู่มือ (มาตรฐานทุกเล่ม) -->
+<a class="shelf-home" href="../index.html" aria-label="กลับไปชั้นคู่มือบอร์ดเกม"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="5" height="10" rx="1"/><rect x="9.5" y="9" width="5" height="7" rx="1"/><rect x="16" y="4" width="5" height="12" rx="1" transform="rotate(8 18.5 10)"/><rect x="1" y="17" width="22" height="3" rx="1"/></svg><span>ชั้นคู่มือ</span></a>
+<style>.shelf-home{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:#5f3c1f;color:#f6ecd9;font:600 14px/1 "Chakra Petch","Sarabun","Leelawadee UI","Tahoma",sans-serif;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:transform .15s ease,background .15s ease}.shelf-home svg{width:20px;height:20px;fill:currentColor;flex:none}.shelf-home:hover{background:#7a4f2c;transform:translateY(-2px)}.shelf-home:focus-visible{outline:3px solid #f0c869;outline-offset:3px}body{padding-bottom:72px}@media (prefers-reduced-motion:reduce){.shelf-home{transition:none}.shelf-home:hover{transform:none}}</style>
+<!-- to-top: ปุ่มกลับบนสุด (มาตรฐานทุกเล่ม ลอยเหนือปุ่มชั้นคู่มือ) -->
+<a class="to-top is-hidden" href="#" aria-label="กลับไปบนสุด" title="กลับไปบนสุด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 4.5 12h5v7.5h5V12h5z"/></svg></a>
+<style>.to-top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:50;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#5f3c1f;color:#f6ecd9;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:opacity .2s ease,visibility .2s ease,transform .15s ease,background .15s ease}.to-top svg{width:22px;height:22px;fill:currentColor}.to-top:hover{background:#7a4f2c;transform:translateY(-2px)}.to-top:focus-visible{outline:3px solid #f0c869;outline-offset:3px}.to-top.is-hidden{opacity:0;visibility:hidden;pointer-events:none}@media (prefers-reduced-motion:reduce){.to-top{transition:none}.to-top:hover{transform:none}}</style>
+<script>(function(){var b=document.querySelector(".to-top");if(!b)return;var r=matchMedia("(prefers-reduced-motion: reduce)");function u(){b.classList.toggle("is-hidden",scrollY<400)}addEventListener("scroll",u,{passive:true});u();b.addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:r.matches?"auto":"smooth"})})})();</script>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">คู่มือภาษาไทย · เกมหลัก ไม่มีภาคเสริม · อิงคู่มือทางการ (USAopoly / The Op)</div>
+      <h1>Telestrations<span>วาดวาดทายทาย · เกมส่งต่อภาพวาดที่ความหมายเพี้ยนไปเรื่อย ๆ</span></h1>
+      <p class="lede">ทุกคนมีสมุดคนละเล่มและคำลับคนละคำ วาดคำนั้น ส่งสมุดไปทางซ้าย คนรับทายว่าเป็นภาพอะไร คนถัดไปวาดตามคำทาย สลับกันไปจนสมุดกลับถึงเจ้าของ แล้วเปิดเฉลยให้ทุกคนดู ทุกคนเล่นพร้อมกันตลอด ไม่ต้องวาดสวย คู่มือนี้เน้นจุดที่มือใหม่งงที่สุด คือวงจำนวนคู่กับคี่เริ่มไม่เหมือนกัน</p>
+      <div class="facts">
+        <div class="fact"><b>4–8</b><small>ผู้เล่น</small></div>
+        <div class="fact"><b>30</b><small>นาที</small></div>
+        <div class="fact"><b>12+</b><small>อายุ (ตามกล่อง)</small></div>
+        <div class="fact"><b>8</b><small>สมุดวาดลบได้</small></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 340 250" style="overflow:visible"><path d="M14 60l22-26 10 34 24-46 16 44 26-52 18 50 30-46 18 44 28-50 18 48 30-36 14 30 24-20 20 60-14 90-26-24-14 40-28-34-20 42-26-40-22 44-30-42-20 38-28-40-20 36-28-34-22 26-20-40z" fill="#ffd91a" opacity=".95"/><g transform="rotate(-8 72.0 120.0)"><rect x="24" y="62" width="96" height="116" rx="5" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M30.0 69v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M42.0 69v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M54.0 69v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M66.0 69v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M78.0 69v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M90.0 69v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M102.0 69v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M114.0 69v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="30" y="74" width="42" height="18" rx="9" fill="#0b51a8"/><text x="51" y="87.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">วาด</text><text x="108" y="170" text-anchor="middle" font-size="16" font-weight="700" fill="#7b8598">1</text><g transform="translate(72.0 128.0) scale(1)" fill="none" stroke="#1d2433" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="20" r="17"/><circle cx="1" cy="-9" r="12"/><path d="M-9-21L11-22M-5-22L-6-34L7-35L7-22M-17 14L-31 3M17 13L31 2M-3-11h.1M5-11h.1M-3-4Q1-1 5-5M0 14v.1M0 24v.1"/></g></g><g transform="rotate(4 174.0 108.0)"><rect x="126" y="50" width="96" height="116" rx="5" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M132.0 57v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M144.0 57v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M156.0 57v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M168.0 57v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M180.0 57v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M192.0 57v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M204.0 57v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M216.0 57v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="132" y="62" width="42" height="18" rx="9" fill="#ffd91a"/><text x="153" y="75.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1d2433">ทาย</text><text x="210" y="158" text-anchor="middle" font-size="16" font-weight="700" fill="#7b8598">2</text><text x="174.0" y="106.0" text-anchor="middle" font-size="20" fill="#1d2433" class="disp">ลูกชิ้น</text><text x="174.0" y="136.0" text-anchor="middle" font-size="20" fill="#1d2433" class="disp">ปิ้ง</text></g><g transform="rotate(9 274.0 130.0)"><rect x="226" y="72" width="96" height="116" rx="5" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M232.0 79v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M244.0 79v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M256.0 79v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M268.0 79v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M280.0 79v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M292.0 79v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M304.0 79v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M316.0 79v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="232" y="84" width="42" height="18" rx="9" fill="#0b51a8"/><text x="253" y="97.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">วาด</text><text x="310" y="180" text-anchor="middle" font-size="16" font-weight="700" fill="#7b8598">3</text><g transform="translate(274.0 138.0) scale(1)" fill="none" stroke="#1d2433" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-20" r="10"/><circle cx="0" cy="0" r="10"/><circle cx="0" cy="20" r="10"/><path d="M0-40V-30M0 30V42M18-26q5-6 0-12M22-8q5-6 0-12"/></g></g><g transform="rotate(38 200 205)"><rect x="140" y="196" width="104" height="17" rx="5" fill="#fff" stroke="#1d2433" stroke-width="2"/><rect x="118" y="196" width="30" height="17" rx="5" fill="#1d2433"/><path d="M244 199l16 5.500-16 5.500z" fill="#1d2433"/></g></svg></div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="สารบัญ">
+    <p>สารบัญ</p>
+    <ol>
+      <li><a href="#summary">สรุป 1 นาที</a></li>
+      <li><a href="#box">ในกล่องมีอะไร</a></li>
+      <li><a href="#setup">เตรียมเกม</a></li>
+      <li><a href="#word">เลือกคำลับ</a></li>
+      <li><a href="#parity">วงคู่หรือวงคี่</a></li>
+      <li><a href="#turn">หนึ่งรอบเล่น</a></li>
+      <li><a href="#hints">วาด ทาย ส่ง ให้ถูก</a></li>
+      <li><a href="#end">จบรอบ & นับแต้ม</a></li>
+      <li><a href="#twist">เล่นให้แปลกขึ้น</a></li>
+      <li class="sep">ใช้ตอนเล่น</li>
+      <li><a href="#tools">ตัวพาเล่น & คะแนน</a></li>
+      <li><a href="#faq">ข้อที่ชอบเถียงกัน</a></li>
+      <li><a href="#glossary">ศัพท์</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="summary">
+      <div class="sec-head"><span class="tag">เริ่มที่นี่</span><h2>สรุปทั้งเกมใน 1 นาที</h2></div>
+      <div class="callout">
+        <h3>หนึ่งรอบ ทุกคนทำพร้อมกัน</h3>
+        <ol>
+          <li><b>เขียนคำลับ</b> ทอยลูกเต๋า 1 ครั้ง ทุกคนใช้คำที่ตรงเลขบนการ์ดของตัวเอง</li>
+          <li><b>เช็กจำนวนคน</b> 4, 6, 8 คน วาดคำของตัวเองได้เลย ส่วน 5, 7 คน ส่งสมุดไปทางซ้ายก่อน 1 ครั้ง</li>
+          <li><b>วาด</b> 60 วินาที ห้ามมีตัวอักษรและตัวเลข เปิดหน้าถัดไปบังภาพแล้วส่งซ้าย</li>
+          <li><b>ทาย</b> พลิกดูภาพหน้าก่อน เขียนคำทาย แล้วส่งซ้าย ไม่จับเวลา</li>
+          <li><b>สลับวาดกับทาย</b> จนสมุดกลับถึงเจ้าของ หน้าสุดท้ายต้องเป็นคำทายเสมอ</li>
+          <li><b>เฉลย</b> ผลัดกันพลิกสมุดของตัวเองให้ทุกคนดูตั้งแต่หน้าแรก</li>
+        </ol>
+      </div>
+      <p class="prose">คู่มือบอกไว้ว่าถ้าสนุกก็ถือว่าชนะแล้ว จะไม่นับแต้มก็ได้ ถ้าอยากหาผู้ชนะ ให้เล่น 3 รอบแล้วเลือกนับแบบใดแบบหนึ่ง</p>
+      <div class="formula" aria-label="สูตรแต้ม">
+        <div class="fm"><small>แบบเป็นกันเอง</small><b>ภาพที่ชอบ 1 · คำทายที่ชอบ 1</b></div>
+        <div class="fm"><small>แบบแข่งขัน</small><b>ทายตรง: คนทาย 1 · คนวาด 1</b></div>
+        <div class="fm end"><small>ทั้งสองแบบ · คำทายสุดท้ายตรงคำลับ</small><b>เจ้าของสมุด 1</b></div>
+      </div>
+    </section>
+
+    <section id="box">
+      <div class="sec-head"><span class="tag">อุปกรณ์</span><h2>ในกล่องมีอะไร</h2></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ของในกล่อง</th><th class="num">จำนวน</th><th>ใช้ทำอะไร</th></tr></thead>
+          <tbody>
+            <tr><td><b>สมุดวาดลบได้</b><br><span class="en">Erasable Sketch Books</span></td><td class="num">8</td><td>คนละเล่ม สันห่วงคนละสี มีหน้าคำลับ ตารางคะแนน และหน้า 1–8 ที่มีแท็บเลข</td></tr>
+            <tr><td><b>ปากกาไวต์บอร์ด</b><br><span class="en">Dry-Erase Markers</span></td><td class="num">8</td><td>คนละด้าม</td></tr>
+            <tr><td><b>ผ้าเช็ด</b><br><span class="en">Clean-Up Cloths</span></td><td class="num">8</td><td>ลบสมุดหลังจบรอบ</td></tr>
+            <tr><td><b>การ์ดคำ</b><br><span class="en">"This Side" &amp; "That Side" Cards</span></td><td class="num">142</td><td>สองหน้า หน้าละ 6 ช่อง รวมกว่า 1,700 คำ เป็นภาษาอังกฤษ</td></tr>
+            <tr><td><b>นาฬิกาทราย 60 วินาที</b><br><span class="en">60 Second Timer</span></td><td class="num">1</td><td>จับเวลาตอนวาดเท่านั้น</td></tr>
+            <tr><td><b>ลูกเต๋า</b><br><span class="en">Die</span></td><td class="num">1</td><td>เลือกว่าใช้คำช่องไหน</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout blue"><h3>เปิดกล่องแล้วไม่มีลูกเต๋ากับนาฬิกาทราย?</h3>
+        <p>แปลว่าเป็นรุ่นปี 2025 <span class="en">2nd Edition</span> ซึ่งพิมพ์อายุ 10+ และมีการ์ด 130 ใบ รุ่นนั้นให้เลือกคำบนการ์ดเองและไม่จับเวลา นอกนั้นเล่นเหมือนกันทุกอย่าง คู่มือนี้อิงรุ่นที่กล่องพิมพ์ 12+</p></div>
+      <p class="note">ถ้ากล่องของคุณพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <section id="setup">
+      <div class="sec-head"><span class="tag">ก่อนเริ่ม</span><h2>เตรียมเกม <span class="en">Setup</span></h2></div>
+      <ol class="steps">
+        <li><div class="body"><h3>วางของกลางโต๊ะ <span class="en">Center of the group</span></h3><p>กล่องการ์ด นาฬิกาทราย ผ้าเช็ด และลูกเต๋า นั่งล้อมวงให้ส่งสมุดถึงกันได้</p></div></li>
+        <li><div class="body"><h3>ตกลงว่าใช้การ์ดหน้าไหน <span class="en">This Side / That Side</span></h3><p>ทั้งวงใช้หน้าเดียวกัน สองหน้าไม่ได้ยากง่ายต่างกัน</p></div></li>
+        <li><div class="body"><h3>แจกของคนละชุด <span class="en">Sketch book, marker &amp; card</span></h3><p>สมุด 1 เล่ม ปากกา 1 ด้าม การ์ด 1 ใบ</p></div></li>
+        <li><div class="body"><h3>เขียนชื่อหน้าสมุด <span class="en">Write your name</span></h3><p>แล้วจำสีสันห่วงของตัวเองไว้ จะได้รู้ว่าสมุดกลับมาถึงหรือยัง</p></div></li>
+      </ol>
+    </section>
+
+    <section id="word">
+      <div class="sec-head"><span class="tag">ขั้นที่ 1</span><h2>เลือกคำลับ <span class="en">Getting a word</span></h2></div>
+      <p class="prose">ให้ใครก็ได้ทอยลูกเต๋า 1 ครั้ง <b>ทุกคนใช้เลขเดียวกัน</b> ดูคำที่ตรงเลขนั้นบนการ์ดของตัวเอง แล้วแอบเขียนลงหน้าคำลับ <span class="en">Secret Word</span> ห้ามพูดหรือให้ใครเห็น</p>
+      <figure class="figure"><div class="scroll"><svg class="wide" viewBox="0 0 640 230" role="img" aria-label="ทอยได้ 3 ใช้คำที่ 3 เขียนลงหน้าคำลับ"><rect x="8" y="8" width="624" height="214" rx="14" class="s-surface2"/><rect x="42" y="82" width="62" height="62" rx="12" fill="#fff" stroke="#1d2433" stroke-width="2.500"/><circle cx="57" cy="97" r="5.500" fill="#1d2433"/><circle cx="73" cy="113" r="5.500" fill="#1d2433"/><circle cx="89" cy="129" r="5.500" fill="#1d2433"/><text x="73" y="172" text-anchor="middle" font-size="15" class="s-fg">ทอยได้ 3</text><path d="M122.0 113.0L164.0 113.0M155.5 107.8L164.0 113.0L155.5 118.2" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="182" y="26" width="150" height="178" rx="10" fill="#ffd91a" stroke="#1d2433" stroke-width="2"/><text x="257" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2433">THIS SIDE</text><text x="202" y="72" font-size="14" font-weight="700" fill="#1d2433">1</text><text x="222" y="72" font-size="14" fill="#1d2433">ร่มชูชีพ</text><text x="202" y="95" font-size="14" font-weight="700" fill="#1d2433">2</text><text x="222" y="95" font-size="14" fill="#1d2433">ปลาทอง</text><ellipse cx="252" cy="113" rx="66" ry="13" fill="#fff" stroke="#d8433b" stroke-width="2.500"/><text x="202" y="118" font-size="14" font-weight="700" fill="#1d2433">3</text><text x="222" y="118" font-size="14" fill="#1d2433">ตุ๊กตาหิมะ</text><text x="202" y="141" font-size="14" font-weight="700" fill="#1d2433">4</text><text x="222" y="141" font-size="14" fill="#1d2433">________</text><text x="202" y="164" font-size="14" font-weight="700" fill="#1d2433">5</text><text x="222" y="164" font-size="14" fill="#1d2433" text-decoration="underline">TV SHOW</text><text x="202" y="187" font-size="14" font-weight="700" fill="#1d2433">6</text><text x="222" y="187" font-size="14" fill="#1d2433">ห้องสมุด</text><path d="M346.0 113.0L388.0 113.0M379.5 107.8L388.0 113.0L379.5 118.2" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(0 485.0 116.0)"><rect x="410" y="36" width="150" height="160" rx="5" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M415.8 43v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M427.3 43v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M438.8 43v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M450.4 43v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M461.9 43v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M473.5 43v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M485.0 43v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M496.5 43v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M508.1 43v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M519.6 43v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M531.2 43v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M542.7 43v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M554.2 43v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="416" y="48" width="42" height="18" rx="9" fill="#d8433b"/><text x="437" y="61.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">คำลับ</text><text x="485.0" y="112.5" text-anchor="middle" font-size="22" fill="#1d2433" class="disp">ตุ๊กตา</text><text x="485.0" y="145.5" text-anchor="middle" font-size="22" fill="#1d2433" class="disp">หิมะ</text></g></svg></div><figcaption>ทุกคนใช้เลขเดียวกัน แต่ถือการ์ดคนละใบ คำลับจึงไม่เหมือนกัน (การ์ดในภาพสมมุติ ของจริงเป็นภาษาอังกฤษ)</figcaption></figure>
+      <div class="types">
+        <div class="type"><h3>ช่องว่าง <span class="en">Blank space</span></h3><p>คิดคำเองได้ตามใจ</p></div>
+        <div class="type"><h3>หมวดขีดเส้นใต้ <span class="en">Underlined category</span></h3><p>คิดคำเองในหมวดนั้น เช่น TV SHOW ก็เขียนชื่อรายการทีวีที่อยากให้วาด</p></div>
+        <div class="type"><h3>มีตัวการ์ตูนท้ายการ์ด <span class="en">Pick any word</span></h3><p>ไม่ต้องสนลูกเต๋า เลือกคำไหนบนการ์ดก็ได้</p></div>
+      </div>
+      <p class="note">เจอคำอังกฤษที่ไม่รู้จัก คู่มือไม่ได้บอกว่าต้องทำอย่างไร แนะนำให้ตกลงกันก่อนเริ่มว่าเปิดพจนานุกรมหรือเปลี่ยนการ์ดได้ หรือใช้ <a href="#t-words">ตัวสุ่มคำไทย</a> แทนการ์ดก็ได้</p>
+    </section>
+
+    <section id="parity">
+      <div class="sec-head"><span class="tag">ขั้นที่ 2 · จุดที่พลาดบ่อย</span><h2>วงคู่หรือวงคี่ <span class="en">How many are playing?</span></h2></div>
+      <p class="prose">ทุกคนเปิดหน้า 1 <span class="en">Sketch It page 1</span> แล้วนับจำนวนคนในวง</p>
+      <figure class="figure"><div class="scroll"><svg class="wide" viewBox="0 0 640 300" role="img" aria-label="จำนวนคู่วาดคำตัวเอง จำนวนคี่ส่งไปทางซ้ายก่อน"><rect x="8" y="8" width="304" height="284" rx="14" class="s-surface2"/><rect x="328" y="8" width="304" height="284" rx="14" class="s-surface2"/><text x="160" y="38" text-anchor="middle" font-size="18" class="s-acc disp">จำนวนคู่ 4, 6, 8</text><circle cx="160" cy="140" r="68" class="s-surface" stroke="#8a94a8" stroke-width="1.500"/><circle cx="160.0" cy="208.0" r="19" fill="#ffd91a" stroke="#1d2433" stroke-width="2"/><text x="160.0" y="214.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2433">ก</text><circle cx="92.0" cy="140.0" r="19" fill="#0b51a8" stroke="#1d2433" stroke-width="2"/><text x="92.0" y="146.0" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">ข</text><circle cx="160.0" cy="72.0" r="19" fill="#0b51a8" stroke="#1d2433" stroke-width="2"/><text x="160.0" y="78.0" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">ค</text><circle cx="228.0" cy="140.0" r="19" fill="#0b51a8" stroke="#1d2433" stroke-width="2"/><text x="228.0" y="146.0" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">ง</text><text x="160" y="258" text-anchor="middle" font-size="16" class="s-fg">ไม่ต้องส่ง</text><text x="160" y="280" text-anchor="middle" font-size="15" class="s-muted">วาดคำของตัวเองเลย</text><text x="480" y="38" text-anchor="middle" font-size="18" class="s-acc disp">จำนวนคี่ 5, 7</text><circle cx="480" cy="140" r="68" class="s-surface" stroke="#8a94a8" stroke-width="1.500"/><path d="M460.6 193.9L434.7 175.1M438.6 184.4L434.7 175.1L444.7 175.9" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M422.7 138.2L432.6 107.8M425.0 114.3L432.6 107.8L435.0 117.5" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M464.0 85.0L496.0 85.0M487.4 79.8L496.0 85.0L487.4 90.2" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M527.4 107.8L537.3 138.2M539.6 128.5L537.3 138.2L529.6 131.7" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M525.3 175.1L499.4 193.9M509.4 193.1L499.4 193.9L503.2 184.7" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="480.0" cy="208.0" r="19" fill="#ffd91a" stroke="#1d2433" stroke-width="2"/><text x="480.0" y="214.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2433">ก</text><circle cx="415.3" cy="161.0" r="19" fill="#0b51a8" stroke="#1d2433" stroke-width="2"/><text x="415.3" y="167.0" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">ข</text><circle cx="440.0" cy="85.0" r="19" fill="#0b51a8" stroke="#1d2433" stroke-width="2"/><text x="440.0" y="91.0" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">ค</text><circle cx="520.0" cy="85.0" r="19" fill="#0b51a8" stroke="#1d2433" stroke-width="2"/><text x="520.0" y="91.0" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">ง</text><circle cx="544.7" cy="161.0" r="19" fill="#0b51a8" stroke="#1d2433" stroke-width="2"/><text x="544.7" y="167.0" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">จ</text><text x="480" y="258" text-anchor="middle" font-size="16" class="s-fg">ส่งซ้าย 1 ครั้งก่อน</text><text x="480" y="280" text-anchor="middle" font-size="15" class="s-muted">แล้ววาดคำของเพื่อน</text></svg></div><figcaption>โต๊ะมองจากด้านบน ทุกคนหันหน้าเข้าหาโต๊ะ ส่งไปทางซ้ายจึงวนตามเข็มนาฬิกา</figcaption></figure>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th class="num">ผู้เล่น</th><th>ก่อนวาดหน้า 1</th><th>ใครวาดคำลับของคุณ</th><th class="num">ใช้ถึงหน้า</th><th class="num">แต่ละคนวาด / ทาย</th></tr></thead>
+          <tbody>
+            <tr><td class="num">4</td><td>ไม่ต้องส่ง</td><td>ตัวคุณเอง</td><td class="num">4</td><td class="num">2 / 2</td></tr>
+            <tr><td class="num">5</td><td><b>ส่งซ้าย 1 ครั้ง</b></td><td>คนทางซ้ายของคุณ</td><td class="num">4</td><td class="num">2 / 2</td></tr>
+            <tr><td class="num">6</td><td>ไม่ต้องส่ง</td><td>ตัวคุณเอง</td><td class="num">6</td><td class="num">3 / 3</td></tr>
+            <tr><td class="num">7</td><td><b>ส่งซ้าย 1 ครั้ง</b></td><td>คนทางซ้ายของคุณ</td><td class="num">6</td><td class="num">3 / 3</td></tr>
+            <tr><td class="num">8</td><td>ไม่ต้องส่ง</td><td>ตัวคุณเอง</td><td class="num">8</td><td class="num">4 / 4</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose"><b>ทำไมต้องต่างกัน:</b> หน้าสุดท้ายของทุกเล่มต้องเป็นคำทาย ไม่ใช่ภาพ วงคี่จึงข้ามเจ้าของสมุดไป 1 คน ให้จำนวนหน้าลงตัวเป็นเลขคู่ ถ้าสมุดกลับมาถึงคุณแล้วหน้าล่าสุดเป็นภาพ แปลว่าลืมขั้นนี้</p>
+    </section>
+
+    <section id="turn">
+      <div class="sec-head"><span class="tag">หัวใจของเกม</span><h2>หนึ่งรอบเล่น</h2></div>
+      <figure class="figure"><div class="scroll"><svg class="wide" viewBox="0 0 760 382" role="img" aria-label="สมุดของ ก คำลับตุ๊กตาหิมะ จบที่ไฟจราจร"><rect x="8" y="8" width="744" height="366" rx="14" class="s-surface2"/><g transform="rotate(0 94.0 91.0)"><rect x="36" y="32" width="116" height="118" rx="5" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M41.8 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M53.4 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M65.0 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M76.6 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M88.2 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M99.8 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M111.4 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M123.0 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M134.6 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M146.2 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="42" y="44" width="42" height="18" rx="9" fill="#d8433b"/><text x="63" y="57.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">คำลับ</text><text x="94.0" y="89.0" text-anchor="middle" font-size="20" fill="#1d2433" class="disp">ตุ๊กตา</text><text x="94.0" y="119.0" text-anchor="middle" font-size="20" fill="#1d2433" class="disp">หิมะ</text></g><text x="94" y="174" text-anchor="middle" font-size="15" class="s-fg disp">ก เขียนคำลับ</text><path d="M162.0 92.0L210.0 92.0M201.5 86.8L210.0 92.0L201.5 97.2" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(0 278.0 91.0)"><rect x="220" y="32" width="116" height="118" rx="5" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M225.8 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M237.4 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M249.0 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M260.6 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M272.2 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M283.8 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M295.4 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M307.0 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M318.6 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M330.2 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="226" y="44" width="42" height="18" rx="9" fill="#0b51a8"/><text x="247" y="57.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">วาด</text><text x="324" y="142" text-anchor="middle" font-size="16" font-weight="700" fill="#7b8598">1</text><g transform="translate(278.0 99.0) scale(1)" fill="none" stroke="#1d2433" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="20" r="17"/><circle cx="1" cy="-9" r="12"/><path d="M-9-21L11-22M-5-22L-6-34L7-35L7-22M-17 14L-31 3M17 13L31 2M-3-11h.1M5-11h.1M-3-4Q1-1 5-5M0 14v.1M0 24v.1"/></g></g><text x="278" y="174" text-anchor="middle" font-size="15" class="s-fg disp">ก วาด</text><path d="M346.0 92.0L394.0 92.0M385.5 86.8L394.0 92.0L385.5 97.2" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(0 462.0 91.0)"><rect x="404" y="32" width="116" height="118" rx="5" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M409.8 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M421.4 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M433.0 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M444.6 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M456.2 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M467.8 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M479.4 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M491.0 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M502.6 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M514.2 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="410" y="44" width="42" height="18" rx="9" fill="#ffd91a"/><text x="431" y="57.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1d2433">ทาย</text><text x="508" y="142" text-anchor="middle" font-size="16" font-weight="700" fill="#7b8598">2</text><text x="462.0" y="89.0" text-anchor="middle" font-size="20" fill="#1d2433" class="disp">ตุ๊กตา</text><text x="462.0" y="119.0" text-anchor="middle" font-size="20" fill="#1d2433" class="disp">หิมะ</text></g><text x="462" y="174" text-anchor="middle" font-size="15" class="s-fg disp">ข ทาย</text><path d="M530.0 92.0L578.0 92.0M569.5 86.8L578.0 92.0L569.5 97.2" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(0 646.0 91.0)"><rect x="588" y="32" width="116" height="118" rx="5" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M593.8 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M605.4 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M617.0 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M628.6 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M640.2 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M651.8 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M663.4 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M675.0 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M686.6 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M698.2 39v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="594" y="44" width="42" height="18" rx="9" fill="#0b51a8"/><text x="615" y="57.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">วาด</text><text x="692" y="142" text-anchor="middle" font-size="16" font-weight="700" fill="#7b8598">3</text><g transform="translate(646.0 99.0) scale(1)" fill="none" stroke="#1d2433" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1-32Q14-31 12-19Q9-9-1-10Q-12-12-10-22Q-8-32 2-32M0-10Q16-9 15 4Q12 16-1 15Q-15 12-13 0Q-9-10 2-10M0 15Q17 17 15 29Q10 39-2 37Q-16 34-13 24Q-9 15 3 15"/></g></g><text x="646" y="174" text-anchor="middle" font-size="15" class="s-fg disp">ค วาด</text><g transform="rotate(0 186.0 269.0)"><rect x="128" y="210" width="116" height="118" rx="5" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M133.8 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M145.4 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M157.0 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M168.6 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M180.2 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M191.8 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M203.4 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M215.0 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M226.6 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M238.2 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="134" y="222" width="42" height="18" rx="9" fill="#ffd91a"/><text x="155" y="235.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1d2433">ทาย</text><text x="232" y="320" text-anchor="middle" font-size="16" font-weight="700" fill="#7b8598">4</text><text x="186.0" y="267.0" text-anchor="middle" font-size="20" fill="#1d2433" class="disp">ลูกชิ้น</text><text x="186.0" y="297.0" text-anchor="middle" font-size="20" fill="#1d2433" class="disp">ปิ้ง</text></g><text x="186" y="352" text-anchor="middle" font-size="15" class="s-fg disp">ง ทาย</text><path d="M254.0 270.0L302.0 270.0M293.5 264.8L302.0 270.0L293.5 275.2" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(0 370.0 269.0)"><rect x="312" y="210" width="116" height="118" rx="5" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M317.8 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M329.4 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M341.0 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M352.6 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M364.2 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M375.8 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M387.4 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M399.0 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M410.6 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M422.2 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="318" y="222" width="42" height="18" rx="9" fill="#0b51a8"/><text x="339" y="235.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">วาด</text><text x="416" y="320" text-anchor="middle" font-size="16" font-weight="700" fill="#7b8598">5</text><g transform="translate(370.0 277.0) scale(1)" fill="none" stroke="#1d2433" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-20" r="10"/><circle cx="0" cy="0" r="10"/><circle cx="0" cy="20" r="10"/><path d="M0-40V-30M0 30V42M18-26q5-6 0-12M22-8q5-6 0-12"/></g></g><text x="370" y="352" text-anchor="middle" font-size="15" class="s-fg disp">จ วาด</text><path d="M438.0 270.0L486.0 270.0M477.5 264.8L486.0 270.0L477.5 275.2" fill="none" class="s-stroke-acc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(0 554.0 269.0)"><rect x="496" y="210" width="116" height="118" rx="5" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M501.8 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M513.4 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M525.0 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M536.6 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M548.2 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M559.8 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M571.4 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M583.0 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M594.6 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M606.2 217v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="502" y="222" width="42" height="18" rx="9" fill="#ffd91a"/><text x="523" y="235.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1d2433">ทาย</text><text x="600" y="320" text-anchor="middle" font-size="16" font-weight="700" fill="#7b8598">6</text><text x="554.0" y="267.0" text-anchor="middle" font-size="20" fill="#1d2433" class="disp">ไฟ</text><text x="554.0" y="297.0" text-anchor="middle" font-size="20" fill="#1d2433" class="disp">จราจร</text></g><text x="554" y="352" text-anchor="middle" font-size="15" class="s-fg disp">ฉ ทาย</text></svg></div><figcaption>สมุดของ ก ในวง 6 คน เริ่มที่ตุ๊กตาหิมะ จบที่ไฟจราจร หน้าเลขคี่คือภาพ หน้าเลขคู่คือคำทาย (ตัวอย่างแต่งเอง)</figcaption></figure>
+      <ol class="steps">
+        <li><div class="body"><h3>วาด <span class="en">Sketchin'</span></h3>
+          <ul>
+            <li>ทุกคนอยู่หน้า "SKETCH IT" คว่ำนาฬิกาทราย แล้วแอบวาดคำนั้นภายใน 60 วินาที</li>
+            <li>หมดเวลาแล้วเก็บรายละเอียดต่อได้อีกไม่กี่วินาที แต่ห้ามเว้นว่าง</li>
+            <li>เปิดหน้าถัดไปเพื่อบังภาพ แล้วส่งสมุดที่เปิดอยู่ให้คนทางซ้าย</li>
+          </ul></div></li>
+        <li><div class="body"><h3>ทาย <span class="en">Guessin'</span></h3>
+          <ul>
+            <li>ทุกคนอยู่หน้า "GUESS IT" พลิกกลับไปแอบดูภาพหน้าก่อนไม่กี่วินาที</li>
+            <li>พลิกกลับมาเขียนคำทาย ไม่ต้องจับเวลา</li>
+            <li>เปิดหน้าถัดไป แล้วส่งให้คนทางซ้าย</li>
+          </ul></div></li>
+        <li><div class="body"><h3>วนต่อ <span class="en">Round &amp; round it goes</span></h3><p>คว่ำนาฬิกาทรายใหม่ คนถัดไปวาด<b>ตามคำทายที่เพิ่งได้รับ</b> ไม่ใช่ตามคำลับ สลับวาดกับทายจนสมุดกลับถึงเจ้าของ เช็กจากสีสันห่วง</p></div></li>
+        <li><div class="body"><h3>เฉลย <span class="en">The Big Reveal</span></h3><p>ผลัดกันพลิกสมุดของตัวเองให้ทุกคนดูทีละหน้า เริ่มจากคำลับ ช่วงนี้คือช่วงที่ฮาที่สุด อย่ารีบ</p></div></li>
+      </ol>
+    </section>
+
+    <section id="hints">
+      <div class="sec-head"><span class="tag">กติกาย่อย</span><h2>วาด ทาย ส่ง ให้ถูก <span class="en">Helpful hints</span></h2></div>
+      <div class="types">
+        <div class="type"><h3>ตอนวาด <span class="en">Sketchin' hints</span></h3><p><b>ห้ามใช้ตัวอักษรและตัวเลข</b> ตั้งใจวาดให้ตรงคำที่สุด ไม่ต้องแกล้งวาดให้เพี้ยน เดี๋ยวก็เพี้ยนเอง</p></div>
+        <div class="type"><h3>ตอนทาย <span class="en">Guessin' hints</span></h3><p>ห้ามเว้นว่างหรือเขียนแค่เครื่องหมายคำถาม เดาอะไรก็ได้ ยิ่งแปลกยิ่งสนุก</p></div>
+        <div class="type"><h3>ตอนส่ง <span class="en">Passin' hints</span></h3><p>เสร็จแล้วเปิดไปหน้าถัดไปและรอ พอครบทุกคนค่อยส่งพร้อมกัน</p></div>
+      </div>
+      <div class="callout green"><h3>เคล็ดลับมือใหม่</h3>
+        <ul>
+          <li>วาดของที่เห็นแล้วรู้ทันทีก่อน รายละเอียดค่อยเติมถ้าเหลือเวลา</li>
+          <li>คำที่มีสองส่วน แยกวาดเป็นสองภาพ คั่นด้วยเครื่องหมาย + แบบตัวอย่างในคู่มือได้</li>
+          <li>เขียนคำทายตัวใหญ่ให้อ่านออก คนถัดไปมีเวลาวาดแค่ 60 วินาที</li>
+        </ul></div>
+    </section>
+
+    <section id="end">
+      <div class="sec-head"><span class="tag">ตัดสินผล</span><h2>จบรอบ และนับแต้ม <span class="en">Scoring</span></h2></div>
+      <p class="prose">ถ้านับแต้ม ให้เล่น 3 รอบ เลือกแบบเดียวใช้ทั้งเกม จดแต้มลงตารางหน้าสมุดระหว่างเฉลย <span class="en">Score Sheet</span> ครบ 3 รอบแล้วรวมแต้ม ใครมากที่สุดชนะ</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>แบบ</th><th>ได้แต้มเมื่อ</th><th class="num">แต้ม</th><th>ใครได้</th></tr></thead>
+          <tbody>
+            <tr class="grp"><td colspan="4">แบบเป็นกันเอง <span class="en">Friendly Scoring</span></td></tr>
+            <tr><td>ภาพ</td><td>เจ้าของสมุดเลือกภาพที่ชอบที่สุดในเล่ม</td><td class="num">1</td><td>คนวาดภาพนั้น</td></tr>
+            <tr><td>คำทาย</td><td>เจ้าของสมุดเลือกคำทายที่ชอบที่สุดในเล่ม</td><td class="num">1</td><td>คนเขียนคำนั้น</td></tr>
+            <tr><td>คำสุดท้าย</td><td>คำทายสุดท้ายตรงกับคำลับ</td><td class="num">1</td><td>เจ้าของสมุด</td></tr>
+            <tr class="grp"><td colspan="4">แบบแข่งขัน <span class="en">Competitive Scoring</span></td></tr>
+            <tr><td>คนทาย</td><td>คำทายตรงกับคำลับ หรือตรงกับคำทายก่อนหน้า</td><td class="num">1</td><td>คนทาย</td></tr>
+            <tr><td>คนวาด</td><td>ภาพช่วยให้คนทายตอบตรง</td><td class="num">1</td><td>คนวาดภาพนั้น</td></tr>
+            <tr><td>คำสุดท้าย</td><td>คำทายสุดท้ายตรงกับคำลับ</td><td class="num">1</td><td>เจ้าของสมุด</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure"><div class="scroll"><svg class="wide" viewBox="0 0 640 246" role="img" aria-label="แบบแข่งขัน ภาพหน้า 1 และคำทายหน้า 2 ได้คนละ 1 แต้ม"><rect x="8" y="8" width="624" height="230" rx="14" class="s-surface2"/><g transform="rotate(0 78.0 81.0)"><rect x="28" y="28" width="100" height="106" rx="5" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M33.6 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M44.7 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M55.8 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M66.9 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M78.0 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M89.1 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M100.2 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M111.3 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M122.4 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="34" y="40" width="42" height="18" rx="9" fill="#d8433b"/><text x="55" y="53.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">คำลับ</text><text x="78.0" y="81.2" text-anchor="middle" font-size="17" fill="#1d2433" class="disp">ตุ๊กตา</text><text x="78.0" y="106.8" text-anchor="middle" font-size="17" fill="#1d2433" class="disp">หิมะ</text></g><text x="78" y="162" text-anchor="middle" font-size="15" class="s-fg"></text><text x="78" y="196" text-anchor="middle" font-size="15" class="s-muted tagf">คำลับ</text><g transform="rotate(0 198.0 81.0)"><rect x="148" y="28" width="100" height="106" rx="5" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M153.6 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M164.7 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M175.8 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M186.9 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M198.0 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M209.1 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M220.2 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M231.3 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M242.4 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="154" y="40" width="42" height="18" rx="9" fill="#0b51a8"/><text x="175" y="53.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">วาด</text><text x="236" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#7b8598">1</text><g transform="translate(198.0 89.0) scale(0.8)" fill="none" stroke="#1d2433" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="20" r="17"/><circle cx="1" cy="-9" r="12"/><path d="M-9-21L11-22M-5-22L-6-34L7-35L7-22M-17 14L-31 3M17 13L31 2M-3-11h.1M5-11h.1M-3-4Q1-1 5-5M0 14v.1M0 24v.1"/></g></g><text x="198" y="162" text-anchor="middle" font-size="15" class="s-fg">ก วาด</text><text x="198" y="196" text-anchor="middle" font-size="24" class="s-good tagf">+1</text><g transform="rotate(0 318.0 81.0)"><rect x="268" y="28" width="100" height="106" rx="5" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M273.6 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M284.7 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M295.8 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M306.9 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M318.0 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M329.1 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M340.2 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M351.3 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M362.4 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="274" y="40" width="42" height="18" rx="9" fill="#ffd91a"/><text x="295" y="53.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1d2433">ทาย</text><text x="356" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#7b8598">2</text><text x="318.0" y="81.2" text-anchor="middle" font-size="17" fill="#1d2433" class="disp">ตุ๊กตา</text><text x="318.0" y="106.8" text-anchor="middle" font-size="17" fill="#1d2433" class="disp">หิมะ</text></g><text x="318" y="162" text-anchor="middle" font-size="15" class="s-fg">ข ทาย</text><text x="318" y="196" text-anchor="middle" font-size="24" class="s-good tagf">+1</text><g transform="rotate(0 438.0 81.0)"><rect x="388" y="28" width="100" height="106" rx="5" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M393.6 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M404.7 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M415.8 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M426.9 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M438.0 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M449.1 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M460.2 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M471.3 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M482.4 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="394" y="40" width="42" height="18" rx="9" fill="#0b51a8"/><text x="415" y="53.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">วาด</text><text x="476" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#7b8598">3</text><g transform="translate(438.0 89.0) scale(0.8)" fill="none" stroke="#1d2433" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1-32Q14-31 12-19Q9-9-1-10Q-12-12-10-22Q-8-32 2-32M0-10Q16-9 15 4Q12 16-1 15Q-15 12-13 0Q-9-10 2-10M0 15Q17 17 15 29Q10 39-2 37Q-16 34-13 24Q-9 15 3 15"/></g></g><text x="438" y="162" text-anchor="middle" font-size="15" class="s-fg">ค วาด</text><text x="438" y="196" text-anchor="middle" font-size="24" class="s-muted tagf">0</text><g transform="rotate(0 558.0 81.0)"><rect x="508" y="28" width="100" height="106" rx="5" fill="#fff" stroke="#1d2433" stroke-width="2"/><path d="M513.6 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M524.7 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M535.8 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M546.9 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M558.0 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M569.1 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M580.2 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M591.3 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><path d="M602.4 35v-12" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><rect x="514" y="40" width="42" height="18" rx="9" fill="#ffd91a"/><text x="535" y="53.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1d2433">ทาย</text><text x="596" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#7b8598">4</text><text x="558.0" y="81.2" text-anchor="middle" font-size="17" fill="#1d2433" class="disp">ลูกชิ้น</text><text x="558.0" y="106.8" text-anchor="middle" font-size="17" fill="#1d2433" class="disp">ปิ้ง</text></g><text x="558" y="162" text-anchor="middle" font-size="15" class="s-fg">ง ทาย</text><text x="558" y="196" text-anchor="middle" font-size="24" class="s-bad tagf">0</text><text x="198" y="224" text-anchor="middle" font-size="14" class="s-fg">คำทายตรงคำลับ ได้ทั้งคนวาดและคนทาย</text><text x="510" y="224" text-anchor="middle" font-size="14" class="s-fg">ไม่ตรง ไม่มีใครได้</text></svg></div><figcaption>แบบแข่งขัน: ข ทายตรงคำลับ ได้ 1 แต้ม และ ก ที่วาดภาพนั้นได้อีก 1 แต้ม ส่วนคู่ ค กับ ง ได้ 0</figcaption></figure>
+      <div class="types">
+        <div class="type"><h3>ตัวอย่างแบบเป็นกันเอง</h3><p>วง 4 คน สมุดของ ก: ก ชอบภาพหน้า 3 ของ ค ให้ ค 1 แต้ม ชอบคำทายหน้า 4 ของ ง ให้ ง 1 แต้ม และหน้า 4 ตรงคำลับ ก จึงได้เอง 1 แต้ม รวมทั้งเล่มแจก 1 + 1 + 1 = 3 แต้ม</p></div>
+        <div class="type"><h3>ตัวอย่างแบบแข่งขัน</h3><p>วง 4 คน สมุดของ ก ทายตรงคำลับทั้งหน้า 2 และหน้า 4: ก วาดหน้า 1 ได้ 1, ข ทายได้ 1, ค วาดหน้า 3 ได้ 1, ง ทายได้ 1 และคำสุดท้ายตรง ก ได้เพิ่มอีก 1 รวม ก ได้ 1 + 1 = 2 คนอื่นได้คนละ 1</p></div>
+      </div>
+      <div class="callout blue"><h3>เสมอกัน <span class="en">Tie</span></h3><p>คู่มือไม่ได้บอกวิธีตัดสิน ถือว่าชนะร่วมกัน หรือเล่นเพิ่มอีกรอบก็ได้</p></div>
+      <div class="callout"><h3>เล่นรอบต่อไป <span class="en">Wanna play again?</span></h3>
+        <ol><li>ลบหน้า 1–8 และคำลับ</li><li>คืนการ์ดเก่าลงกล่อง หยิบใบใหม่</li><li>ถ้าอยากเปลี่ยนบรรยากาศ ให้กลับทิศเป็นส่งทางขวา</li></ol></div>
+      <p class="note">ถ้ากล่องพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <section id="twist">
+      <div class="sec-head"><span class="tag">ของแถมจากคู่มือ</span><h2>เล่นให้แปลกขึ้น <span class="en">Twist things up!</span></h2></div>
+      <div class="prose"><ul>
+        <li>สลับที่นั่ง หรือกลับทิศการส่ง</li>
+        <li>วาดด้วยมือข้างที่ไม่ถนัด</li>
+        <li>ทำการ์ดคำเองตามธีม เช่น หนัง อาหาร สัตว์ หรือเรื่องในครอบครัว</li>
+      </ul></div>
+      <div class="callout"><h3>ดูแลสมุดและปากกา <span class="en">Marker &amp; book care</span></h3>
+        <p>ลบสมุดให้สะอาดทุกหน้าก่อนเก็บ หมึกที่ทิ้งไว้อาจฝังติดหน้า ปิดฝาปากกาทุกครั้ง ปากกาแห้งแล้วใช้ปากกาไวต์บอร์ดยี่ห้อไหนแทนก็ได้ ระวังหมึกเปื้อนผ้าและเฟอร์นิเจอร์</p></div>
+    </section>
+
+    <section id="tools">
+      <div class="sec-head"><span class="tag">เครื่องมือ</span><h2>ตัวพาเล่น และคะแนน</h2></div>
+      <p class="prose">ใส่ชื่อเรียงตามที่นั่ง<b>วนไปทางซ้าย</b> เครื่องมือทุกตัวใช้ข้อมูลชุดนี้ เบราว์เซอร์จะจำไว้ให้</p>
+      <div class="tool">
+        <h3>วงของเรา</h3>
+        <div class="inrow">
+          <label><span class="field-l">จำนวนผู้เล่น</span><input type="number" inputmode="numeric" id="pad-n" min="4" max="8" value="4"></label>
+          <div><span class="field-l">รอบนี้ส่งไปทาง</span><div class="seg" id="dir"><button type="button" data-d="1">ซ้าย</button><button type="button" data-d="-1">ขวา</button></div></div>
+        </div>
+        <div class="names" id="names"></div>
+      </div>
+
+      <div class="tool" id="t-guide">
+        <h3>พาเล่นทีละหน้า + จับเวลา</h3>
+        <div class="step" id="g-step" aria-live="polite"></div>
+        <div class="seg"><button type="button" class="btn" id="g-prev">ย้อน</button><button type="button" class="btn" id="g-next">ขั้นต่อไป</button><button type="button" class="btn" id="g-reset">เริ่มรอบใหม่</button></div>
+        <div class="timer"><b id="tm">60</b><button type="button" class="btn" id="tm-go">เริ่มจับเวลา</button><button type="button" class="btn" id="tm-rs">ตั้งใหม่</button></div>
+      </div>
+
+      <div class="tool" id="t-words">
+        <h3>สุ่มคำไทย</h3>
+        <p class="note">คำชุดนี้แต่งขึ้นสำหรับคู่มือนี้ ไม่ใช่คำจากการ์ดในกล่อง ส่งมือถือวนกันแอบดูทีละคน กดซ่อนก่อนส่งต่อ</p>
+        <div class="seg"><button type="button" class="btn" id="w-new">สุ่มการ์ดใหม่</button><button type="button" class="btn" id="w-hide">ซ่อนคำ</button><button type="button" class="btn" id="w-die">ทอยลูกเต๋า</button></div>
+        <ol class="wcard" id="w-out"></ol>
+        <p class="note" id="w-dice" aria-live="polite">ยังไม่ได้ทอยลูกเต๋า</p>
+      </div>
+
+      <div class="tool" id="t-calc">
+        <h3>เครื่องคิดคะแนนตอนเฉลย</h3>
+        <div class="seg" id="mode"><button type="button" data-m="f">แบบเป็นกันเอง</button><button type="button" data-m="c">แบบแข่งขัน</button></div>
+        <div><span class="field-l">กำลังเฉลยสมุดของ</span><div class="seg" id="bk"></div></div>
+        <div id="bk-rows" class="rows"></div>
+        <div class="tbl-wrap"><table class="mini" id="c-out"></table></div>
+        <p class="note" id="c-left"></p>
+        <div class="inrow">
+          <div><span class="field-l">บันทึกลงสมุดคะแนน</span><div class="seg" id="sv"><button type="button" data-r="0">รอบ 1</button><button type="button" data-r="1">รอบ 2</button><button type="button" data-r="2">รอบ 3</button></div></div>
+          <button type="button" class="btn" id="c-clear">ล้างการเฉลย</button>
+        </div>
+        <p class="note" id="c-msg" aria-live="polite"></p>
+      </div>
+
+      <div class="tool">
+        <h3>สมุดคะแนน 3 รอบ</h3>
+        <div class="tbl-wrap pad"><table id="pad"></table></div>
+        <p class="note" id="pad-msg" aria-live="polite"></p>
+        <div><button type="button" class="btn" id="pad-clear">ล้างแต้มทุกรอบ</button></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head"><span class="tag">จบดราม่า</span><h2>ข้อที่ชอบเถียงกัน</h2></div>
+      <div class="faq">
+        <details open><summary>คนที่ 3 วาดคำลับ หรือวาดคำทาย?</summary><p><span class="verdict">วาดคำทาย</span> ดูแค่คำทายในหน้าก่อนหน้า แล้ววาดตามนั้น ถึงจะรู้สึกว่าคำนั้นแปลก ๆ ก็ตาม</p></details>
+        <details><summary>เปิดย้อนดูหน้าแรก ๆ ได้ไหม?</summary><p><span class="verdict">ไม่ได้</span> คู่มือให้พลิกดูแค่หน้าก่อนหน้า 1 หน้า ถ้าเห็นคำลับก่อนเกมก็หมดสนุก</p></details>
+        <details><summary>ใส่ลูกศรหรือเครื่องหมาย + ในภาพได้ไหม?</summary><p><span class="verdict">ได้</span> คู่มือห้ามแค่ตัวอักษรและตัวเลข ภาพตัวอย่างในคู่มือเองก็มีทั้งลูกศรและเครื่องหมาย +</p></details>
+        <details><summary>หมดเวลาแต่ยังวาดไม่เสร็จ?</summary><p><span class="verdict">เก็บงานต่อได้นิดเดียว</span> คู่มือให้เวลาอีกไม่กี่วินาที แล้วต้องส่งตามที่เป็นอยู่</p></details>
+        <details><summary>ดูภาพไม่ออกเลย ข้ามได้ไหม?</summary><p><span class="verdict">ไม่ได้</span> ต้องเขียนอะไรสักอย่าง ห้ามเว้นว่างหรือใส่แค่เครื่องหมายคำถาม</p></details>
+        <details><summary>ตอนทายต้องจับเวลาไหม?</summary><p><span class="verdict">ไม่ต้อง</span> นาฬิกาทรายใช้เฉพาะหน้าวาด</p></details>
+        <details><summary>คำทายแรกผิดไปแล้ว คนหลัง ๆ ยังได้แต้มไหม?</summary><p><span class="verdict">ได้ ในแบบแข่งขัน</span> คำทายที่ตรงกับคำทายก่อนหน้าก็นับ เช่น คำลับคือตุ๊กตาหิมะ หน้า 2 ทายว่าลูกชิ้นปิ้ง ถ้าหน้า 4 ทายว่าลูกชิ้นปิ้งเหมือนกัน คนทายหน้า 4 และคนวาดหน้า 3 ได้คนละ 1 แต่เจ้าของสมุดไม่ได้แต้มคำสุดท้าย</p></details>
+        <details><summary>คำใกล้เคียงกัน เช่น "หมา" กับ "ลูกหมา" ถือว่าตรงไหม?</summary><p><span class="verdict">คู่มือไม่ระบุ</span> ตกลงกันก่อนเริ่มว่าต้องตรงเป๊ะ หรือความหมายเดียวกันก็พอ เรื่องทายเป็นไทยหรืออังกฤษก็ควรตกลงพร้อมกันเลย</p></details>
+        <details><summary>แบบเป็นกันเอง เลือกภาพของตัวเองได้ไหม?</summary><p><span class="verdict">คู่มือไม่ระบุ</span> วงคู่เจ้าของสมุดวาดหน้า 1 เองจึงเกิดขึ้นได้ แนะนำให้เลือกของคนอื่น เกมจะสนุกกว่า</p></details>
+        <details><summary>เล่น 3 คนหรือ 9 คนได้ไหม?</summary><p><span class="verdict">กล่องนี้รองรับ 4–8 คน</span> มีสมุด 8 เล่ม ถ้า 3 คน สมุดจะผ่านแค่ 2 หน้า แทบไม่มีโอกาสเพี้ยน</p></details>
+      </div>
+    </section>
+
+    <section id="glossary">
+      <div class="sec-head"><span class="tag">คำศัพท์</span><h2>ศัพท์บนสมุดและการ์ด</h2></div>
+      <dl class="gl">
+        <dt>คำลับ <span class="en">Secret Word</span></dt><dd>คำตั้งต้นของสมุดแต่ละเล่ม รู้เฉพาะเจ้าของ (วงคี่ คนทางซ้ายจะได้เห็นด้วยเพราะต้องวาด)</dd>
+        <dt>หน้าวาด <span class="en">Sketch It!</span></dt><dd>หน้าเลขคี่ 1, 3, 5, 7</dd>
+        <dt>หน้าทาย <span class="en">Guess It!</span></dt><dd>หน้าเลขคู่ 2, 4, 6, 8</dd>
+        <dt>สันห่วง <span class="en">Coil</span></dt><dd>ห่วงสันสมุด แต่ละเล่มคนละสี ใช้จำว่าเล่มไหนของใคร</dd>
+        <dt>เฉลย <span class="en">The Big Reveal</span></dt><dd>ช่วงเปิดสมุดให้ทุกคนดูหลังสมุดกลับถึงเจ้าของ</dd>
+        <dt>ตารางคะแนน <span class="en">Score Sheet</span></dt><dd>ตาราง 3 รอบด้านหน้าสมุดแต่ละเล่ม</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>คู่มือฉบับนี้เรียบเรียงเป็นภาษาไทยจาก<b>คู่มือทางการ Telestrations รุ่น 8 ผู้เล่น ฉบับภาษาอังกฤษ (USAopoly 2010)</b> เทียบกับคู่มือทางการรุ่น 12 ผู้เล่นและรุ่นปี 2025 ภาพประกอบทั้งหมดวาดใหม่เพื่ออธิบายกติกา ไม่ใช่ภาพจากเกมจริง ถ้าตรงไหนต่างจากคู่มือในกล่องของคุณ ให้ยึดคู่มือในกล่อง</p>
+    <ul>
+      <li><a href="http://www.boardgamecapital.com/game_rules/telestrations.pdf" target="_blank" rel="noopener">คู่มือทางการรุ่น 8 ผู้เล่น ปี 2010 (PDF สำเนาที่ Board Game Capital)</a></li>
+      <li><a href="https://cs.uwaterloo.ca/~dtompkin/archive/dtlib/base/Telestrations%20-%2012%20Player%20Party%20Pack.pdf" target="_blank" rel="noopener">คู่มือทางการรุ่น 12 ผู้เล่น (PDF)</a></li>
+      <li><a href="https://cdn.shopify.com/s/files/1/0611/3958/3198/files/Compressed_Telestrations_8P_Rules_2025-1.pdf" target="_blank" rel="noopener">คู่มือทางการรุ่น 8 ผู้เล่น 2nd Edition ปี 2025 · The Op Games (PDF)</a></li>
+      <li><a href="https://www.geekyhobbies.com/telestrations-rules/" target="_blank" rel="noopener">Geeky Hobbies: Telestrations rules</a></li>
+      <li><a href="https://telestrations.org/editions/" target="_blank" rel="noopener">Telestrations Fan Guide: เทียบรุ่นของกล่อง</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+/* ---------- ลำดับหน้าในสมุด ---------- */
+/* ที่นั่ง 0..n-1 เรียงไปทางซ้าย · d = 1 ส่งซ้าย, -1 ส่งขวา */
+const pagesOf=n=>n-n%2;
+const who=(n,owner,page,d)=>(((owner+d*(page-1+n%2))%n)+n)%n;
+/* books[เจ้าของ] = {g:{เลขหน้า:0|1|2}, s:หน้าภาพที่ชอบ, q:หน้าคำทายที่ชอบ, l:คำสุดท้ายตรงคำลับ} · 2 = ตรงคำลับ (เฉพาะหน้าสุดท้าย) */
+function score(n,mode,d,books){
+  const t=Array(n).fill(0),P=pagesOf(n);
+  for(let o=0;o<n;o++){
+    const b=books[o]||{};
+    if(mode==='f'){
+      if(b.s)t[who(n,o,b.s,d)]++;
+      if(b.q)t[who(n,o,b.q,d)]++;
+      if(b.l)t[o]++;
+    }else for(let p=2;p<=P;p+=2){
+      const v=(b.g||{})[p];
+      if(v){t[who(n,o,p,d)]++;t[who(n,o,p-1,d)]++;}
+      if(p===P&&v===2)t[o]++;
+    }
+  }
+  return t;
+}
+function stepsOf(n){
+  const s=[{k:'w',t:'เขียนคำลับ',d:'ทอยลูกเต๋า 1 ครั้งใช้ทั้งวง เขียนคำที่ตรงเลขลงหน้าคำลับ ห้ามให้ใครเห็น'}];
+  if(n%2)s.push({k:'p',t:'ส่งสมุดไปทางซ้ายก่อน',d:'วงจำนวนคี่ เปิดหน้า 1 ค้างไว้แล้วส่งซ้าย 1 ครั้ง คนรับพลิกดูคำลับแล้วเตรียมวาด'});
+  for(let p=1;p<=pagesOf(n);p++){
+    const last=p===pagesOf(n);
+    if(p%2)s.push({k:'s',t:'หน้า '+p+' วาด',d:(p===1?(n%2?'วาดคำลับของเพื่อน':'วาดคำลับของตัวเอง'):'ดูคำทายหน้าก่อน แล้ววาดคำนั้น')+' ภายใน 60 วินาที เสร็จแล้วเปิดหน้าถัดไปบังภาพ ส่งซ้ายพร้อมกัน'});
+    else s.push({k:'g',t:'หน้า '+p+' ทาย',d:'พลิกดูภาพหน้าก่อน เขียนคำทาย ไม่จับเวลา '+(last?'แล้วส่งซ้ายครั้งสุดท้าย สมุดกลับถึงเจ้าของ':'เปิดหน้าถัดไปแล้วส่งซ้ายพร้อมกัน')});
+  }
+  s.push({k:'r',t:'เฉลย',d:'ผลัดกันพลิกสมุดของตัวเองให้ทุกคนดูทีละหน้า ตั้งแต่คำลับจนถึงคำทายสุดท้าย'});
+  return s;
+}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,Math.floor(Number(v))||0));
+const press=(box,at,v)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[at]===String(v))));
+
+/* ---------- ข้อมูลวง + สมุดคะแนน ---------- */
+const KEY='telestrations-pad-v1',padN=$('pad-n'),tbl=$('pad'),MIN=Number(padN.min),MAX=Number(padN.max);
+let st=load(KEY);
+if(!st||!Array.isArray(st.names)||!Array.isArray(st.v))st={n:MIN,names:[],v:[],d:1,m:'f'};
+st.n=clamp(st.n,MIN,MAX);st.d=st.d===-1?-1:1;st.m=st.m==='c'?'c':'f';
+const save=()=>store(KEY,st);
+const nm=p=>st.names[p]||'ผู้เล่น '+(p+1);
+function drawNames(){
+  let h='';
+  for(let p=0;p<st.n;p++)h+='<label><span class="field-l">ที่นั่ง '+(p+1)+'</span><input type="text" maxlength="20" data-name="'+p+'" value="'+esc(st.names[p]||'')+'" placeholder="ผู้เล่น '+(p+1)+'"></label>';
+  $('names').innerHTML=h;
+}
+function totals(){
+  const t=[];
+  for(let p=0;p<st.n;p++)t.push([0,1,2].reduce((s,r)=>s+clamp((st.v[r]||[])[p],0,99),0));
+  const best=Math.max.apply(null,t),w=[];
+  t.forEach((s,p)=>{if(best&&s===best)w.push(nm(p));const el=tbl.querySelector('[data-total="'+p+'"]');el.textContent=s;el.classList.toggle('win',best>0&&s===best);});
+  $('pad-msg').textContent=!best?'':w.length>1?w.join(' · ')+' เสมอกันที่ '+best+' แต้ม (คู่มือไม่มีวิธีตัดสินเสมอ)':w[0]+' นำที่ '+best+' แต้ม';
+}
+function drawPad(){
+  let h='<thead><tr><th>ผู้เล่น</th><th>รอบ 1</th><th>รอบ 2</th><th>รอบ 3</th><th>รวม</th></tr></thead><tbody>';
+  for(let p=0;p<st.n;p++){
+    h+='<tr><td>'+esc(nm(p))+'</td>';
+    for(let r=0;r<3;r++){const v=(st.v[r]||[])[p];h+='<td><input type="number" inputmode="numeric" min="0" max="99" data-r="'+r+'" data-p="'+p+'" value="'+(v===undefined||v===null?'':esc(v))+'" aria-label="รอบ '+(r+1)+' '+esc(nm(p))+'"></td>';}
+    h+='<td class="num" data-total="'+p+'"></td></tr>';
+  }
+  tbl.innerHTML=h+'</tbody>';totals();
+}
+tbl.addEventListener('input',e=>{const d=e.target.dataset;if(d.r===undefined)return;(st.v[+d.r]=st.v[+d.r]||[])[+d.p]=e.target.value;totals();save();});
+$('pad-clear').addEventListener('click',()=>{st.v=[];save();drawPad();});
+
+/* ---------- พาเล่น + จับเวลา ---------- */
+let gi=0,left=60,end=0,tick=null,ac=null;
+const flip=s=>st.d===1?s:s.replace(/ซ้าย/g,'ขวา');
+function drawStep(){
+  const S=stepsOf(st.n),s=S[gi];
+  $('g-step').className='step '+s.k;
+  $('g-step').innerHTML='<small>ขั้น '+(gi+1)+' จาก '+S.length+' · วง '+st.n+' คน</small><b>'+flip(s.t)+'</b><p>'+flip(s.d)+'</p>';
+  $('g-prev').disabled=gi===0;$('g-next').disabled=gi===S.length-1;
+}
+function show(){$('tm').textContent=left;$('tm').classList.toggle('low',left<=10);$('tm-go').textContent=tick?'หยุด':left===0?'จับเวลาใหม่':left<60?'จับเวลาต่อ':'เริ่มจับเวลา';}
+function halt(){clearInterval(tick);tick=null;}
+function resetT(){halt();left=60;show();}
+function beep(){
+  try{[0,.3,.6].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.18);});}catch(e){}
+  if(navigator.vibrate)navigator.vibrate([200,100,200]);
+}
+$('tm-go').addEventListener('click',()=>{
+  if(tick){halt();show();return;}
+  if(left===0)left=60;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(e){}
+  end=Date.now()+left*1000;
+  tick=setInterval(()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));if(left===0){halt();beep();}show();},200);
+  show();
+});
+$('tm-rs').addEventListener('click',resetT);
+const go=i=>{gi=clamp(i,0,stepsOf(st.n).length-1);resetT();drawStep();};
+$('g-prev').addEventListener('click',()=>go(gi-1));
+$('g-next').addEventListener('click',()=>go(gi+1));
+$('g-reset').addEventListener('click',()=>go(0));
+
+/* ---------- สุ่มคำไทย ---------- */
+const WORDS='ตุ๊กตาหิมะ|ลูกชิ้นปิ้ง|ไฟจราจร|รถตุ๊กตุ๊ก|ส้มตำ|ช้างอาบน้ำ|ร่มชูชีพ|ปลาทอง|ห้องสมุด|หมอฟัน|ชาวประมง|รถไฟเหาะ|นอนกรน|ผีหลอก|ตลาดน้ำ|ข้าวเหนียวมะม่วง|ว่าวติดต้นไม้|แมวขโมยปลา|หนังสือพิมพ์|พัดลม|ลิฟต์ค้าง|น้ำท่วม|แต่งงาน|เลี้ยงลูก|นักมวย|กระเป๋าเดินทาง|จรวด|มนุษย์ต่างดาว|หอยทาก|ไอศกรีมละลาย|รถติด|จีบสาว|ฝันร้าย|ตกปลา|ลอยกระทง|สงกรานต์|เสื้อกันฝน|ไดโนเสาร์|นักสืบ|ปวดท้อง|หลงทาง|ภูเขาไฟ|กล้องถ่ายรูป|ยุงกัด|ร้านตัดผม|กล้วยบวชชี|โจรสลัด|นางเงือก|ถ้ำค้างคาว|เครื่องซักผ้า|ลืมกุญแจ|ปิดไฟนอน|วันเกิด|แว่นกันแดด|สะพานแขวน|หมูกระทะ|ตู้เย็น|เข็มขัดนิรภัย|นาฬิกาปลุก|กระโดดหนังยาง|พระจันทร์เต็มดวง|คนเลี้ยงแกะ|ลมหนาว|ความลับ|แชมป์โลก|ถุงเท้าขาด|เต่าแข่งกับกระต่าย|ซุปเปอร์ฮีโร่|กาแฟหก|งูในรองเท้า|ปีนเขา|โทรศัพท์แบตหมด'.split('|');
+let deck=[],card=[],hid=false;
+function drawCard(){$('w-out').innerHTML=card.map(w=>'<li>'+(hid?'••••••':w)+'</li>').join('');$('w-hide').textContent=hid?'เปิดดูคำ':'ซ่อนคำ';$('w-hide').disabled=!card.length;}
+$('w-new').addEventListener('click',()=>{
+  if(deck.length<6){deck=WORDS.slice();for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}}
+  card=deck.splice(0,6);hid=false;drawCard();
+});
+$('w-hide').addEventListener('click',()=>{hid=!hid;drawCard();});
+$('w-die').addEventListener('click',()=>{$('w-dice').textContent='ลูกเต๋าออก '+(1+Math.floor(Math.random()*6))+' ทุกคนใช้คำที่ตรงเลขนี้';});
+
+/* ---------- เครื่องคิดคะแนน ---------- */
+let books=[],cur=0;
+const bookOf=o=>books[o]=books[o]||{g:{}};
+function filled(o){
+  const b=books[o];if(!b)return false;
+  if(st.m==='f')return !!(b.s&&b.q);
+  for(let p=2;p<=pagesOf(st.n);p+=2)if(b.g[p]===undefined)return false;
+  return true;
+}
+function drawTabs(){
+  let h='';for(let o=0;o<st.n;o++)h+='<button type="button" data-o="'+o+'" aria-pressed="'+(o===cur)+'">'+esc(nm(o))+(filled(o)?' ✓':'')+'</button>';
+  $('bk').innerHTML=h;
+}
+function drawRows(){
+  const n=st.n,P=pagesOf(n),b=bookOf(cur),w=p=>esc(nm(who(n,cur,p,st.d)));let h='';
+  if(st.m==='f'){
+    const sel=(f,t,a)=>{let o='<option value="">ยังไม่เลือก</option>';for(let p=a;p<=P;p+=2)o+='<option value="'+p+'"'+(b[f]===p?' selected':'')+'>หน้า '+p+' · '+w(p)+'</option>';return '<label class="row"><span>'+t+'</span><select data-f="'+f+'">'+o+'</select></label>';};
+    h=sel('s','ภาพที่ชอบที่สุด',1)+sel('q','คำทายที่ชอบที่สุด',2)+'<label class="chk"><input type="checkbox" data-f="l"'+(b.l?' checked':'')+'> คำทายสุดท้าย (หน้า '+P+') ตรงกับคำลับ</label>';
+  }else for(let p=2;p<=P;p+=2){
+    const op=p===P?[[0,'ไม่ตรง'],[1,'ตรงคำทายก่อนหน้า'],[2,'ตรงคำลับ']]:[[0,'ไม่ตรง'],[1,p===2?'ตรงคำลับ':'ตรงคำลับหรือคำทายก่อนหน้า']];
+    h+='<div class="row"><span><b>หน้า '+p+'</b> '+w(p)+' ทายภาพของ '+w(p-1)+'</span><div class="seg">'+op.map(x=>'<button type="button" data-p="'+p+'" data-v="'+x[0]+'" aria-pressed="'+(b.g[p]===x[0])+'">'+x[1]+'</button>').join('')+'</div></div>';
+  }
+  $('bk-rows').innerHTML=h;
+}
+function drawOut(){
+  const t=score(st.n,st.m,st.d,books);let k=0;
+  $('c-out').innerHTML='<thead><tr><th>ผู้เล่น</th><th class="num">แต้มรอบนี้</th></tr></thead><tbody>'+t.map((s,p)=>'<tr><td>'+esc(nm(p))+'</td><td class="num">'+s+'</td></tr>').join('')+'</tbody>';
+  for(let o=0;o<st.n;o++)if(!filled(o))k++;
+  $('c-left').textContent=k?'ยังกรอกไม่ครบ '+k+' เล่ม':'กรอกครบทุกเล่มแล้ว บันทึกได้เลย';
+}
+function drawCalc(){press($('mode'),'m',st.m);drawTabs();drawRows();drawOut();}
+function wipe(){books=[];cur=0;$('c-msg').textContent='';drawCalc();}
+$('bk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.o;drawTabs();drawRows();}});
+$('bk-rows').addEventListener('click',e=>{const b=e.target.closest('button');if(b){bookOf(cur).g[+b.dataset.p]=+b.dataset.v;drawTabs();drawRows();drawOut();}});
+$('bk-rows').addEventListener('change',e=>{const f=e.target.dataset.f;if(f){bookOf(cur)[f]=f==='l'?e.target.checked:+e.target.value;drawTabs();drawOut();}});
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.m=b.dataset.m;save();wipe();}});
+$('c-clear').addEventListener('click',wipe);
+$('sv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=+b.dataset.r;st.v[r]=score(st.n,st.m,st.d,books);save();drawPad();$('c-msg').textContent='บันทึกรอบ '+(r+1)+' ลงสมุดคะแนนแล้ว กดล้างการเฉลยก่อนเริ่มรอบถัดไป';});
+
+/* ---------- เปลี่ยนข้อมูลวง ---------- */
+$('names').addEventListener('input',e=>{const d=e.target.dataset;if(d.name===undefined)return;st.names[+d.name]=e.target.value;save();drawPad();drawCalc();});
+padN.addEventListener('change',()=>{st.n=clamp(padN.value,MIN,MAX);padN.value=st.n;save();drawNames();drawPad();go(0);wipe();});
+$('dir').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.d=+b.dataset.d;press($('dir'),'d',st.d);save();drawStep();drawRows();drawOut();}});
+padN.value=st.n;press($('dir'),'d',st.d);drawNames();drawPad();drawStep();show();drawCard();drawCalc();
+})();
+</script>
+</body></html>
