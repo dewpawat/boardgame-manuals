@@ -1,0 +1,672 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- web-icons: favicon + ไอคอนหน้าจอโฮม (มาตรฐานทุกหน้า) --><link rel="icon" href="../icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="theme-color" content="#5f3c1f"></head><body>
+<title>Ganymede ฉบับไทย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Chakra+Petch:wght@500;600&display=swap">
+<style>
+/* Layout: hero band (สีประจำเกม) + คอลัมน์อ่านพร้อมสารบัญด้านข้างแบบ sticky · เปลี่ยนเฉพาะค่าสีใน :root ให้เข้ากับกล่องเกม */
+:root{
+  --bg:#eff0f4;
+  --surface:#fcfcfe;
+  --surface-2:#dfe2ea;
+  --fg:#171a26;
+  --muted:#565c70;
+  --line:#c8cdd9;
+  --accent:#9c4312;          /* ส้มสนิมจากดาวบนกล่อง */
+  --accent-strong:#c65a1c;
+  --accent-soft:#f8e4d6;
+  --blue:#2c5592;
+  --blue-soft:#dce6f5;
+  --green:#2b6b62;
+  --green-soft:#d8ebe7;
+  --band-1:#080a12;
+  --band-2:#2b3858;
+  --band-fg:#f2f3f7;
+  --gold:#f4b77c;
+  --good:#1f7a4a;
+  --bad:#b92f2a;
+  --font-display:"Mali","Leelawadee UI","Tahoma",sans-serif;
+  --font-body:"Sarabun","Leelawadee UI","Tahoma",sans-serif;
+  --font-tag:"Chakra Petch","Sarabun","Tahoma",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0c14;--surface:#141826;--surface-2:#20263a;--fg:#e8eaf2;--muted:#a3aac0;--line:#303850;
+    --accent:#f5a266;--accent-strong:#ee8a45;--accent-soft:#38200f;--blue:#93b8ef;--blue-soft:#172541;
+    --green:#7fcdbf;--green-soft:#10302b;--band-1:#05060b;--band-2:#1b2440;--band-fg:#f2f3f7;--gold:#f4b77c;
+    --good:#6fd79c;--bad:#ff8078;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a0c14;--surface:#141826;--surface-2:#20263a;--fg:#e8eaf2;--muted:#a3aac0;--line:#303850;
+    --accent:#f5a266;--accent-strong:#ee8a45;--accent-soft:#38200f;--blue:#93b8ef;--blue-soft:#172541;
+    --green:#7fcdbf;--green-soft:#10302b;--band-1:#05060b;--band-2:#1b2440;--band-fg:#f2f3f7;--gold:#f4b77c;
+    --good:#6fd79c;--bad:#ff8078;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+a{color:var(--accent)}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.3;text-wrap:balance;margin:0}
+h2{font-size:1.8rem}
+h3{font-size:1.2rem}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{background:linear-gradient(175deg,var(--band-1) 0%,var(--band-2) 100%);color:var(--band-fg);overflow:hidden}
+.hero .wrap{padding-block:40px 36px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.eyebrow{font-family:var(--font-tag);font-size:.82rem;letter-spacing:.08em;opacity:.85}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.4rem);margin-top:6px}
+.hero h1 span{display:block;font-size:.46em;color:var(--gold);margin-top:4px;font-weight:500}
+.hero .lede{margin-top:14px;font-size:1.06rem;max-width:34em;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 14px;min-width:0}
+.fact b{display:block;font-family:var(--font-tag);font-size:1.3rem;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.fact small{font-size:.84rem;opacity:.85}
+.hero-art svg{width:100%;height:auto;display:block}
+.exp-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.xb{font-family:var(--font-tag);font-size:.76rem;font-weight:600;border-radius:999px;padding:2px 10px;color:#fff;text-decoration:none}
+
+/* layout */
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;padding-block:36px 64px}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;font-size:.92rem;max-height:calc(100vh - 32px);overflow:auto}
+.toc p{font-family:var(--font-tag);color:var(--muted);font-size:.78rem;letter-spacing:.08em;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.toc a{display:flex;gap:8px;align-items:center;padding:3px 10px;border-radius:8px;color:var(--fg);text-decoration:none}
+.toc a:hover,.toc a:focus-visible{background:var(--surface-2)}
+.toc a i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c,var(--muted))}
+.toc .sep{font-family:var(--font-tag);font-size:.72rem;color:var(--muted);letter-spacing:.08em;padding:10px 10px 2px}
+main{min-width:0;display:grid;gap:60px}
+section{display:grid;gap:16px;min-width:0;scroll-margin-top:16px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-head .tag{font-family:var(--font-tag);font-size:.78rem;color:var(--accent);letter-spacing:.08em}
+.prose{max-width:46em;display:grid;gap:12px}
+p.prose{display:block} /* <p> ที่มีตัวหนาข้างใน ห้ามเป็น grid ไม่งั้นข้อความแตกบรรทัด */
+.prose ul,.prose ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.en{font-family:var(--font-body);font-size:.85em;color:var(--muted);font-style:normal}
+
+.callout{background:var(--accent-soft);border-radius:14px;padding:16px 18px;max-width:48em}
+.callout.blue{background:var(--blue-soft)}
+.callout.green{background:var(--green-soft)}
+.callout h3{font-size:1.12rem;margin-bottom:6px}
+.callout ul,.callout ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.note{font-size:.9rem;color:var(--muted);max-width:48em}
+.unverified{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--bad);color:#fff;vertical-align:2px}
+.house{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--blue);color:#fff;vertical-align:2px}
+
+/* score formula chips */
+.formula{display:flex;flex-wrap:wrap;gap:10px;max-width:52em}
+.fm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px;min-width:0;flex:1 1 200px}
+.fm small{font-family:var(--font-tag);font-size:.74rem;letter-spacing:.06em;color:var(--muted)}
+.fm b{font-family:var(--font-tag);font-weight:600;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.fm.zero b{color:var(--bad)}
+.fm.end{background:var(--surface-2)}
+
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;margin:0}
+.figure figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.figure .scroll{overflow-x:auto}
+.figure svg{display:block;width:100%;height:auto}
+.figure svg.wide{min-width:560px}
+
+/* svg tokens: ใช้ class เหล่านี้ใน SVG เพื่อให้สีเปลี่ยนตามโหมดมืด */
+.s-fg{fill:var(--fg)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent-strong)} .s-good{fill:var(--good)} .s-bad{fill:var(--bad)} .s-blue{fill:var(--blue)}
+.s-surface{fill:var(--surface)} .s-surface2{fill:var(--surface-2)}
+.s-stroke-fg{stroke:var(--fg)} .s-stroke-muted{stroke:var(--muted)} .s-stroke-acc{stroke:var(--accent-strong)} .s-stroke-bad{stroke:var(--bad)}
+svg text{font-family:var(--font-body)}
+svg .disp{font-family:var(--font-display);font-weight:600}
+svg .tagf{font-family:var(--font-tag);font-weight:600}
+
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.type{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
+.type h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.08rem}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;counter-reset:s;max-width:52em}
+/* child combinators only: lists nested inside a step stay normal bullet lists */
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;position:relative;padding-bottom:20px}
+.steps>li::before{content:counter(s);font-family:var(--font-tag);font-weight:600;font-size:1.05rem;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--band-1);color:var(--gold);z-index:1}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.steps h3{font-size:1.12rem;margin-top:8px}
+.steps .body{display:grid;gap:6px;min-width:0}
+.steps .body ul{margin:0;padding-left:1.2em;display:grid;gap:4px;list-style:disc}
+.steps .body li{display:list-item;padding:0}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-tag);font-weight:600;background:var(--surface-2);font-size:.88rem;letter-spacing:.02em}
+tr:last-child td{border-bottom:0}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--font-tag);font-weight:600;text-align:center}
+tr.grp td{background:var(--surface-2);font-family:var(--font-display);font-size:1.02rem;padding-block:6px}
+td .zero{color:var(--bad);font-weight:600}
+
+.xhead{border-radius:16px;padding:18px;display:grid;gap:8px;color:#fff;background:var(--c)}
+.xhead h2{color:#fff}
+.xhead p{opacity:.95;max-width:46em}
+.xhead .tag{font-family:var(--font-tag);font-size:.78rem;letter-spacing:.08em;opacity:.9}
+.xmeta{display:flex;flex-wrap:wrap;gap:6px}
+.xmeta span{background:rgba(255,255,255,.16);border-radius:999px;padding:0 10px;font-family:var(--font-tag);font-size:.78rem}
+
+/* tools */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:inherit;font-family:var(--font-tag);font-weight:600;font-size:.9rem;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--band-1);border-color:var(--band-1);color:var(--gold)}
+.field-l{font-family:var(--font-tag);font-size:.78rem;color:var(--muted);letter-spacing:.05em;display:block;margin-bottom:4px}
+.inrow{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.inrow input[type=number]{font:inherit;font-family:var(--font-tag);font-weight:600;width:84px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;text-align:center;font-variant-numeric:tabular-nums}
+.chk{display:flex;align-items:center;gap:8px;font-size:.95rem;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--accent-strong)}
+.result{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--accent-soft);border-radius:12px;padding:12px 16px}
+.result b{font-family:var(--font-tag);font-size:2.4rem;font-weight:600;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums;grid-row:span 2}
+.result span{font-family:var(--font-tag);font-size:.95rem}
+.result small{color:var(--muted);font-size:.86rem}
+.pad input{font:inherit;width:100%;min-width:64px;height:38px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:0 8px}
+.pad input[type=number]{font-family:var(--font-tag);font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.pad td,.pad th{padding:6px 8px}
+.pad tfoot td{font-family:var(--font-tag);font-weight:600;font-size:1.1rem;background:var(--surface-2)}
+.pad .win{color:var(--good)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-width:52em}
+details summary{cursor:pointer;font-family:var(--font-display);font-size:1.05rem;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.faq{display:grid;gap:8px}
+.verdict{font-family:var(--font-tag);font-weight:600;color:var(--good)}
+dl.gl{display:grid;grid-template-columns:minmax(130px,max-content) minmax(0,1fr);gap:8px 18px;margin:0;max-width:52em}
+dl.gl dt{font-family:var(--font-display);font-weight:600}
+dl.gl dd{margin:0}
+
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted);font-size:.9rem}
+footer ul{margin:6px 0 0;padding-left:1.2em}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  .toc{position:static;max-height:none}
+  .toc ol{display:flex;flex-wrap:wrap;gap:6px}
+  .toc .sep{display:none}
+  .toc a{background:var(--surface-2);font-size:.84rem;padding:2px 10px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-art{max-width:400px}
+  dl.gl{grid-template-columns:minmax(0,1fr)}
+  dl.gl dd{margin-bottom:6px}
+}
+
+/* ---- เฉพาะ Ganymede ---- */
+.ic{width:36px;height:36px;flex:none;display:block}
+.tokcell,.toks{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tokcell{flex-wrap:nowrap}
+.toks b{font-size:1.2rem}
+#tilefx{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.kinds{display:flex;flex-wrap:wrap;gap:8px 18px}
+.kinds span{display:flex;align-items:center;gap:8px;font-family:var(--font-tag);font-weight:600}
+#box table,#setup table,#shuttle table,#ships table{min-width:0}
+#end table{min-width:500px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.names input,.pcard select,.pcard input{font:inherit;width:100%;min-width:0;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:0 8px}
+.pcard input{font-family:var(--font-tag);font-weight:600;text-align:center}
+.pcard select:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.pcard{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start;min-width:0}
+.pcard.win{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+.pcard h4{margin:0;font-family:var(--font-display);font-size:1.15rem;overflow-wrap:anywhere}
+.srow{display:grid;gap:4px}
+.srow label{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:8px;align-items:center;color:var(--muted)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
+.tot{font-family:var(--font-tag);font-size:.92rem;border-top:1px solid var(--line);padding-top:8px}
+.tot b{font-size:1.4rem;color:var(--accent)}
+</style>
+<!-- shelf-home: ปุ่มกลับชั้นคู่มือ (มาตรฐานทุกเล่ม) -->
+<a class="shelf-home" href="../index.html" aria-label="กลับไปชั้นคู่มือบอร์ดเกม"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="5" height="10" rx="1"/><rect x="9.5" y="9" width="5" height="7" rx="1"/><rect x="16" y="4" width="5" height="12" rx="1" transform="rotate(8 18.5 10)"/><rect x="1" y="17" width="22" height="3" rx="1"/></svg><span>ชั้นคู่มือ</span></a>
+<style>.shelf-home{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:#5f3c1f;color:#f6ecd9;font:600 14px/1 "Chakra Petch","Sarabun","Leelawadee UI","Tahoma",sans-serif;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:transform .15s ease,background .15s ease}.shelf-home svg{width:20px;height:20px;fill:currentColor;flex:none}.shelf-home:hover{background:#7a4f2c;transform:translateY(-2px)}.shelf-home:focus-visible{outline:3px solid #f0c869;outline-offset:3px}body{padding-bottom:72px}@media (prefers-reduced-motion:reduce){.shelf-home{transition:none}.shelf-home:hover{transform:none}}</style>
+<!-- to-top: ปุ่มกลับบนสุด (มาตรฐานทุกเล่ม ลอยเหนือปุ่มชั้นคู่มือ) -->
+<a class="to-top is-hidden" href="#" aria-label="กลับไปบนสุด" title="กลับไปบนสุด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 4.5 12h5v7.5h5V12h5z"/></svg></a>
+<style>.to-top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:50;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#5f3c1f;color:#f6ecd9;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:opacity .2s ease,visibility .2s ease,transform .15s ease,background .15s ease}.to-top svg{width:22px;height:22px;fill:currentColor}.to-top:hover{background:#7a4f2c;transform:translateY(-2px)}.to-top:focus-visible{outline:3px solid #f0c869;outline-offset:3px}.to-top.is-hidden{opacity:0;visibility:hidden;pointer-events:none}@media (prefers-reduced-motion:reduce){.to-top{transition:none}.to-top:hover{transform:none}}</style>
+<script>(function(){var b=document.querySelector(".to-top");if(!b)return;var r=matchMedia("(prefers-reduced-motion: reduce)");function u(){b.classList.toggle("is-hidden",scrollY<400)}addEventListener("scroll",u,{passive:true});u();b.addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:r.matches?"auto":"smooth"})})})();</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="t-mB" viewBox="-20 -20 40 40"><path d="M0-15A6 6 0 0 1 5.5-6.500Q16-5.5 16-1Q16 2 12 2H7L13 13.500Q13 16 11 16H4L0 9L-4 16H-11Q-13 16-13 13.500L-7 2H-12Q-16 2-16-1Q-16-5.5-5.5-6.500A6 6 0 0 1 0-15z" fill="#38a4e0" stroke="#0d1020" stroke-width="1.4" stroke-linejoin="round"/></symbol><symbol id="t-mR" viewBox="-20 -20 40 40"><path d="M0-15A6 6 0 0 1 5.5-6.500Q16-5.5 16-1Q16 2 12 2H7L13 13.500Q13 16 11 16H4L0 9L-4 16H-11Q-13 16-13 13.500L-7 2H-12Q-16 2-16-1Q-16-5.5-5.5-6.500A6 6 0 0 1 0-15z" fill="#d93a2c" stroke="#0d1020" stroke-width="1.4" stroke-linejoin="round"/></symbol><symbol id="t-mY" viewBox="-20 -20 40 40"><path d="M0-15A6 6 0 0 1 5.5-6.500Q16-5.5 16-1Q16 2 12 2H7L13 13.500Q13 16 11 16H4L0 9L-4 16H-11Q-13 16-13 13.500L-7 2H-12Q-16 2-16-1Q-16-5.5-5.5-6.500A6 6 0 0 1 0-15z" fill="#edb91c" stroke="#0d1020" stroke-width="1.4" stroke-linejoin="round"/></symbol><symbol id="t-mP" viewBox="-20 -20 40 40"><path d="M0-15A6 6 0 0 1 5.5-6.500Q16-5.5 16-1Q16 2 12 2H7L13 13.500Q13 16 11 16H4L0 9L-4 16H-11Q-13 16-13 13.500L-7 2H-12Q-16 2-16-1Q-16-5.5-5.5-6.500A6 6 0 0 1 0-15z" fill="#9046a8" stroke="#0d1020" stroke-width="1.4" stroke-linejoin="round"/></symbol><symbol id="t-mW" viewBox="-20 -20 40 40"><path d="M0-15A6 6 0 0 1 5.5-6.500Q16-5.5 16-1Q16 2 12 2H7L13 13.500Q13 16 11 16H4L0 9L-4 16H-11Q-13 16-13 13.500L-7 2H-12Q-16 2-16-1Q-16-5.5-5.5-6.500A6 6 0 0 1 0-15z" fill="#ffffff" stroke="#0d1020" stroke-width="1.4" stroke-linejoin="round"/></symbol><symbol id="t-tB" viewBox="-20 -20 40 40"><circle r="18" fill="#0d1020" stroke="#5cc0f2" stroke-width="2.5"/><g fill="none" stroke="#5cc0f2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle r="10"/><path d="M-9-4L4 0L9-5M4 0L1 10"/></g></symbol><symbol id="t-tR" viewBox="-20 -20 40 40"><circle r="18" fill="#0d1020" stroke="#ff6a5c" stroke-width="2.5"/><g fill="none" stroke="#ff6a5c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M0-11L10-5V5L0 11L-10 5V-5z"/><path d="M-10-5H10L0 11z"/></g></symbol><symbol id="t-tY" viewBox="-20 -20 40 40"><circle r="18" fill="#0d1020" stroke="#f5c93a" stroke-width="2.5"/><g fill="none" stroke="#f5c93a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle r="6"/><path d="M0-6v-5M0 6v5M-6 0h-5M6 0h5M4.2-4.200l3.5-3.500M-4.2 4.200l-3.5 3.500M4.2 4.200l3.5 3.500M-4.2-4.200l-3.5-3.5"/></g></symbol><symbol id="t-tP" viewBox="-20 -20 40 40"><circle r="18" fill="#0d1020" stroke="#c98ae0" stroke-width="2.5"/><g fill="none" stroke="#c98ae0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M0-11L10 8H-10z"/><circle cy="2" r="3.2"/></g></symbol><symbol id="t-tG" viewBox="-20 -20 40 40"><circle r="18" fill="#0d1020" stroke="#d5d9e4" stroke-width="2.5"/><g fill="none" stroke="#d5d9e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M-10-7H10L0 11z"/><path d="M-5-7L0 2L5-7"/></g></symbol><symbol id="t-aR" viewBox="-20 -20 40 40"><rect x="-18" y="-18" width="36" height="36" rx="8" fill="#22304a" stroke="#7fb0c8" stroke-width="1.5"/><path d="M0-15A6 6 0 0 1 5.5-6.500Q16-5.5 16-1Q16 2 12 2H7L13 13.500Q13 16 11 16H4L0 9L-4 16H-11Q-13 16-13 13.500L-7 2H-12Q-16 2-16-1Q-16-5.5-5.5-6.500A6 6 0 0 1 0-15z" fill="#ffffff" transform="scale(.8)"/></symbol><symbol id="t-a2" viewBox="-20 -20 40 40"><rect x="-18" y="-18" width="36" height="36" rx="8" fill="#22304a" stroke="#7fb0c8" stroke-width="1.5"/><g transform="scale(.8)"><path d="M0-15A6 6 0 0 1 5.5-6.500Q16-5.5 16-1Q16 2 12 2H7L13 13.500Q13 16 11 16H4L0 9L-4 16H-11Q-13 16-13 13.500L-7 2H-12Q-16 2-16-1Q-16-5.5-5.5-6.500A6 6 0 0 1 0-15z" fill="#38a4e0"/><path d="M0-15A6 6 0 0 0-5.5-6.500Q-16-5.5-16-1Q-16 2-12 2H-7L-13 13.500Q-13 16-11 16H-4L0 9z" fill="#b065c8"/></g></symbol><symbol id="t-aA" viewBox="-20 -20 40 40"><rect x="-18" y="-18" width="36" height="36" rx="8" fill="#22304a" stroke="#7fb0c8" stroke-width="1.5"/><path d="M0-15A6 6 0 0 1 5.5-6.500Q16-5.5 16-1Q16 2 12 2H7L13 13.500Q13 16 11 16H4L0 9L-4 16H-11Q-13 16-13 13.500L-7 2H-12Q-16 2-16-1Q-16-5.5-5.5-6.500A6 6 0 0 1 0-15z" fill="#ffffff" transform="scale(.48)"/><path d="M11.5-4A12 12 0 1 0 12 3" fill="none" stroke="#ffffff" stroke-width="2.5"/><path d="M13.5-10L12.5-1.500L6-5z" fill="#ffffff"/></symbol><symbol id="t-aM" viewBox="-20 -20 40 40"><rect x="-18" y="-18" width="36" height="36" rx="8" fill="#22304a" stroke="#7fb0c8" stroke-width="1.5"/><g fill="#ffffff"><circle cx="-11" r="2.2"/><circle cx="-5" r="2.2"/><circle cx="1" r="2.2"/></g><path d="M5-7L12 0L5 7" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="t-aP" viewBox="-20 -20 40 40"><rect x="-18" y="-18" width="36" height="36" rx="8" fill="#22304a" stroke="#7fb0c8" stroke-width="1.5"/><circle cy="-4" r="8" fill="none" stroke="#ffffff" stroke-width="2.2"/><path d="M0-9.500l1.7 3.5 3.8.5-2.8 2.6.7 3.800L0-.900l-3.4 1.8.7-3.8-2.8-2.6 3.8-.5z" fill="#ffffff"/><path d="M-5 5v9l5-3 5 3V5" fill="#ffffff"/></symbol><symbol id="t-aD" viewBox="-20 -20 40 40"><rect x="-18" y="-18" width="36" height="36" rx="8" fill="#22304a" stroke="#7fb0c8" stroke-width="1.5"/><path d="M12-12Q2-12-4-3L-10-2L-12 3L-6 3L-3 6L-3 12L2 10L3 4Q12-2 12-12z" fill="#ffffff"/><circle cx="5" cy="-5" r="2.2" fill="#22304a"/><path d="M-8 8l-4 4" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/></symbol><symbol id="t-aG" viewBox="-20 -20 40 40"><rect x="-18" y="-18" width="36" height="36" rx="8" fill="#22304a" stroke="#7fb0c8" stroke-width="1.5"/><g stroke="#fff" stroke-width="5"><path d="M0-8V-13" transform="rotate(0)"/><path d="M0-8V-13" transform="rotate(45)"/><path d="M0-8V-13" transform="rotate(90)"/><path d="M0-8V-13" transform="rotate(135)"/><path d="M0-8V-13" transform="rotate(180)"/><path d="M0-8V-13" transform="rotate(225)"/><path d="M0-8V-13" transform="rotate(270)"/><path d="M0-8V-13" transform="rotate(315)"/></g><circle r="7.5" fill="none" stroke="#fff" stroke-width="4.5"/></symbol><symbol id="t-gear" viewBox="-20 -20 40 40"><g stroke="#fff" stroke-width="5"><path d="M0-8V-13" transform="rotate(0)"/><path d="M0-8V-13" transform="rotate(45)"/><path d="M0-8V-13" transform="rotate(90)"/><path d="M0-8V-13" transform="rotate(135)"/><path d="M0-8V-13" transform="rotate(180)"/><path d="M0-8V-13" transform="rotate(225)"/><path d="M0-8V-13" transform="rotate(270)"/><path d="M0-8V-13" transform="rotate(315)"/></g><circle r="7.5" fill="none" stroke="#fff" stroke-width="4.5"/></symbol><symbol id="t-ship" viewBox="-20 -20 40 40"><path d="M-19-3L-14-4L-4 1L6-5Q15-9 19-6Q17-1 8 3L2 5L4 15L0 16L-5 5L-12 6L-8 2z" fill="#e6e9f0" stroke="#0d1020" stroke-width="1"/><path d="M-4 1L6-5Q15-9 19-6L6 0z" fill="#fff"/></symbol></svg>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">คู่มือภาษาไทย · เกมหลัก ฉบับแรก (2018) · อิงคู่มือทางการ (Sorry We Are French)</div>
+      <h1>Ganymede<span>แกนีมีด · พาคนจากโลกไปขึ้นยานที่ดวงจันทร์ของดาวพฤหัส</span></h1>
+      <p class="lede">คุณเป็นบริษัทขนส่งอวกาศ รับนักบุกเบิกจากโลก ต่อกระสวยที่ดาวอังคาร แล้วขึ้นยานลำใหญ่ที่แกนีมีด ยานเต็มเมื่อไรก็บินออกไปเป็นแต้มของคุณ ไทล์และการ์ด<b>ชนิดเดียวกันยิ่งมีมาก ผลยิ่งคูณ</b> ใครปล่อยยานครบ 4 ลำ เกมเข้ารอบสุดท้าย</p>
+      <div class="facts">
+        <div class="fact"><b>2–4</b><small>ผู้เล่น</small></div>
+        <div class="fact"><b>20–40</b><small>นาที</small></div>
+        <div class="fact"><b>14+</b><small>อายุ</small></div>
+        <div class="fact"><b>4 ลำ</b><small>ปล่อยครบ เข้ารอบสุดท้าย</small></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 340 250"><circle cx="120" cy="98" r="1.1" fill="#cfe0ee"/><circle cx="68" cy="53" r="1.6" fill="#cfe0ee"/><circle cx="26" cy="25" r="0.8" fill="#cfe0ee"/><circle cx="130" cy="133" r="0.8" fill="#cfe0ee"/><circle cx="209" cy="168" r="0.8" fill="#cfe0ee"/><circle cx="239" cy="128" r="1.1" fill="#cfe0ee"/><circle cx="203" cy="130" r="1.6" fill="#cfe0ee"/><circle cx="102" cy="107" r="0.8" fill="#cfe0ee"/><circle cx="252" cy="63" r="0.8" fill="#cfe0ee"/><circle cx="140" cy="137" r="1.1" fill="#cfe0ee"/><circle cx="246" cy="101" r="1.6" fill="#cfe0ee"/><circle cx="62" cy="70" r="0.8" fill="#cfe0ee"/><circle cx="36" cy="102" r="1.6" fill="#cfe0ee"/><circle cx="197" cy="31" r="1.6" fill="#cfe0ee"/><circle cx="33" cy="90" r="0.8" fill="#cfe0ee"/><circle cx="48" cy="131" r="1.6" fill="#cfe0ee"/><circle cx="268" cy="57" r="1.6" fill="#cfe0ee"/><circle cx="76" cy="159" r="0.8" fill="#cfe0ee"/><circle cx="280" cy="13" r="1.1" fill="#cfe0ee"/><circle cx="103" cy="41" r="1.6" fill="#cfe0ee"/><circle cx="237" cy="153" r="1.1" fill="#cfe0ee"/><circle cx="150" cy="146" r="1.1" fill="#cfe0ee"/><circle cx="222" cy="38" r="0.8" fill="#cfe0ee"/><circle cx="311" cy="28" r="1.6" fill="#cfe0ee"/><circle cx="164" cy="95" r="1.6" fill="#cfe0ee"/><circle cx="257" cy="132" r="1.6" fill="#cfe0ee"/><circle cx="105" cy="83" r="0.8" fill="#cfe0ee"/><circle cx="186" cy="139" r="1.1" fill="#cfe0ee"/><circle cx="265" cy="22" r="1.6" fill="#cfe0ee"/><circle cx="283" cy="60" r="1.1" fill="#cfe0ee"/><circle cx="128" cy="7" r="1.1" fill="#cfe0ee"/><circle cx="179" cy="60" r="1.1" fill="#cfe0ee"/><circle cx="21" cy="112" r="1.1" fill="#cfe0ee"/><circle cx="196" cy="80" r="1.6" fill="#cfe0ee"/><polygon points="196,104 229,109 229,99" fill="#8a4722" stroke="#8a4722" stroke-width=".7"/><polygon points="196,104 196,104 229,109" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 224,119 229,109" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 196,104 224,119" fill="#8a4722" stroke="#8a4722" stroke-width=".7"/><polygon points="196,104 217,130 224,119" fill="#8a4722" stroke="#8a4722" stroke-width=".7"/><polygon points="196,104 196,104 217,130" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 207,135 217,130" fill="#8a4722" stroke="#8a4722" stroke-width=".7"/><polygon points="196,104 196,104 207,135" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 196,134 207,135" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 196,104 196,134" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 185,134 196,134" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 196,104 185,134" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 176,128 185,134" fill="#e9b27c" stroke="#e9b27c" stroke-width=".7"/><polygon points="196,104 196,104 176,128" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 169,120 176,128" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 196,104 169,120" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 164,110 169,120" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 196,104 164,110" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 164,99 164,110" fill="#e9b27c" stroke="#e9b27c" stroke-width=".7"/><polygon points="196,104 196,104 164,99" fill="#e9b27c" stroke="#e9b27c" stroke-width=".7"/><polygon points="196,104 169,89 164,99" fill="#e9b27c" stroke="#e9b27c" stroke-width=".7"/><polygon points="196,104 196,104 169,89" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 176,79 169,89" fill="#e9b27c" stroke="#e9b27c" stroke-width=".7"/><polygon points="196,104 196,104 176,79" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 185,73 176,79" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 196,104 185,73" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 196,71 185,73" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 196,104 196,71" fill="#8a4722" stroke="#8a4722" stroke-width=".7"/><polygon points="196,104 208,75 196,71" fill="#8a4722" stroke="#8a4722" stroke-width=".7"/><polygon points="196,104 196,104 208,75" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 215,80 208,75" fill="#8a4722" stroke="#8a4722" stroke-width=".7"/><polygon points="196,104 196,104 215,80" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,104 224,88 215,80" fill="#8a4722" stroke="#8a4722" stroke-width=".7"/><polygon points="196,104 196,104 224,88" fill="#8a4722" stroke="#8a4722" stroke-width=".7"/><polygon points="196,104 229,99 224,88" fill="#8a4722" stroke="#8a4722" stroke-width=".7"/><polygon points="196,104 196,104 229,99" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="229,109 257,125 262,104" fill="#5a2e18" stroke="#5a2e18" stroke-width=".7"/><polygon points="229,109 224,119 257,125" fill="#5a2e18" stroke="#5a2e18" stroke-width=".7"/><polygon points="224,119 246,142 257,125" fill="#331b12" stroke="#331b12" stroke-width=".7"/><polygon points="224,119 217,130 246,142" fill="#5a2e18" stroke="#5a2e18" stroke-width=".7"/><polygon points="217,130 229,160 246,142" fill="#5a2e18" stroke="#5a2e18" stroke-width=".7"/><polygon points="217,130 207,135 229,160" fill="#8a4722" stroke="#8a4722" stroke-width=".7"/><polygon points="207,135 208,166 229,160" fill="#8a4722" stroke="#8a4722" stroke-width=".7"/><polygon points="207,135 196,134 208,166" fill="#8a4722" stroke="#8a4722" stroke-width=".7"/><polygon points="196,134 186,169 208,166" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,134 185,134 186,169" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="185,134 165,155 186,169" fill="#e9b27c" stroke="#e9b27c" stroke-width=".7"/><polygon points="185,134 176,128 165,155" fill="#e9b27c" stroke="#e9b27c" stroke-width=".7"/><polygon points="176,128 147,144 165,155" fill="#e9b27c" stroke="#e9b27c" stroke-width=".7"/><polygon points="176,128 169,120 147,144" fill="#4f7db4" stroke="#4f7db4" stroke-width=".7"/><polygon points="169,120 137,125 147,144" fill="#a9b9dc" stroke="#a9b9dc" stroke-width=".7"/><polygon points="169,120 164,110 137,125" fill="#4f7db4" stroke="#4f7db4" stroke-width=".7"/><polygon points="164,110 136,104 137,125" fill="#a9b9dc" stroke="#a9b9dc" stroke-width=".7"/><polygon points="164,110 164,99 136,104" fill="#4f7db4" stroke="#4f7db4" stroke-width=".7"/><polygon points="164,99 138,84 136,104" fill="#a9b9dc" stroke="#a9b9dc" stroke-width=".7"/><polygon points="164,99 169,89 138,84" fill="#e9b27c" stroke="#e9b27c" stroke-width=".7"/><polygon points="169,89 148,63 138,84" fill="#4f7db4" stroke="#4f7db4" stroke-width=".7"/><polygon points="169,89 176,79 148,63" fill="#4f7db4" stroke="#4f7db4" stroke-width=".7"/><polygon points="176,79 164,50 148,63" fill="#e9b27c" stroke="#e9b27c" stroke-width=".7"/><polygon points="176,79 185,73 164,50" fill="#e9b27c" stroke="#e9b27c" stroke-width=".7"/><polygon points="185,73 185,43 164,50" fill="#e9b27c" stroke="#e9b27c" stroke-width=".7"/><polygon points="185,73 196,71 185,43" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,71 207,45 185,43" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="196,71 208,75 207,45" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="208,75 227,52 207,45" fill="#5a2e18" stroke="#5a2e18" stroke-width=".7"/><polygon points="208,75 215,80 227,52" fill="#8a4722" stroke="#8a4722" stroke-width=".7"/><polygon points="215,80 245,63 227,52" fill="#5a2e18" stroke="#5a2e18" stroke-width=".7"/><polygon points="215,80 224,88 245,63" fill="#8a4722" stroke="#8a4722" stroke-width=".7"/><polygon points="224,88 256,84 245,63" fill="#331b12" stroke="#331b12" stroke-width=".7"/><polygon points="224,88 229,99 256,84" fill="#5a2e18" stroke="#5a2e18" stroke-width=".7"/><polygon points="229,99 262,104 256,84" fill="#331b12" stroke="#331b12" stroke-width=".7"/><polygon points="229,99 229,109 262,104" fill="#5a2e18" stroke="#5a2e18" stroke-width=".7"/><polygon points="262,104 287,120 287,88" fill="#1c1210" stroke="#1c1210" stroke-width=".7"/><polygon points="262,104 257,125 287,120" fill="#1c1210" stroke="#1c1210" stroke-width=".7"/><polygon points="257,125 276,150 287,120" fill="#1c1210" stroke="#1c1210" stroke-width=".7"/><polygon points="257,125 246,142 276,150" fill="#331b12" stroke="#331b12" stroke-width=".7"/><polygon points="246,142 255,174 276,150" fill="#331b12" stroke="#331b12" stroke-width=".7"/><polygon points="246,142 229,160 255,174" fill="#331b12" stroke="#331b12" stroke-width=".7"/><polygon points="229,160 227,190 255,174" fill="#331b12" stroke="#331b12" stroke-width=".7"/><polygon points="229,160 208,166 227,190" fill="#5a2e18" stroke="#5a2e18" stroke-width=".7"/><polygon points="208,166 196,196 227,190" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="208,166 186,169 196,196" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="186,169 165,190 196,196" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="186,169 165,155 165,190" fill="#4f7db4" stroke="#4f7db4" stroke-width=".7"/><polygon points="165,155 137,174 165,190" fill="#4f7db4" stroke="#4f7db4" stroke-width=".7"/><polygon points="165,155 147,144 137,174" fill="#4f7db4" stroke="#4f7db4" stroke-width=".7"/><polygon points="147,144 116,150 137,174" fill="#4f7db4" stroke="#4f7db4" stroke-width=".7"/><polygon points="147,144 137,125 116,150" fill="#4f7db4" stroke="#4f7db4" stroke-width=".7"/><polygon points="137,125 105,120 116,150" fill="#e8eef4" stroke="#e8eef4" stroke-width=".7"/><polygon points="137,125 136,104 105,120" fill="#a9b9dc" stroke="#a9b9dc" stroke-width=".7"/><polygon points="136,104 105,88 105,120" fill="#a9b9dc" stroke="#a9b9dc" stroke-width=".7"/><polygon points="136,104 138,84 105,88" fill="#a9b9dc" stroke="#a9b9dc" stroke-width=".7"/><polygon points="138,84 116,58 105,88" fill="#e8eef4" stroke="#e8eef4" stroke-width=".7"/><polygon points="138,84 148,63 116,58" fill="#e8eef4" stroke="#e8eef4" stroke-width=".7"/><polygon points="148,63 137,34 116,58" fill="#4f7db4" stroke="#4f7db4" stroke-width=".7"/><polygon points="148,63 164,50 137,34" fill="#4f7db4" stroke="#4f7db4" stroke-width=".7"/><polygon points="164,50 165,18 137,34" fill="#4f7db4" stroke="#4f7db4" stroke-width=".7"/><polygon points="164,50 185,43 165,18" fill="#e9b27c" stroke="#e9b27c" stroke-width=".7"/><polygon points="185,43 196,12 165,18" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="185,43 207,45 196,12" fill="#c8763a" stroke="#c8763a" stroke-width=".7"/><polygon points="207,45 227,18 196,12" fill="#8a4722" stroke="#8a4722" stroke-width=".7"/><polygon points="207,45 227,52 227,18" fill="#8a4722" stroke="#8a4722" stroke-width=".7"/><polygon points="227,52 255,34 227,18" fill="#5a2e18" stroke="#5a2e18" stroke-width=".7"/><polygon points="227,52 245,63 255,34" fill="#5a2e18" stroke="#5a2e18" stroke-width=".7"/><polygon points="245,63 276,58 255,34" fill="#331b12" stroke="#331b12" stroke-width=".7"/><polygon points="245,63 256,84 276,58" fill="#331b12" stroke="#331b12" stroke-width=".7"/><polygon points="256,84 287,88 276,58" fill="#1c1210" stroke="#1c1210" stroke-width=".7"/><polygon points="256,84 262,104 287,88" fill="#331b12" stroke="#331b12" stroke-width=".7"/><path d="M0 206L60 188L118 200L190 182L262 198L340 180V250H0z" fill="#5b6275"/><path d="M0 206L60 188L118 200L84 250H0z" fill="#7d8599"/><path d="M190 182L262 198L230 250H150z" fill="#454b5d"/><path d="M250 196l5-30h9l5 30z" fill="#c9cedb"/><path d="M249 160q10 10 21-4z" fill="#e6e9f0"/><path d="M284 200v-18h28v18z" fill="#aab1c2"/><g transform="translate(112 92) scale(3.5)"><path d="M-19-3L-14-4L-4 1L6-5Q15-9 19-6Q17-1 8 3L2 5L4 15L0 16L-5 5L-12 6L-8 2z" fill="#e6e9f0" stroke="#0d1020" stroke-width="1"/><path d="M-4 1L6-5Q15-9 19-6L6 0z" fill="#fff"/></g><path d="M4 82L44 84" stroke="#7fe0d0" stroke-width="3" opacity=".6"/><use href="#t-mB" x="27" y="203" width="34" height="34"/><use href="#t-mR" x="65" y="207" width="34" height="34"/><use href="#t-mY" x="103" y="203" width="34" height="34"/><use href="#t-mP" x="141" y="207" width="34" height="34"/></svg></div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="สารบัญ">
+    <p>สารบัญ</p>
+    <ol>
+      <li><a href="#summary">สรุป 1 นาที</a></li>
+      <li><a href="#box">ในกล่องมีอะไร</a></li>
+      <li><a href="#setup">เตรียมเกม</a></li>
+      <li><a href="#board">อ่านกระดานของคุณ</a></li>
+      <li><a href="#turn">ในตาของคุณ</a></li>
+      <li><a href="#shuttle">ใช้กระสวย</a></li>
+      <li><a href="#basic">แอ็กชันพื้นฐาน 5 แบบ</a></li>
+      <li><a href="#launch">ปล่อยยาน & โบนัส</a></li>
+      <li><a href="#ships">ยานแต่ละแบบให้อะไร</a></li>
+      <li><a href="#end">จบเกม & นับแต้ม</a></li>
+      <li><a href="#tips">เคล็ดลับมือใหม่</a></li>
+      <li class="sep">ใช้ตอนเล่น</li>
+      <li><a href="#tools">เตรียมเกม & สมุดคะแนน</a></li>
+      <li><a href="#faq">ข้อที่ชอบเถียงกัน</a></li>
+      <li><a href="#glossary">ศัพท์</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="summary">
+      <div class="sec-head"><span class="tag">เริ่มที่นี่</span><h2>สรุปทั้งเกมใน 1 นาที</h2></div>
+      <div class="callout">
+        <h3>ในตาของคุณ เลือกทำ 1 อย่าง</h3>
+        <ol>
+          <li><b>หยิบไทล์</b> ส่วนใหญ่ได้นักบุกเบิกมารอที่โลก</li>
+          <li><b>ใช้กระสวย</b> พาคนจากโลกไปดาวอังคาร หรือจากดาวอังคารไปขึ้นยาน แล้วได้ผลท้ายการ์ด</li>
+          <li><b>ทิ้งไทล์</b> กี่ใบก็ได้ แลกแอ็กชันพื้นฐานใบละ 1 ครั้ง</li>
+        </ol>
+      </div>
+      <div class="callout blue">
+        <h3>จบและชนะ</h3>
+        <p>ยานที่คนครบจะบินตอนจบตา พอมีคนปล่อย<b>ลำที่ 4</b> หรือกองจั่วกระสวยกองใดกองหนึ่งหมด เล่นให้ครบรอบแล้วนับแต้ม ใครมากสุดชนะ</p>
+      </div>
+      <div class="formula" aria-label="สูตรแต้ม">
+        <div class="fm end"><small>ยานที่บินไปแล้ว</small><b>ตามการ์ดแต่ละลำ</b></div>
+        <div class="fm end"><small>แถบชื่อเสียง</small><b>0 · 1 · 2 · 4 · 6</b></div>
+        <div class="fm end"><small>คนบนยานที่ยังไม่บิน</small><b>1 / คน</b></div>
+      </div>
+      <p class="note">แต้มทั้งหมดนับ<b>หลังจบเกมเท่านั้น</b> · ใช้ <a href="#tools">สมุดคะแนน</a> ท้ายหน้าคิดให้ได้</p>
+      <div class="callout green">
+        <h3>เช็กก่อนว่ากล่องเป็นฉบับไหน</h3>
+        <p>เล่มนี้เขียนตาม<b>ฉบับแรก ปี 2018</b> ฉบับที่ 2 (ปี 2022) มีคำว่า "2nd EDITION" ใต้ชื่อเกมบนหน้ากล่อง และปรับกติกาบางข้อ เช่น แถบชื่อเสียงยาวขึ้น และใช้ Adapt 2 ครั้งแลกแอ็กชันพื้นฐาน 1 ครั้งได้ <span class="unverified">ยังไม่ยืนยัน</span> ถ้ากล่องพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+      </div>
+    </section>
+
+    <section id="box">
+      <div class="sec-head"><span class="tag">อุปกรณ์</span><h2>ในกล่องมีอะไร</h2></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>ชิ้นส่วน</th><th class="num">จำนวน</th><th>ใช้ทำอะไร</th></tr></thead>
+        <tbody>
+          <tr><td>ไทล์นักบุกเบิก <span class="en">Settler tile</span></td><td class="num">30</td><td>รับคนใหม่ มีไทล์เริ่มเกม 4 ใบ ซึ่งเป็นรูปคน + ยาน</td></tr>
+          <tr><td>กระสวยโลก <span class="en">Earth Shuttle</span></td><td class="num">30</td><td>การ์ดหลังสีน้ำเงิน พาคนจากโลกไปดาวอังคาร</td></tr>
+          <tr><td>กระสวยดาวอังคาร <span class="en">Mars Shuttle</span></td><td class="num">30</td><td>การ์ดหลังสีแดง พาคนจากดาวอังคารไปขึ้นยาน</td></tr>
+          <tr><td>ยาน <span class="en">Settlers Ship</span></td><td class="num">30</td><td>การ์ดหลังสีเทา ปล่อยแล้วเป็นแต้ม</td></tr>
+          <tr><td>นักบุกเบิก <span class="en">Settler meeple</span></td><td class="num">52</td><td><div class="toks"><svg class="ic" aria-hidden="true"><use href="#t-mB"/></svg><svg class="ic" aria-hidden="true"><use href="#t-mR"/></svg><svg class="ic" aria-hidden="true"><use href="#t-mY"/></svg><svg class="ic" aria-hidden="true"><use href="#t-mP"/></svg></div>ฟ้า แดง เหลือง ม่วง สีละ 13</td></tr>
+          <tr><td>กระดานผู้เล่น <span class="en">Player board</span></td><td class="num">4</td><td>คนละ 1 แผ่น</td></tr>
+          <tr><td>ลูกบาศก์ไม้ <span class="en">Reputation marker</span></td><td class="num">4</td><td>เดินบนแถบชื่อเสียง</td></tr>
+        </tbody>
+      </table></div>
+      <p class="prose">ไทล์และกระสวยทุกใบมี<b>ชนิด</b>อยู่มุมซ้ายบน มี 5 ชนิด ดูจากสีและรูปในวงกลม</p>
+      <div class="kinds"><span><svg class="ic" aria-hidden="true"><use href="#t-tB"/></svg>ฟ้า</span><span><svg class="ic" aria-hidden="true"><use href="#t-tR"/></svg>แดง</span><span><svg class="ic" aria-hidden="true"><use href="#t-tY"/></svg>เหลือง</span><span><svg class="ic" aria-hidden="true"><use href="#t-tP"/></svg>ม่วง</span><span><svg class="ic" aria-hidden="true"><use href="#t-tG"/></svg>เทา</span></div>
+      <p class="note">อย่าสับสน: <b>สีของคน</b>มี 4 สี ส่วน<b>ชนิดของการ์ด</b>มี 5 ชนิด เป็นคนละเรื่องกัน ตัวการ์ดไม่มีข้อความ ใช้สัญลักษณ์ล้วน</p>
+    </section>
+
+    <section id="setup">
+      <div class="sec-head"><span class="tag">ก่อนเริ่ม</span><h2>เตรียมเกม</h2></div>
+      <figure class="figure"><div class="scroll"><svg class="wide" viewBox="0 0 640 284" role="img" aria-label="แถวกลางโต๊ะจากบนลงล่าง ยาน 3 ใบ กระสวยดาวอังคาร 4 ใบ กระสวยโลก 4 ใบ ไทล์ 4 ใบ"><rect x="18" y="14" width="76" height="46" rx="6" fill="#6d7280" stroke="#0d1020"/><rect x="16" y="12" width="76" height="46" rx="6" fill="#6d7280" stroke="#0d1020"/><rect x="14" y="10" width="76" height="46" rx="6" fill="#6d7280" stroke="#0d1020"/><rect x="112" y="10" width="76" height="46" rx="6" fill="#1a2440" stroke="#6d7280" stroke-width="2"/><use href="#t-ship" x="133" y="16" width="34" height="34"/><rect x="196" y="10" width="76" height="46" rx="6" fill="#1a2440" stroke="#6d7280" stroke-width="2"/><use href="#t-ship" x="217" y="16" width="34" height="34"/><rect x="280" y="10" width="76" height="46" rx="6" fill="#1a2440" stroke="#6d7280" stroke-width="2"/><use href="#t-ship" x="301" y="16" width="34" height="34"/><text x="462" y="31.0" font-size="16" text-anchor="start"  class="s-fg disp">ยาน</text><text x="462" y="51.0" font-size="13.5" text-anchor="start"  class="s-muted">กอง + เปิด 3</text><rect x="18" y="76" width="50" height="66" rx="6" fill="#b23527" stroke="#0d1020"/><rect x="16" y="74" width="50" height="66" rx="6" fill="#b23527" stroke="#0d1020"/><rect x="14" y="72" width="50" height="66" rx="6" fill="#b23527" stroke="#0d1020"/><rect x="112" y="72" width="50" height="66" rx="6" fill="#1a2440" stroke="#b23527" stroke-width="2"/><use href="#t-tP" x="116" y="76" width="20" height="20"/><use href="#t-mY" x="139" y="77" width="18" height="18"/><use href="#t-aP" x="125" y="108" width="24" height="24"/><rect x="196" y="72" width="50" height="66" rx="6" fill="#1a2440" stroke="#b23527" stroke-width="2"/><use href="#t-tB" x="200" y="76" width="20" height="20"/><use href="#t-mR" x="223" y="77" width="18" height="18"/><use href="#t-aR" x="209" y="108" width="24" height="24"/><rect x="280" y="72" width="50" height="66" rx="6" fill="#1a2440" stroke="#b23527" stroke-width="2"/><use href="#t-tR" x="284" y="76" width="20" height="20"/><use href="#t-mB" x="307" y="77" width="18" height="18"/><use href="#t-aG" x="293" y="108" width="24" height="24"/><rect x="364" y="72" width="50" height="66" rx="6" fill="#1a2440" stroke="#b23527" stroke-width="2"/><use href="#t-tG" x="368" y="76" width="20" height="20"/><use href="#t-mW" x="391" y="77" width="18" height="18"/><use href="#t-aM" x="377" y="108" width="24" height="24"/><text x="462" y="103.0" font-size="16" text-anchor="start"  class="s-fg disp">กระสวยดาวอังคาร</text><text x="462" y="123.0" font-size="13.5" text-anchor="start"  class="s-muted">กอง + เปิด 4</text><rect x="18" y="154" width="50" height="66" rx="6" fill="#2659a8" stroke="#0d1020"/><rect x="16" y="152" width="50" height="66" rx="6" fill="#2659a8" stroke="#0d1020"/><rect x="14" y="150" width="50" height="66" rx="6" fill="#2659a8" stroke="#0d1020"/><rect x="112" y="150" width="50" height="66" rx="6" fill="#1a2440" stroke="#2659a8" stroke-width="2"/><use href="#t-tY" x="116" y="154" width="20" height="20"/><use href="#t-mB" x="139" y="155" width="18" height="18"/><use href="#t-aA" x="125" y="186" width="24" height="24"/><rect x="196" y="150" width="50" height="66" rx="6" fill="#1a2440" stroke="#2659a8" stroke-width="2"/><use href="#t-tG" x="200" y="154" width="20" height="20"/><use href="#t-mW" x="223" y="155" width="18" height="18"/><use href="#t-aR" x="209" y="186" width="24" height="24"/><rect x="280" y="150" width="50" height="66" rx="6" fill="#1a2440" stroke="#2659a8" stroke-width="2"/><use href="#t-tB" x="284" y="154" width="20" height="20"/><use href="#t-mR" x="307" y="155" width="18" height="18"/><use href="#t-aD" x="293" y="186" width="24" height="24"/><rect x="364" y="150" width="50" height="66" rx="6" fill="#1a2440" stroke="#2659a8" stroke-width="2"/><use href="#t-tR" x="368" y="154" width="20" height="20"/><use href="#t-mY" x="391" y="155" width="18" height="18"/><use href="#t-aR" x="377" y="186" width="24" height="24"/><text x="462" y="181.0" font-size="16" text-anchor="start"  class="s-fg disp">กระสวยโลก</text><text x="462" y="201.0" font-size="13.5" text-anchor="start"  class="s-muted">กอง + เปิด 4</text><rect x="18" y="232" width="76" height="46" rx="6" fill="#c9962a" stroke="#0d1020"/><rect x="16" y="230" width="76" height="46" rx="6" fill="#c9962a" stroke="#0d1020"/><rect x="14" y="228" width="76" height="46" rx="6" fill="#c9962a" stroke="#0d1020"/><rect x="112" y="228" width="76" height="46" rx="6" fill="#1a2440" stroke="#c9962a" stroke-width="2"/><use href="#t-mR" x="119" y="238" width="26" height="26"/><text x="150" y="256" font-size="15" text-anchor="middle" fill="#f2f3f7" class="">+</text><use href="#t-ship" x="157" y="239" width="24" height="24"/><rect x="196" y="228" width="76" height="46" rx="6" fill="#1a2440" stroke="#c9962a" stroke-width="2"/><use href="#t-mY" x="203" y="238" width="26" height="26"/><text x="234" y="256" font-size="15" text-anchor="middle" fill="#f2f3f7" class="">+</text><use href="#t-ship" x="241" y="239" width="24" height="24"/><rect x="280" y="228" width="76" height="46" rx="6" fill="#1a2440" stroke="#c9962a" stroke-width="2"/><use href="#t-mB" x="287" y="238" width="26" height="26"/><text x="318" y="256" font-size="15" text-anchor="middle" fill="#f2f3f7" class="">+</text><use href="#t-ship" x="325" y="239" width="24" height="24"/><rect x="364" y="228" width="76" height="46" rx="6" fill="#1a2440" stroke="#c9962a" stroke-width="2"/><use href="#t-mP" x="371" y="238" width="26" height="26"/><text x="402" y="256" font-size="15" text-anchor="middle" fill="#f2f3f7" class="">+</text><use href="#t-ship" x="409" y="239" width="24" height="24"/><text x="462" y="249.0" font-size="16" text-anchor="start"  class="s-fg disp">ไทล์</text><text x="462" y="269.0" font-size="13.5" text-anchor="start"  class="s-muted">กอง 26 + ไทล์เริ่มเกม 4</text></svg></div><figcaption>เรียงกลางโต๊ะตามเส้นทางของคน: ล่างสุดคือไทล์ บนสุดคือยาน</figcaption></figure>
+      <ol class="steps">
+        <li><div class="body"><h3>แจกกระดาน</h3><p>คนละ 1 แผ่น วางลูกบาศก์ที่ช่องซ้ายสุดของแถบชื่อเสียง</p></div></li>
+        <li><div class="body"><h3>เตรียมกองกลางนักบุกเบิก <span class="en">Supply</span></h3><p>นับตามจำนวนผู้เล่น ที่เหลือเก็บเข้ากล่อง</p>
+          <div class="tbl-wrap"><table class="small"><thead><tr><th>ผู้เล่น</th><th class="num">2 คน</th><th class="num">3 คน</th><th class="num">4 คน</th></tr></thead><tbody><tr><td>ใช้สีละ</td><td class="num">7</td><td class="num">10</td><td class="num">13</td></tr><tr><td>รวม 4 สี</td><td class="num">28</td><td class="num">40</td><td class="num">52</td></tr><tr><td>เก็บเข้ากล่องสีละ</td><td class="num">6</td><td class="num">3</td><td class="num">0</td></tr></tbody></table></div></div></li>
+        <li><div class="body"><h3>วางไทล์ <span class="en">Settler tiles</span></h3><p>หาไทล์เริ่มเกม 4 ใบ (รูปคน + ยาน) วางหงายกลางโต๊ะ อีก 26 ใบสับแล้ววางคว่ำเป็นกอง</p></div></li>
+        <li><div class="body"><h3>วางกระสวย <span class="en">Shuttles</span></h3><p>สับกองโลกและกองดาวอังคารแยกกัน เปิดกองละ 4 ใบ เป็น 2 แถวเหนือไทล์</p></div></li>
+        <li><div class="body"><h3>วางยาน <span class="en">Settlers Ships</span></h3><p>สับ แล้วเปิด 3 ใบเป็นแถวบนสุด</p></div></li>
+        <li><div class="body"><h3>เลือกยานลำแรก</h3><p>แจกยานคนละ 4 ใบ เลือก 2 ใบวางคว่ำบนช่องยานทั้งสองของกระดาน อีก 2 ใบคืนกองแล้วสับ จากนั้นทุกคนหงายพร้อมกัน</p></div></li>
+        <li><div class="body"><h3>หาคนเริ่ม</h3><p>คนที่ดูหนังหรือซีรีส์ไซไฟล่าสุดเริ่มก่อน แล้ววนตามเข็มนาฬิกา</p></div></li>
+      </ol>
+    </section>
+
+    <section id="board">
+      <div class="sec-head"><span class="tag">กระดานส่วนตัว</span><h2>อ่านกระดานของคุณ</h2></div>
+      <figure class="figure"><div class="scroll"><svg class="wide" viewBox="0 0 640 356" role="img" aria-label="กระดานผู้เล่น มีช่องไทล์ 3 ช่อง โลก ดาวอังคาร ช่องยาน 2 ช่อง แถบชื่อเสียง 13 ช่อง และคอลัมน์กระสวย 5 ชนิด"><rect width="640" height="356" rx="14" fill="#0d1428"/><rect x="24" y="14" width="108" height="30" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="142" y="14" width="108" height="30" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="260" y="14" width="108" height="30" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><text x="388" y="34" font-size="14" text-anchor="start" fill="#aab4cc" class="">ไทล์ของคุณ สูงสุด 3 ใบ</text><circle cx="110" cy="140" r="64" fill="#1f3f86"/><path d="M65.2 114.4L103.6 92L122.8 120.8L97.2 146.4L74.8 143.2zM122.8 162.4L154.8 146.4L148.4 175.2L126 188z" fill="#2f7d5b" opacity=".8"/><text x="110" y="136" font-size="20" text-anchor="middle" fill="#f2f3f7" class="disp">โลก</text><text x="110" y="160" font-size="14" text-anchor="middle" fill="#f2f3f7" class="">สูงสุด 6 คน</text><circle cx="292" cy="118" r="54" fill="#a93226"/><path d="M259.6 91L297.4 80.2L308.2 99.1zM286.6 147.7L324.4 134.2L313.6 155.8z" fill="#8a241b"/><text x="292" y="114" font-size="17" text-anchor="middle" fill="#f2f3f7" class="disp">ดาวอังคาร</text><text x="292" y="137" font-size="14" text-anchor="middle" fill="#f2f3f7" class="">สูงสุด 5 คน</text><path d="M182 130L226 124" stroke="#fff" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><path d="M-7-6L3 0L-7 6" transform="translate(226 124) rotate(-8)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M354 104L398 90" stroke="#fff" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><path d="M-7-6L3 0L-7 6" transform="translate(398 90) rotate(-18)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M352 144L398 168" stroke="#fff" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><path d="M-7-6L3 0L-7 6" transform="translate(398 168) rotate(28)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="412" y="58" width="116" height="66" rx="7" fill="#24324f" stroke="#7fb0c8" stroke-width="1.500"/><rect x="412" y="144" width="116" height="66" rx="7" fill="#24324f" stroke="#7fb0c8" stroke-width="1.500"/><use href="#t-ship" x="451" y="63" width="38" height="38"/><use href="#t-ship" x="451" y="149" width="38" height="38"/><text x="470" y="115" font-size="13" text-anchor="middle" fill="#f2f3f7" class="">ยานช่องบน</text><text x="470" y="201" font-size="13" text-anchor="middle" fill="#f2f3f7" class="">ยานช่องล่าง</text><path d="M470 127V141M465 131l5-5 5 5M465 137l5 5 5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><use href="#t-mW" x="534" y="68" width="28" height="28"/><use href="#t-mW" x="566" y="68" width="28" height="28"/><use href="#t-mW" x="598" y="68" width="28" height="28"/><text x="580" y="112" font-size="13" text-anchor="middle" fill="#aab4cc" class="">สีเดียวกัน 3 คน</text><use href="#t-mB" x="533" y="158" width="24" height="24"/><use href="#t-mR" x="557" y="158" width="24" height="24"/><use href="#t-mY" x="581" y="158" width="24" height="24"/><use href="#t-mP" x="605" y="158" width="24" height="24"/><text x="580" y="199" font-size="13" text-anchor="middle" fill="#aab4cc" class="">ครบ 4 สี</text><rect x="24" y="248" width="30" height="30" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="72" y="248" width="30" height="30" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="108" y="248" width="30" height="30" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><use href="#t-gear" x="112.2" y="252.2" width="21.599999999999998" height="21.599999999999998"/><rect x="144" y="248" width="30" height="30" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="192" y="248" width="30" height="30" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="228" y="248" width="30" height="30" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><use href="#t-gear" x="232.2" y="252.2" width="21.599999999999998" height="21.599999999999998"/><rect x="264" y="248" width="30" height="30" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="312" y="248" width="30" height="30" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="348" y="248" width="30" height="30" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><use href="#t-gear" x="352.2" y="252.2" width="21.599999999999998" height="21.599999999999998"/><rect x="384" y="248" width="30" height="30" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="432" y="248" width="30" height="30" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="468" y="248" width="30" height="30" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="504" y="248" width="30" height="30" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><use href="#t-ship" x="506.1" y="250.1" width="25.8" height="25.8"/><path d="M72 243V237H174V243" fill="none" stroke="#7fb0c8" stroke-width="1.500"/><circle cx="123.0" cy="235" r="9" fill="#f4b77c"/><text x="123.0" y="239" text-anchor="middle" font-size="12" class="tagf" fill="#171a26">1</text><path d="M192 243V237H294V243" fill="none" stroke="#7fb0c8" stroke-width="1.500"/><circle cx="243.0" cy="235" r="9" fill="#f4b77c"/><text x="243.0" y="239" text-anchor="middle" font-size="12" class="tagf" fill="#171a26">2</text><path d="M312 243V237H414V243" fill="none" stroke="#7fb0c8" stroke-width="1.500"/><circle cx="363.0" cy="235" r="9" fill="#f4b77c"/><text x="363.0" y="239" text-anchor="middle" font-size="12" class="tagf" fill="#171a26">4</text><path d="M432 243V237H534V243" fill="none" stroke="#7fb0c8" stroke-width="1.500"/><circle cx="483.0" cy="235" r="9" fill="#f4b77c"/><text x="483.0" y="239" text-anchor="middle" font-size="12" class="tagf" fill="#171a26">6</text><rect x="30" y="254" width="18" height="18" rx="2" fill="#fff" stroke="#171a26" stroke-width="1.500"/><text x="546" y="268" font-size="14" text-anchor="start" fill="#aab4cc" class="">แถบชื่อเสียง</text><rect x="24" y="296" width="86" height="46" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><use href="#t-tB" x="51" y="303" width="32" height="32"/><rect x="116" y="296" width="86" height="46" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><use href="#t-tR" x="143" y="303" width="32" height="32"/><rect x="208" y="296" width="86" height="46" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><use href="#t-tY" x="235" y="303" width="32" height="32"/><rect x="300" y="296" width="86" height="46" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><use href="#t-tP" x="327" y="303" width="32" height="32"/><rect x="392" y="296" width="86" height="46" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><use href="#t-tG" x="419" y="303" width="32" height="32"/><text x="490" y="316" font-size="14" text-anchor="start" fill="#aab4cc" class="">กระสวยที่ใช้แล้ว</text><text x="490" y="335" font-size="14" text-anchor="start" fill="#aab4cc" class="">แยก 5 ชนิด</text></svg></div><figcaption>ภาพย่อของกระดาน คนเดินตามลูกศรเท่านั้น: โลก → ดาวอังคาร → ยาน และข้ามไปมาระหว่างยาน 2 ลำได้ด้วยแอ็กชันย้าย</figcaption></figure>
+      <div class="prose"><ul>
+        <li><b>โลก</b>รับได้ 6 คน <b>ดาวอังคาร</b>รับได้ 5 คน</li>
+        <li><b>ช่องยานบน</b> ต้องการคน<b>สีเดียวกัน 3 คน</b></li>
+        <li><b>ช่องยานล่าง</b> ต้องการคน<b>ครบ 4 สี สีละ 1 คน</b></li>
+        <li>เงื่อนไขติดกับช่อง ไม่ได้ติดกับการ์ดยาน ยานใบไหนวางช่องไหนก็ได้</li>
+      </ul></div>
+      <div class="callout"><h3>คนที่ไม่มีที่ลง "หลงในอวกาศ" <span class="en">Lost in space</span></h3><p>ปลายทางเต็ม หรือสีไม่เข้าเงื่อนไขของยาน คนนั้นกลับกองกลางทันที ถ้ารับคนใหม่ตอนโลกเต็มก็เสียคนใหม่ไป จะไล่คนเดิมออกเพื่อให้มีที่ไม่ได้</p></div>
+    </section>
+
+    <section id="turn">
+      <div class="sec-head"><span class="tag">กติกาหลัก</span><h2>ในตาของคุณ</h2></div>
+      <p class="prose">เลือกทำ <b>1 ใน 3 อย่าง</b> แล้วเช็กยานที่เต็ม เติมของกลางโต๊ะ และส่งตาให้คนซ้ายมือ</p>
+      <div class="types">
+        <div class="type"><h3>1 · หยิบไทล์ <span class="en">Choose a Settler tile</span></h3><p>หยิบไทล์หงาย 1 ใบ วางเหนือกระดาน แล้วทำตามผลบนไทล์ มีได้<b>สูงสุด 3 ใบ</b> ถ้าเต็มต้องทิ้งของเก่า 1 ใบก่อน (ไม่ได้อะไรจากการทิ้งนี้)</p></div>
+        <div class="type"><h3>2 · ใช้กระสวย <span class="en">Use a Shuttle</span></h3><p>หยิบกระสวยหงาย 1 ใบที่คุณมีคนครบตามการ์ด ย้ายคน แล้วทำตามผลท้ายการ์ด ดูละเอียดที่ <a href="#shuttle">ใช้กระสวย</a></p></div>
+        <div class="type"><h3>3 · ทิ้งไทล์ <span class="en">Discard Settler tiles</span></h3><p>ทิ้งไทล์ของตัวเอง 1–3 ใบ ได้<a href="#basic">แอ็กชันพื้นฐาน</a>ใบละ 1 ครั้ง ทำซ้ำแบบเดิมหรือคละแบบก็ได้</p></div>
+      </div>
+      <h3>หัวใจของเกม: ชนิดเดียวกันยิ่งเยอะยิ่งคูณ</h3>
+      <figure class="figure"><div class="scroll"><svg class="wide" viewBox="0 0 640 194" role="img" aria-label="ไทล์ชนิดแดงใบแรกได้ผล 1 ครั้ง ใบที่สองได้ 2 ครั้ง ใบที่สามได้ 3 ครั้ง"><rect x="8" y="4" width="200" height="186" rx="12" class="s-surface2"/><text x="108" y="28" font-size="16" text-anchor="middle"  class="s-fg disp">ใบแรก</text><rect x="18" y="42" width="56" height="42" rx="6" fill="#1a2440" stroke="#f4b77c" stroke-width="3" /><use href="#t-tR" x="21" y="51" width="24" height="24"/><use href="#t-mR" x="46" y="51" width="24" height="24"/><rect x="80" y="42" width="56" height="42" rx="6" fill="none" stroke="#7f8aa5" stroke-width="1.5" stroke-dasharray="4 4"/><rect x="142" y="42" width="56" height="42" rx="6" fill="none" stroke="#7f8aa5" stroke-width="1.5" stroke-dasharray="4 4"/><text x="108" y="122" font-size="30" text-anchor="middle"  class="s-acc tagf">×1</text><use href="#t-mR" x="95" y="135" width="26" height="26"/><text x="108" y="175" font-size="13.5" text-anchor="middle"  class="s-muted">รับ 1 คน</text><rect x="220" y="4" width="200" height="186" rx="12" class="s-surface2"/><text x="320" y="28" font-size="16" text-anchor="middle"  class="s-fg disp">ใบที่ 2</text><rect x="230" y="42" width="56" height="42" rx="6" fill="#1a2440" stroke="#7f8aa5" stroke-width="1.5" /><use href="#t-tR" x="233" y="51" width="24" height="24"/><use href="#t-mR" x="258" y="51" width="24" height="24"/><rect x="292" y="42" width="56" height="42" rx="6" fill="#1a2440" stroke="#f4b77c" stroke-width="3" /><use href="#t-tR" x="295" y="51" width="24" height="24"/><use href="#t-mR" x="320" y="51" width="24" height="24"/><rect x="354" y="42" width="56" height="42" rx="6" fill="none" stroke="#7f8aa5" stroke-width="1.5" stroke-dasharray="4 4"/><text x="320" y="122" font-size="30" text-anchor="middle"  class="s-acc tagf">×2</text><use href="#t-mR" x="292" y="135" width="26" height="26"/><use href="#t-mR" x="322" y="135" width="26" height="26"/><text x="320" y="175" font-size="13.5" text-anchor="middle"  class="s-muted">รับ 2 คน</text><rect x="432" y="4" width="200" height="186" rx="12" class="s-surface2"/><text x="532" y="28" font-size="16" text-anchor="middle"  class="s-fg disp">ใบที่ 3</text><rect x="442" y="42" width="56" height="42" rx="6" fill="#1a2440" stroke="#7f8aa5" stroke-width="1.5" /><use href="#t-tR" x="445" y="51" width="24" height="24"/><use href="#t-mR" x="470" y="51" width="24" height="24"/><rect x="504" y="42" width="56" height="42" rx="6" fill="#1a2440" stroke="#7f8aa5" stroke-width="1.5" /><use href="#t-tR" x="507" y="51" width="24" height="24"/><use href="#t-mR" x="532" y="51" width="24" height="24"/><rect x="566" y="42" width="56" height="42" rx="6" fill="#1a2440" stroke="#f4b77c" stroke-width="3" /><use href="#t-tR" x="569" y="51" width="24" height="24"/><use href="#t-mR" x="594" y="51" width="24" height="24"/><text x="532" y="122" font-size="30" text-anchor="middle"  class="s-acc tagf">×3</text><use href="#t-mR" x="489" y="135" width="26" height="26"/><use href="#t-mR" x="519" y="135" width="26" height="26"/><use href="#t-mR" x="549" y="135" width="26" height="26"/><text x="532" y="175" font-size="13.5" text-anchor="middle"  class="s-muted">รับ 3 คน</text></svg></div><figcaption>นับใบที่เพิ่งวางด้วย ไทล์นับกับไทล์ กระสวยนับกับกระสวย ไม่นับข้ามกัน</figcaption></figure>
+      <div class="prose"><ul>
+        <li><b>ไทล์</b> มีได้ 3 ใบ จึงคูณได้สูงสุด ×3 และหายไปเมื่อทิ้งไทล์</li>
+        <li><b>กระสวย</b> วางแล้วอยู่ถาวร ไม่จำกัดจำนวน ใบที่ 4 ของชนิดเดียวกันก็ ×4</li>
+        <li>ถ้าผลมีให้เลือก เลือกต่างกันในแต่ละครั้งได้ เช่น ไทล์ "แดงหรือเหลือง" ×2 รับแดง 1 เหลือง 1 ได้</li>
+        <li>โลกจะเต็มหรือกองกลางหมดสีนั้น ก็ยังหยิบไทล์หรือการ์ดได้ แค่ไม่ได้คน</li>
+      </ul></div>
+      <h3>ตัวอย่างผลบนไทล์ <span class="en">Settler tile effects</span></h3>
+      <div class="types" id="tilefx">
+        <div class="type"><div class="toks"><svg class="ic" aria-hidden="true"><use href="#t-mB"/></svg><b>/</b><svg class="ic" aria-hidden="true"><use href="#t-mR"/></svg></div><p>รับฟ้า <b>หรือ</b> แดง 1 คน มาที่โลก</p></div>
+        <div class="type"><div class="toks"><svg class="ic" aria-hidden="true"><use href="#t-mR"/></svg><b>/</b><svg class="ic" aria-hidden="true"><use href="#t-aP"/></svg></div><p>รับแดง 1 คน <b>หรือ</b> ชื่อเสียง +1</p></div>
+        <div class="type"><div class="toks"><svg class="ic" aria-hidden="true"><use href="#t-mB"/></svg><b>/</b><svg class="ic" aria-hidden="true"><use href="#t-aM"/></svg></div><p>รับฟ้า 1 คน <b>หรือ</b> ย้ายคน 1 ครั้ง</p></div>
+        <div class="type"><div class="toks"><svg class="ic" aria-hidden="true"><use href="#t-mY"/></svg><b>+</b><svg class="ic" aria-hidden="true"><use href="#t-aD"/></svg></div><p>รับเหลือง 1 คน <b>และ</b> จั่วยาน 1 ใบขึ้นมือ (แบบนี้คือไทล์เริ่มเกม)</p></div>
+      </div>
+      <h3>ลำดับตอนจบตา <span class="en">End of turn</span></h3>
+      <ol class="steps">
+        <li><div class="body"><h3>ปล่อยยานที่คนครบ</h3><p>ทำแอ็กชันให้จบทั้งหมดก่อน แล้วค่อย<a href="#launch">ปล่อยยาน</a></p></div></li>
+        <li><div class="body"><h3>เช็กการ์ดบนมือ <span class="en">Hand limit</span></h3><p>ถือยานได้ไม่เกิน 4 ใบ ใบที่เกินสอดใต้กองจั่วยาน เรียงลำดับเองได้</p></div></li>
+        <li><div class="body"><h3>เติมกลางโต๊ะ <span class="en">Refill</span></h3><p>เติมให้ครบ ไทล์ 4 · กระสวยโลก 4 · กระสวยดาวอังคาร 4 · ยาน 3 ถ้ากองไทล์หมด สับไทล์ที่ทิ้งเป็นกองใหม่</p></div></li>
+      </ol>
+    </section>
+
+    <section id="shuttle">
+      <div class="sec-head"><span class="tag">แอ็กชันที่ 2</span><h2>ใช้กระสวย</h2></div>
+      <ol class="steps">
+        <li><div class="body"><h3>เช็กเงื่อนไขบนหัวการ์ด</h3><ul><li><b>กระสวยโลก</b> ต้องมีคนตามสีและจำนวนที่<b>โลก</b></li><li><b>กระสวยดาวอังคาร</b> ต้องมีคนที่<b>ดาวอังคาร</b></li><li>คน<b>สีขาว</b> ใช้สีอะไรก็ได้</li><li>มีรูปไทล์กากบาท ต้องทิ้งไทล์ 1 ใบด้วย ไม่มีไทล์ก็ใช้ใบนี้ไม่ได้</li></ul></div></li>
+        <li><div class="body"><h3>วางการ์ดใต้กระดาน</h3><p>ลงคอลัมน์ที่ชนิดตรงกัน การ์ดซ้อนเหลื่อมกันให้เห็นหัวการ์ดทุกใบ</p></div></li>
+        <li><div class="body"><h3>ย้ายคน</h3><p>ย้ายเฉพาะคนที่การ์ดระบุ โลก → ดาวอังคาร หรือดาวอังคาร → ยาน จะแบ่งไปยานทั้งสองลำก็ได้ การย้ายนี้<b>ไม่คูณ</b></p></div></li>
+        <li><div class="body"><h3>ทำตามผลท้ายการ์ด</h3><p>ทำเท่ากับจำนวนกระสวยชนิดนั้นใต้กระดาน รวมใบนี้ ไม่อยากทำก็ได้</p></div></li>
+      </ol>
+      <figure class="figure"><div class="scroll"><svg class="wide" viewBox="0 0 640 222" role="img" aria-label="ฟ้าขึ้นยานช่องบนที่มีฟ้าสองคนแล้ว ส่วนแดงขึ้นลำไหนไม่ได้จึงกลับกองกลาง"><rect width="640" height="222" rx="14" fill="#0d1428"/><rect x="18" y="38" width="92" height="138" rx="9" fill="#24324f" stroke="#ff6a5c" stroke-width="2"/><use href="#t-tB" x="24" y="44" width="28" height="28"/><use href="#t-mB" x="56" y="46" width="24" height="24"/><use href="#t-mR" x="80" y="46" width="24" height="24"/><use href="#t-aG" x="47" y="133" width="34" height="34"/><text x="64" y="26" font-size="13" text-anchor="middle" fill="#aab4cc" class="">การ์ดที่ใช้</text><text x="64" y="196" font-size="13" text-anchor="middle" fill="#aab4cc" class="">ผล: พื้นฐาน 1 ครั้ง</text><circle cx="222" cy="108" r="54" fill="#a93226"/><path d="M189.6 81L227.4 70.2L238.2 89.1zM216.6 137.7L254.4 124.2L243.6 145.8z" fill="#8a241b"/><use href="#t-mB" x="188" y="92" width="32" height="32"/><use href="#t-mR" x="224" y="92" width="32" height="32"/><text x="222" y="184" font-size="14" text-anchor="middle" fill="#f2f3f7" class="">ดาวอังคาร</text><path d="M268 82L386 58" stroke="#6fd79c" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><path d="M-7-6L3 0L-7 6" transform="translate(386 58) rotate(-11)" fill="none" stroke="#6fd79c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M276 120L372 132" stroke="#ff9a90" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><path d="M-7-6L3 0L-7 6" transform="translate(372 132) rotate(7)" fill="none" stroke="#ff9a90" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="400" y="18" width="104" height="64" rx="7" fill="#24324f" stroke="#7fb0c8" stroke-width="1.500"/><rect x="400" y="146" width="104" height="64" rx="7" fill="#24324f" stroke="#7fb0c8" stroke-width="1.500"/><use href="#t-mB" x="411" y="37" width="26" height="26"/><use href="#t-mB" x="438" y="37" width="26" height="26"/><circle cx="480" cy="50" r="13" fill="none" stroke="#6fd79c" stroke-width="2" stroke-dasharray="4 3"/><use href="#t-mR" x="406" y="166" width="24" height="24"/><use href="#t-mY" x="430" y="166" width="24" height="24"/><use href="#t-mP" x="454" y="166" width="24" height="24"/><circle cx="490" cy="178" r="11" fill="none" stroke="#aab4cc" stroke-width="1.500" stroke-dasharray="4 3"/><text x="516" y="44" font-size="14" text-anchor="start" fill="#6fd79c" class="">ฟ้า: ขึ้นลำบน</text><text x="516" y="64" font-size="13" text-anchor="start" fill="#aab4cc" class="">ครบ 3 ฟ้า</text><use href="#t-mR" x="381" y="121" width="26" height="26"/><text x="414" y="130" font-size="14" text-anchor="start" fill="#ff9a90" class="">แดง: หลงในอวกาศ</text><text x="516" y="172" font-size="13" text-anchor="start" fill="#aab4cc" class="">ลำล่างมีแดงแล้ว</text><text x="516" y="191" font-size="13" text-anchor="start" fill="#aab4cc" class="">รับแดงซ้ำไม่ได้</text></svg></div><figcaption>ตัวอย่าง: กระสวยดาวอังคารพาฟ้าและแดงขึ้นยาน แต่มีที่ให้แค่ฟ้า</figcaption></figure>
+      <h3>ผลท้ายการ์ด <span class="en">Shuttle effects</span></h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>สัญลักษณ์</th><th>ทำอะไร</th></tr></thead>
+        <tbody>
+          <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-aR"/></svg><span>รับคน<br><span class="en">Recruit</span></span></div></td><td>รับคนจากกองกลางมาที่โลก 1 คน ตามสีบนการ์ด สีขาว = เลือกสีเอง</td></tr>
+          <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-a2"/></svg><span>รับคนสองสี<br><span class="en">Bicolor Recruit</span></span></div></td><td>รับ 1 คน เลือก 1 จาก 2 สีในรูป (มีแบบฟ้า/ม่วง และแดง/เหลือง)</td></tr>
+          <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-aA"/></svg><span>เปลี่ยนสี<br><span class="en">Adapt</span></span></div></td><td>คืนคนบนกระดาน 1 คน แล้ววางอีกสีจากกองกลางแทนที่เดิม ถ้ารูปมีสี เลือกได้ 2 ทาง: เปลี่ยน<b>สีนั้นเป็นสีอะไรก็ได้</b> หรือเปลี่ยน<b>สีอะไรก็ได้เป็นสีนั้น</b></td></tr>
+          <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-aM"/></svg><span>ย้าย<br><span class="en">Move</span></span></div></td><td>ย้ายคน 1 คน ไป 1 ช่วง</td></tr>
+          <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-aP"/></svg><span>ชื่อเสียง<br><span class="en">Reputation</span></span></div></td><td>เดินแถบชื่อเสียง 1 ช่อง</td></tr>
+          <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-aD"/></svg><span>จั่วยาน<br><span class="en">Draw</span></span></div></td><td>หยิบยานจากแถว หรือใบบนสุดของกอง ขึ้นมือ</td></tr>
+          <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-aG"/></svg><span>พื้นฐาน<br><span class="en">Basic</span></span></div></td><td>เลือกแอ็กชันพื้นฐานแบบใดก็ได้ ถ้าคูณ เลือกต่างกันแต่ละครั้งได้</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="basic">
+      <div class="sec-head"><span class="tag">แอ็กชันที่ 3</span><h2>แอ็กชันพื้นฐาน 5 แบบ <span class="en">Basic Actions</span></h2></div>
+      <p class="prose">ได้จาก 3 ทาง: ทิ้งไทล์ · รูปเฟืองท้ายกระสวย · หยุดที่ช่องเฟืองบนแถบชื่อเสียง</p>
+      <div class="types">
+        <div class="type"><h3><svg class="ic" aria-hidden="true"><use href="#t-aR"/></svg> รับคน <span class="en">Recruit</span></h3><p>รับสีใดก็ได้ 1 คน มาที่โลก</p></div>
+        <div class="type"><h3><svg class="ic" aria-hidden="true"><use href="#t-aA"/></svg> เปลี่ยนสี <span class="en">Adapt</span></h3><p>เปลี่ยนคนบนกระดาน 1 คนเป็นสีใดก็ได้ รวมถึงคนบนยาน</p></div>
+        <div class="type"><h3><svg class="ic" aria-hidden="true"><use href="#t-aM"/></svg> ย้าย <span class="en">Move</span></h3><p>ย้าย 1 คน: โลก → ดาวอังคาร, ดาวอังคาร → ยาน หรือยานลำหนึ่ง → อีกลำ</p></div>
+        <div class="type"><h3><svg class="ic" aria-hidden="true"><use href="#t-aP"/></svg> ชื่อเสียง <span class="en">Reputation</span></h3><p>เดินแถบชื่อเสียง 1 ช่อง</p></div>
+        <div class="type"><h3><svg class="ic" aria-hidden="true"><use href="#t-aD"/></svg> จั่วยาน <span class="en">Draw</span></h3><p>หยิบยานจากแถว หรือใบบนสุดของกอง ขึ้นมือ</p></div>
+      </div>
+      <div class="callout green"><h3>ตัวอย่าง</h3><p>ทิ้งไทล์ 3 ใบ ได้ 3 แอ็กชัน: รับม่วงมาที่โลก → ย้ายม่วงไปดาวอังคาร → ย้ายม่วงขึ้นยานล่าง ยานครบ 4 สีพอดี บินตอนจบตา</p></div>
+    </section>
+
+    <section id="launch">
+      <div class="sec-head"><span class="tag">กติกาสำคัญ</span><h2>ปล่อยยาน และโบนัส</h2></div>
+      <h3>ยานบินแล้วทำ 3 ขั้นตามลำดับ <span class="en">Completed Settlers Ship</span></h3>
+      <ol class="steps">
+        <li><div class="body"><h3>คืนคนบนยานเข้ากองกลาง</h3><p>คนที่โลกและดาวอังคารอยู่ที่เดิม</p></div></li>
+        <li><div class="body"><h3>รับผลมุมขวาล่างของการ์ดยาน</h3><p>ถ้ามี แล้ววางการ์ดหงายข้างกระดาน เก็บไว้นับแต้ม</p></div></li>
+        <li><div class="body"><h3>หายานลำใหม่</h3><p>หยิบยานจากแถวกลางโต๊ะ 1 ใบขึ้นมือ แล้วเลือกยานจากมือ 1 ใบวางช่องที่ว่าง ใบที่เพิ่งหยิบหรือใบเก่าก็ได้</p></div></li>
+      </ol>
+      <h3>ปล่อยยานได้ทันทีแม้คนไม่ครบ มี 2 ทาง</h3>
+      <div class="types">
+        <div class="type"><h3>ครบชุด 5 ชนิด <span class="en">Row Bonus</span></h3><div class="toks"><svg class="ic" aria-hidden="true"><use href="#t-tB"/></svg><svg class="ic" aria-hidden="true"><use href="#t-tR"/></svg><svg class="ic" aria-hidden="true"><use href="#t-tY"/></svg><svg class="ic" aria-hidden="true"><use href="#t-tP"/></svg><svg class="ic" aria-hidden="true"><use href="#t-tG"/></svg></div><p>ทุกครั้งที่กระสวยใต้กระดานครบ 5 ชนิด 1 แถว เลือกยานของคุณ 1 ลำบินทันที ทำได้หลายรอบ แถวที่ 2 ต้องมีชนิดละ 2 ใบ</p></div>
+        <div class="type"><h3>ชื่อเสียงสุดแถบ <span class="en">Maximum Reputation</span></h3><div class="toks"><svg class="ic" aria-hidden="true"><use href="#t-aP"/></svg></div><p>ลูกบาศก์ถึงช่องสุดท้าย เลือกยานของคุณ 1 ลำบินทันที ได้ครั้งเดียวต่อเกม เพราะเดินต่อไม่ได้แล้ว</p></div>
+      </div>
+      <p class="prose">ยานที่เลือกจะมีคนไม่ครบ หรือ<b>ว่างเปล่า</b>ก็ได้ ทำ 3 ขั้นเหมือนกันทุกอย่าง และนับเป็น 1 ใน 4 ลำด้วย</p>
+      <h3>แถบชื่อเสียง <span class="en">Reputation track</span></h3>
+      <figure class="figure"><div class="scroll"><svg class="wide" viewBox="0 0 640 196" role="img" aria-label="แถบชื่อเสียงจากช่องเริ่ม แล้วอีก 12 ก้าว ช่วงละ 3 ก้าว ให้ 1 2 4 และ 6 แต้ม"><rect width="640" height="196" rx="14" fill="#0d1428"/><rect x="14" y="66" width="38" height="38" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="67" y="66" width="38" height="38" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="110" y="66" width="38" height="38" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><use href="#t-gear" x="115.32" y="71.32" width="27.36" height="27.36"/><rect x="153" y="66" width="38" height="38" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="206" y="66" width="38" height="38" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="249" y="66" width="38" height="38" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><use href="#t-gear" x="254.32" y="71.32" width="27.36" height="27.36"/><rect x="292" y="66" width="38" height="38" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="345" y="66" width="38" height="38" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="388" y="66" width="38" height="38" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><use href="#t-gear" x="393.32" y="71.32" width="27.36" height="27.36"/><rect x="431" y="66" width="38" height="38" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="484" y="66" width="38" height="38" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="527" y="66" width="38" height="38" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><rect x="570" y="66" width="38" height="38" rx="7" fill="#17223c" stroke="#7fb0c8" stroke-width="1.500"/><use href="#t-ship" x="572.66" y="68.66" width="32.68" height="32.68"/><path d="M67 61V55H191V61" fill="none" stroke="#7fb0c8" stroke-width="1.500"/><circle cx="129.0" cy="53" r="13" fill="#f4b77c"/><text x="129.0" y="58.5" text-anchor="middle" font-size="16" class="tagf" fill="#171a26">1</text><path d="M206 61V55H330V61" fill="none" stroke="#7fb0c8" stroke-width="1.500"/><circle cx="268.0" cy="53" r="13" fill="#f4b77c"/><text x="268.0" y="58.5" text-anchor="middle" font-size="16" class="tagf" fill="#171a26">2</text><path d="M345 61V55H469V61" fill="none" stroke="#7fb0c8" stroke-width="1.500"/><circle cx="407.0" cy="53" r="13" fill="#f4b77c"/><text x="407.0" y="58.5" text-anchor="middle" font-size="16" class="tagf" fill="#171a26">4</text><path d="M484 61V55H608V61" fill="none" stroke="#7fb0c8" stroke-width="1.500"/><circle cx="546.0" cy="53" r="13" fill="#f4b77c"/><text x="546.0" y="58.5" text-anchor="middle" font-size="16" class="tagf" fill="#171a26">6</text><rect x="160.6" y="73.6" width="22.8" height="22.8" rx="2" fill="#fff" stroke="#171a26" stroke-width="1.500"/><path d="M172 110V126H268V112" fill="none" stroke="#6fd79c" stroke-width="3"/><path d="M262 118l6-8 6 8" fill="none" stroke="#6fd79c" stroke-width="3"/><path d="M172 110V160H311V112" fill="none" stroke="#ff9a90" stroke-width="3" stroke-dasharray="6 5"/><path d="M305 118l6-8 6 8" fill="none" stroke="#ff9a90" stroke-width="3"/><text x="327" y="134" font-size="14" text-anchor="start" fill="#6fd79c" class="">เดิน 2 หยุดที่เฟือง: ได้แอ็กชันพื้นฐาน</text><text x="327" y="164" font-size="14" text-anchor="start" fill="#ff9a90" class="">เดินครบ 3 เลยเฟือง: ไม่ได้แอ็กชัน</text><text x="14" y="24" font-size="13" text-anchor="start" fill="#aab4cc" class="">เริ่ม = 0 แต้ม</text><text x="626" y="24" font-size="13" text-anchor="end" fill="#aab4cc" class="">ช่องสุดท้าย: ยานบินทันที</text></svg></div><figcaption>เลขในวงกลมคือแต้มตอนจบของช่วงนั้น ช่องเฟืองอยู่ที่ก้าวที่ 2, 5 และ 8 ช่องสุดท้ายคือก้าวที่ 12</figcaption></figure>
+      <div class="prose"><ul>
+        <li>อยากได้แอ็กชันจากช่อง<b>เฟือง</b> ต้อง<b>หยุดที่ช่องนั้นพอดี</b> เดินผ่านไม่ได้อะไร</li>
+        <li>จะเดินไม่ครบเพื่อหยุดที่เฟืองก็ได้ แต่ก้าวที่เหลือของผลนั้นหายไป</li>
+        <li><b>ตัวอย่าง:</b> ได้ชื่อเสียง 3 และเฟืองอยู่ห่าง 2 ช่อง เลือกเดิน 2 แล้วรับแอ็กชันพื้นฐาน หรือเดินครบ 3 แล้วไม่ได้แอ็กชัน</li>
+      </ul></div>
+    </section>
+
+    <section id="ships">
+      <div class="sec-head"><span class="tag">ตารางเปิดดู</span><h2>ยานแต่ละแบบให้อะไร <span class="en">Settlers Ships</span></h2></div>
+      <p class="prose">แต้มอยู่มุมซ้ายล่าง ผลตอนบินอยู่มุมขวาล่าง ยานที่แต้มขึ้นกับสิ่งอื่น คิดจากสภาพ<b>ตอนจบเกม</b> ไม่ใช่ตอนที่บิน</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>ยาน</th><th class="num">แต้ม</th><th>ตัวอย่างและรายละเอียด</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="3">แต้มตายตัว</td></tr>
+          <tr><td>ยานเปล่า ไม่มีผล</td><td class="num">5</td><td>5 แต้มเสมอ</td></tr>
+          <tr><td>ยาน + ย้าย 2 ครั้ง</td><td class="num">4</td><td>ตอนบิน ย้ายคนได้ 2 ครั้ง</td></tr>
+          <tr><td>ยาน + รับคน</td><td class="num">4</td><td>ตอนบิน รับสีใดก็ได้ 1 คนมาที่โลก</td></tr>
+          <tr><td>ยาน + ชื่อเสียง</td><td class="num">4</td><td>ตอนบิน ชื่อเสียง +1</td></tr>
+          <tr><td>ยานลดคน (รูปคน −1)</td><td class="num">4</td><td>ใช้คนน้อยลง 1: ช่องบนใช้สีเดียวกัน 2 คน ช่องล่างใช้ 3 สีต่างกัน</td></tr>
+          <tr class="grp"><td colspan="3">แต้มตามของที่มีตอนจบ</td></tr>
+          <tr><td>กระสวยชนิดที่กำหนด</td><td class="num">2 / ใบ</td><td>มีกระสวยชนิดนั้นใต้กระดาน 3 ใบ = 6 แต้ม</td></tr>
+          <tr><td>คนสีที่กำหนดบนหัวกระสวย</td><td class="num">1 / คน</td><td>นับรูปคนสีนั้นที่<b>หัวการ์ด</b>ของกระสวยทุกใบ ไม่นับคนสีขาวและไม่นับรูปท้ายการ์ด เห็นเหลือง 4 รูป = 4 แต้ม <span class="unverified">ยังไม่ยืนยัน</span></td></tr>
+          <tr><td>กระสวยครบ 5 ชนิด</td><td class="num">6</td><td>มีครบอย่างน้อย 1 ชุด ได้ 6 แต้ม มี 2 ชุดก็ยังได้ 6</td></tr>
+          <tr><td>ชื่อเสียงนับอีกครั้ง</td><td class="num">0–6</td><td>แถบชื่อเสียงอยู่ช่วง 4 แต้ม ยานลำนี้ให้อีก 4 แต้ม</td></tr>
+          <tr><td>ไทล์ที่เหลือ</td><td class="num">2 / ใบ</td><td>เหลือไทล์เหนือกระดาน 2 ใบ = 4 แต้ม สูงสุด 6 แต้ม</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">ยาน "คนบนหัวกระสวย": คำตอบของสำนักพิมพ์บอกให้นับทุกรูปคนที่หัวการ์ด ยกเว้นสีขาว แต่คู่มืออังกฤษเขียนกำกวม และบางแหล่งอ่านว่านับสีละ 1 แต้ม ตกลงกันก่อนเริ่ม</p>
+    </section>
+
+    <section id="end">
+      <div class="sec-head"><span class="tag">ปิดเกม</span><h2>จบเกม และนับแต้ม</h2></div>
+      <div class="callout"><h3>เข้ารอบสุดท้ายเมื่อ <span class="en">End of the game</span></h3><ul><li>มีคนปล่อย<b>ยานลำที่ 4</b> ถ้าลำที่ 5 ครบในตาเดียวกัน ก็บินทั้งคู่</li><li>หรือกองจั่ว<b>กระสวยโลกหรือดาวอังคาร</b>กองใดกองหนึ่งหมด</li></ul><p>เล่นต่อจนครบรอบ ให้ทุกคนได้เล่นจำนวนตาเท่ากัน แล้วนับแต้ม</p></div>
+      <h3>แต้มมาจาก 3 ทาง <span class="en">Scoring</span></h3>
+      <div class="formula">
+        <div class="fm end"><small>1 · ยานที่บินไปแล้วทุกลำ</small><b>ตามการ์ด</b></div>
+        <div class="fm end"><small>2 · แถบชื่อเสียง</small><b>0 / 1 / 2 / 4 / 6</b></div>
+        <div class="fm end"><small>3 · คนบนยานที่ยังไม่บิน</small><b>1 / คน</b></div>
+      </div>
+      <h3>ตัวอย่างนับแต้ม 3 คน</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>ที่มา</th><th>มะลิ</th><th>ต้น</th><th>ฟ้า</th></tr></thead>
+        <tbody>
+          <tr><td>ยานที่บินแล้ว</td><td>5 + 4 + กระสวยฟ้า 3 ใบ (6) + คนเหลือง 3 รูป (3) = <b>18</b></td><td>4 + ครบ 5 ชนิด (6) + ไทล์ 2 ใบ (4) = <b>14</b></td><td>4 + ชื่อเสียงอีกครั้ง (6) = <b>10</b></td></tr>
+          <tr><td>ชื่อเสียง</td><td><b>2</b></td><td><b>4</b></td><td><b>6</b></td></tr>
+          <tr><td>คนบนยานที่ยังไม่บิน</td><td><b>1</b></td><td><b>3</b></td><td><b>2</b></td></tr>
+          <tr><td><b>รวม</b></td><td><b>21</b></td><td><b>21</b></td><td><b>18</b></td></tr>
+        </tbody>
+      </table></div>
+      <p class="prose">มะลิเสมอกับต้น จึงดูคนที่ดาวอังคาร มะลิมี 1 ต้นมี 2 <b>ต้นชนะ</b> แม้มะลิปล่อยยานครบ 4 ลำก่อน</p>
+      <h3>คะแนนเสมอ <span class="en">Tie</span></h3>
+      <p class="prose">ดูตามลำดับ: คนที่<b>ดาวอังคาร</b>มากกว่าชนะ → คนที่<b>โลก</b>มากกว่าชนะ → ยังเท่ากันคือเสมอ</p>
+    </section>
+
+    <section id="tips">
+      <div class="sec-head"><span class="tag">ไม่ใช่กติกา</span><h2>เคล็ดลับมือใหม่</h2></div>
+      <div class="prose"><ul>
+        <li><b>คิดย้อนจากยาน</b> ยานขาดเหลือง → หากระสวยดาวอังคารที่พาเหลือง → หากระสวยโลกที่พาเหลือง → หยิบไทล์ที่ให้เหลือง</li>
+        <li><b>เลือกทางกระสวยแต่เนิ่น ๆ</b> เน้นชนิดเดียวได้ผลคูณเยอะ เก็บครบ 5 ชนิดได้ปล่อยยานฟรี ทำทั้งสองทางพร้อมกันช้า</li>
+        <li><b>เก็บยานว่างไว้ให้โบนัส</b> ถ้าใกล้ครบ 5 ชนิดหรือใกล้สุดแถบชื่อเสียง ให้โบนัสปล่อยลำที่คนน้อย แล้วใส่คนในอีกลำ</li>
+        <li><b>ก่อนทิ้งไทล์ 3 ใบ</b> คิดว่าตัวคูณของไทล์จะกลับไปเริ่มที่ ×1</li>
+        <li><b>นับยานของเพื่อน</b> มีคนปล่อยครบ 3 ลำเมื่อไร เกมจบได้ในไม่กี่ตา</li>
+      </ul></div>
+    </section>
+
+    <section id="tools">
+      <div class="sec-head"><span class="tag">เครื่องมือ</span><h2>ตัวช่วยเตรียมเกม และสมุดคะแนน</h2></div>
+      <div class="tool">
+        <h3>ตัวช่วยเตรียมเกม</h3>
+        <div class="inrow">
+          <label><span class="field-l">จำนวนผู้เล่น (2–4)</span><input type="number" id="pad-n" min="2" max="4" value="2"></label>
+          <button type="button" class="btn" id="who-go">สุ่มคนเริ่ม</button>
+        </div>
+        <div><span class="field-l">ชื่อ เรียงตามที่นั่ง วนตามเข็มนาฬิกา</span><div class="names" id="names"></div></div>
+        <div class="callout green" id="who" aria-live="polite"></div>
+      </div>
+      <div class="tool">
+        <h3>สมุดคะแนน</h3>
+        <p>เลือกแบบของยานที่แต่ละคนปล่อยไปแล้ว ถ้ายานต้องนับของ จะมีช่องจำนวนขึ้นมา เบราว์เซอร์จำไว้ให้จนกว่าจะกดล้าง</p>
+        <div class="cards" id="pad"></div>
+        <div class="result" aria-live="polite"><b id="res-n">–</b><span id="res-t"></span><small id="res-s"></small></div>
+        <div class="inrow"><button type="button" class="btn" id="pad-demo">ดูตัวอย่าง</button><button type="button" class="btn" id="pad-clear">ล้างสมุด</button></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head"><span class="tag">จบดราม่า</span><h2>ข้อที่ชอบเถียงกัน</h2></div>
+      <div class="faq">
+        <details open><summary>ยานคนครบกลางตา บินเลยไหม</summary><p><span class="verdict">รอจบตา</span> ทำแอ็กชันและผลทั้งหมดให้เสร็จก่อน ยกเว้นโบนัสครบ 5 ชนิดและชื่อเสียงสุดแถบ ที่ให้ยานบินทันที</p></details>
+        <details><summary>ปล่อยยานที่ไม่มีคนเลยได้ไหม</summary><p><span class="verdict">ได้</span> เฉพาะตอนได้โบนัสครบ 5 ชนิดหรือชื่อเสียงสุดแถบ เลือกลำไหนก็ได้</p></details>
+        <details><summary>ทิ้งไทล์เพราะที่เต็ม ได้แอ็กชันพื้นฐานด้วยไหม</summary><p><span class="verdict">ไม่ได้</span> ได้เฉพาะเมื่อเลือกแอ็กชันที่ 3 การทิ้งเพื่อจ่ายค่าใช้กระสวยก็ไม่ได้เช่นกัน</p></details>
+        <details><summary>กระสวยชนิดเดียวกันมีได้แค่ 3 ใบหรือเปล่า</summary><p><span class="verdict">ไม่จำกัด</span> ขีดจำกัด 3 ใบเป็นของไทล์เท่านั้น</p></details>
+        <details><summary>ดาวอังคารเต็ม ยังใช้กระสวยโลกได้ไหม</summary><p><span class="verdict">ได้</span> คนที่ไม่มีที่ลงกลับกองกลาง แต่ยังได้วางการ์ดและได้ผลท้ายการ์ด</p></details>
+        <details><summary>กระสวยใบที่ 2 ของชนิดเดิม ย้ายคนสองรอบไหม</summary><p><span class="verdict">ไม่</span> ย้ายคนครั้งเดียวตามหัวการ์ด ที่คูณคือผลท้ายการ์ด</p></details>
+        <details><summary>กระสวยดาวอังคารที่ให้รับคน คนใหม่ไปอยู่ดาวอังคารไหม</summary><p><span class="verdict">ไม่</span> คนที่รับใหม่เริ่มที่โลกเสมอ</p></details>
+        <details><summary>ใช้ Adapt กับคนบนยานได้ไหม</summary><p><span class="verdict">ได้</span> แต่สีใหม่ต้องยังเข้าเงื่อนไขของช่องยานนั้น <span class="unverified">ยังไม่ยืนยัน</span> ข้อหลังพบในคำตอบนอกคู่มือแหล่งเดียว</p></details>
+        <details><summary>เปลี่ยนยานบนกระดานเป็นใบบนมือได้ไหม</summary><p><span class="verdict">ไม่ได้</span> วางยานใหม่ได้เมื่อลำเดิมบินไปแล้วเท่านั้น</p></details>
+        <details><summary>ได้โบนัสครบ 5 ชนิดพร้อมผลท้ายการ์ด ทำอะไรก่อน</summary><p><span class="verdict">ผลท้ายการ์ดก่อน</span> แล้วโบนัส แล้วยานที่คนครบ <span class="unverified">ยังไม่ยืนยัน</span> คู่มือไม่ได้เขียนลำดับนี้ไว้ชัด พบในคำตอบนอกคู่มือแหล่งเดียว</p></details>
+        <details><summary>แอ็กชันจากช่องเฟือง ใช้เดินแถบชื่อเสียงต่อได้ไหม</summary><p><span class="verdict">ได้</span> ชื่อเสียงเป็นหนึ่งในแอ็กชันพื้นฐาน</p></details>
+      </div>
+    </section>
+
+    <section id="glossary">
+      <div class="sec-head"><span class="tag">คำศัพท์</span><h2>ศัพท์</h2></div>
+      <dl class="gl">
+        <dt>แกนีมีด <span class="en">Ganymede</span></dt><dd>ดวงจันทร์ใหญ่สุดของดาวพฤหัส ในเกมเป็นฐานปล่อยยาน 2 ช่อง</dd>
+        <dt>นักบุกเบิก <span class="en">Settler</span></dt><dd>ตัวไม้รูปคน 4 สี ในคู่มือนี้เรียกสั้น ๆ ว่า "คน"</dd>
+        <dt>กระสวย <span class="en">Shuttle</span></dt><dd>การ์ดที่พาคนไปดาวถัดไป แล้วอยู่ใต้กระดานถาวร</dd>
+        <dt>ยาน <span class="en">Settlers Ship</span></dt><dd>การ์ดแต้ม วางบนช่องแกนีมีดรอคนขึ้น</dd>
+        <dt>ชนิด <span class="en">Type</span></dt><dd>สัญลักษณ์มุมซ้ายบนของไทล์และกระสวย มี 5 ชนิด ใช้คิดตัวคูณ</dd>
+        <dt>กองกลาง <span class="en">Supply</span></dt><dd>คนที่ยังไม่มีใครรับ มีจำกัดตามจำนวนผู้เล่น</dd>
+        <dt>หลงในอวกาศ <span class="en">Lost in space</span></dt><dd>คนที่ไม่มีที่ลง ต้องกลับกองกลาง</dd>
+        <dt>VP <span class="en">Victory points</span></dt><dd>แต้ม</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>คู่มือฉบับนี้เรียบเรียงเป็นภาษาไทยจาก<b>คู่มือทางการ Ganymede ภาษาอังกฤษของ Sorry We Are French ฉบับปี 2018</b> เทียบกับคำตอบของสำนักพิมพ์และรีวิว ออกแบบโดย Hope S. Hwang ภาพเกมจริงโดย Oliver Mootoo ภาพประกอบในหน้านี้วาดใหม่ทั้งหมดเพื่ออธิบายกติกา ชื่อไทยของชิ้นส่วนแปลเอง ถ้าตรงไหนต่างจากคู่มือในกล่องของคุณ ให้ยึดคู่มือในกล่อง</p>
+    <ul>
+      <li><a href="https://export.gigamic.com/wp-content/uploads/2021/04/Rules_Ganymede_EN_BD_140918.pdf" target="_blank" rel="noopener">คู่มือทางการ PDF ภาษาอังกฤษ (ปี 2018) · Gigamic</a></li>
+      <li><a href="https://sorryweare.fr/fr/game/ganymede/" target="_blank" rel="noopener">หน้าเกมและ FAQ ของ Sorry We Are French</a></li>
+      <li><a href="https://www.rulespal.com/ganymede/rulebook" target="_blank" rel="noopener">ข้อความคู่มือ</a> และ <a href="https://www.rulespal.com/ganymede/faq" target="_blank" rel="noopener">คำถามที่พบบ่อย · RulesPal</a></li>
+      <li><a href="https://geekdad.com/2019/02/ganymede-ready-for-launch/" target="_blank" rel="noopener">GeekDad</a> · <a href="https://opinionatedgamers.com/2020/04/17/ganymede-game-review-by-brandon-kempf/" target="_blank" rel="noopener">The Opinionated Gamers</a> · <a href="https://paradoxetemporel.fr/14375-ganymede-parez-a-decoller-chez-sorry-we-are-french.html" target="_blank" rel="noopener">ParadoxeTemporel</a></li>
+    </ul>
+    <p>ภาคเสริม Moon ขายแยก ไม่ได้รวมในคู่มือนี้</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='ganymede-pad-v1', MIN=2, MAX=4, SLOTS=6;
+const SUPPLY={2:7,3:10,4:13};
+/* แบบของยาน: f = แต้มตายตัว · x = แต้มต่อชิ้น (ถามจำนวน) · r = นับชื่อเสียงอีกครั้ง */
+const SHIP={
+  a:{t:'5 แต้ม',f:5},
+  b:{t:'4 แต้ม (มีผล หรือลดคน)',f:4},
+  c:{t:'2 ต่อกระสวยชนิดหนึ่ง',x:2,max:30,q:'มีชนิดนั้นกี่ใบ'},
+  d:{t:'1 ต่อคนสีหนึ่งบนหัวกระสวย',x:1,max:60,q:'เห็นกี่รูป'},
+  e:{t:'6 ถ้ากระสวยครบ 5 ชนิด',x:6,max:1,q:'ครบ = 1 ไม่ครบ = 0'},
+  g:{t:'ชื่อเสียงนับอีกครั้ง',r:1},
+  h:{t:'2 ต่อไทล์ที่เหลือ',x:2,max:3,q:'เหลือกี่ใบ'}
+};
+const REP=[[0,'ช่องเริ่ม (0)'],[1,'ก้าว 1–3 (1)'],[2,'ก้าว 4–6 (2)'],[4,'ก้าว 7–9 (4)'],[6,'ก้าว 10–12 (6)']];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,Math.floor(Number(v))||0));
+const blank=()=>({s:[],q:[],rep:0,on:'',mars:'',earth:''});
+
+/* ---------- คิดแต้ม ---------- */
+function score(p){
+  const rep=Number(p.rep)||0; let ships=0,n=0;
+  for(let i=0;i<SLOTS;i++){const k=SHIP[p.s[i]];if(!k)continue;n++;ships+=k.f?k.f:k.r?rep:k.x*clamp(p.q[i],0,k.max);}
+  const on=clamp(p.on,0,5);
+  return{n:n,ships:ships,rep:rep,on:on,total:ships+rep+on,mars:clamp(p.mars,0,5),earth:clamp(p.earth,0,6)};
+}
+function rank(r){
+  let w=r.map((x,i)=>i),by='';
+  [['total',''],['mars','เสมอ ตัดสินด้วยคนที่ดาวอังคาร'],['earth','เสมอ ตัดสินด้วยคนที่โลก']].forEach(k=>{
+    if(w.length<2)return;
+    const m=Math.max.apply(null,w.map(i=>r[i][k[0]])),nw=w.filter(i=>r[i][k[0]]===m);
+    if(nw.length<w.length&&k[1])by=k[1];
+    w=nw;
+  });
+  return{win:w,by:w.length>1?'เท่ากันทั้งดาวอังคารและโลก ถือว่าเสมอ':by};
+}
+
+let st;
+try{st=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){st=null;}
+if(!st||!Array.isArray(st.names)||!Array.isArray(st.p))st={n:2,names:[],p:[],start:-1};
+st.n=clamp(st.n,MIN,MAX);
+function fix(){for(let i=0;i<MAX;i++){const p=st.p[i];if(!p||!Array.isArray(p.s)||!Array.isArray(p.q))st.p[i]=blank();}}
+fix();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+const nm=p=>(st.names[p]||'').trim()||'ผู้เล่น '+(p+1);
+
+function drawNames(){let h='';for(let p=0;p<st.n;p++)h+='<input type="text" maxlength="20" data-name="'+p+'" value="'+esc(st.names[p]||'')+'" placeholder="ผู้เล่น '+(p+1)+'" aria-label="ชื่อผู้เล่น '+(p+1)+'">';$('names').innerHTML=h;}
+function drawWho(){
+  const s=SUPPLY[st.n],go=st.start>=0&&st.start<st.n;
+  $('who').innerHTML='<h3>'+(go?esc(nm(st.start))+' เริ่มก่อน':'เล่น '+st.n+' คน')+'</h3><ul>'
+    +'<li>นักบุกเบิกสีละ <b>'+s+'</b> คน รวม '+s*4+(s<13?' · เก็บเข้ากล่องสีละ '+(13-s):' · ใช้ครบทั้งกล่อง')+'</li>'
+    +'<li>เปิดกลางโต๊ะ: ไทล์เริ่มเกม 4 · กระสวยโลก 4 · กระสวยดาวอังคาร 4 · ยาน 3</li>'
+    +'<li>คนละ: กระดาน 1 · ลูกบาศก์ 1 ที่ช่องซ้ายสุด · ยาน 4 ใบ เลือก 2 คืน 2</li>'
+    +(go?'':'<li>คนเริ่ม: ดูหนังหรือซีรีส์ไซไฟล่าสุด หรือกดสุ่ม</li>')+'</ul>';
+}
+const num=(p,k,l,max)=>'<label><span class="field-l">'+l+'</span><input type="number" inputmode="numeric" min="0" max="'+max+'" data-p="'+p+'" data-k="'+k+'" value="'+esc(st.p[p][k])+'"></label>';
+function card(p){
+  const d=st.p[p]; let h='<h4 data-h="'+p+'"></h4><span class="field-l">ยานที่บินแล้ว</span>';
+  for(let i=0;i<SLOTS;i++){
+    const k=SHIP[d.s[i]];
+    if(i>0&&!k&&!SHIP[d.s[i-1]])break;
+    h+='<div class="srow"><select data-p="'+p+'" data-s="'+i+'" aria-label="ยานลำที่ '+(i+1)+' ผู้เล่น '+(p+1)+'"><option value="">ลำที่ '+(i+1)+' –</option>'
+      +Object.keys(SHIP).map(x=>'<option value="'+x+'"'+(d.s[i]===x?' selected':'')+'>'+SHIP[x].t+'</option>').join('')+'</select>'
+      +(k&&k.x?'<label><small>'+k.q+'</small><input type="number" inputmode="numeric" min="0" max="'+k.max+'" data-p="'+p+'" data-q="'+i+'" value="'+esc(d.q[i]===undefined||d.q[i]===null?'':d.q[i])+'"></label>':'')+'</div>';
+  }
+  h+='<label><span class="field-l">แถบชื่อเสียง</span><select data-p="'+p+'" data-k="rep">'+REP.map(r=>'<option value="'+r[0]+'"'+(Number(d.rep)===r[0]?' selected':'')+'>'+r[1]+'</option>').join('')+'</select></label>'
+    +'<div class="trio">'+num(p,'on','คนบนยานที่ยังไม่บิน',5)+num(p,'mars','คนที่ดาวอังคาร',5)+num(p,'earth','คนที่โลก',6)+'</div><p class="tot" data-t="'+p+'"></p>';
+  return h;
+}
+function drawPad(){let h='';for(let p=0;p<st.n;p++)h+='<div class="pcard" data-c="'+p+'">'+card(p)+'</div>';$('pad').innerHTML=h;totals();}
+function totals(){
+  const r=[];for(let p=0;p<st.n;p++)r.push(score(st.p[p]));
+  const any=r.some(x=>x.total>0),k=rank(r);
+  for(let p=0;p<st.n;p++){
+    $('pad').querySelector('[data-h="'+p+'"]').textContent=nm(p);
+    const t=$('pad').querySelector('[data-t="'+p+'"]');
+    t.innerHTML='ยาน '+r[p].ships+' + ชื่อเสียง '+r[p].rep+' + คนบนยาน '+r[p].on+' = <b>'+r[p].total+'</b>';
+    $('pad').querySelector('[data-c="'+p+'"]').classList.toggle('win',any&&k.win.includes(p));
+  }
+  $('res-n').textContent=any?r[k.win[0]].total:'–';
+  $('res-t').textContent=!any?'ใส่ยานและชื่อเสียงเพื่อดูผล':k.win.map(nm).join(' และ ')+(k.win.length>1?' เสมอกัน':' ชนะ');
+  $('res-s').textContent=any?k.by:'';
+}
+function all(){$('pad-n').value=st.n;drawNames();drawWho();drawPad();}
+$('names').addEventListener('input',e=>{const p=e.target.dataset.name;if(p===undefined)return;st.names[Number(p)]=e.target.value;save();drawWho();totals();});
+$('pad-n').addEventListener('change',()=>{st.n=clamp($('pad-n').value,MIN,MAX);if(st.start>=st.n)st.start=-1;save();all();});
+$('who-go').addEventListener('click',()=>{st.start=Math.floor(Math.random()*st.n);save();drawWho();});
+$('pad').addEventListener('input',e=>{
+  const d=e.target.dataset;if(d.p===undefined||d.s!==undefined)return;
+  const p=st.p[Number(d.p)];
+  if(d.q!==undefined)p.q[Number(d.q)]=e.target.value;else p[d.k]=e.target.value;
+  save();totals();
+});
+$('pad').addEventListener('change',e=>{
+  const d=e.target.dataset;if(d.s===undefined)return;
+  const n=Number(d.p),i=Number(d.s),p=st.p[n];
+  p.s[i]=e.target.value;p.q[i]='';
+  if(!e.target.value){p.s.splice(i,1);p.q.splice(i,1);}
+  save();$('pad').querySelector('[data-c="'+n+'"]').innerHTML=card(n);totals();
+  const f=$('pad').querySelector('[data-p="'+n+'"][data-q="'+i+'"]')||$('pad').querySelector('[data-p="'+n+'"][data-s="'+i+'"]');if(f)f.focus();
+});
+$('pad-clear').addEventListener('click',()=>{st.p=[];fix();save();drawPad();});
+$('pad-demo').addEventListener('click',()=>{
+  if(st.p.some(x=>score(x).total>0)&&!confirm('ตัวอย่างจะเขียนทับคะแนนที่กรอกไว้ ทำต่อไหม'))return;
+  st={n:3,names:['มะลิ','ต้น','ฟ้า'],start:-1,p:[
+    {s:['a','b','c','d'],q:['','',3,3],rep:2,on:1,mars:1,earth:2},
+    {s:['b','e','h'],q:['',1,2],rep:4,on:3,mars:2,earth:0},
+    {s:['b','g'],q:['',''],rep:6,on:2,mars:0,earth:3}]};
+  fix();save();all();
+});
+all();
+})();
+</script>
+</body></html>
