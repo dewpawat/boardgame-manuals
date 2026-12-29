@@ -1,0 +1,746 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- web-icons: favicon + ไอคอนหน้าจอโฮม (มาตรฐานทุกหน้า) --><link rel="icon" href="../icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="theme-color" content="#5f3c1f"></head><body>
+<title>Tonari ฉบับไทย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Chakra+Petch:wght@500;600&display=swap">
+<style>
+/* Layout: hero band (สีประจำเกม) + คอลัมน์อ่านพร้อมสารบัญด้านข้างแบบ sticky · เปลี่ยนเฉพาะค่าสีใน :root ให้เข้ากับกล่องเกม */
+:root{
+  --bg:#edf3f5;
+  --surface:#fbfdfe;
+  --surface-2:#d9e6ea;
+  --fg:#10222e;
+  --muted:#4d6470;
+  --line:#bfd2d9;
+  --accent:#a11f38;          /* แดงเข้มจากตัวอักษรหลังชื่อเกม */
+  --accent-strong:#c42f49;
+  --accent-soft:#f7dfe2;
+  --blue:#0f6088;
+  --blue-soft:#d5e9f2;
+  --green:#22704f;
+  --green-soft:#d6ebdf;
+  --band-1:#06182b;
+  --band-2:#0c5678;
+  --band-fg:#f2f7f8;
+  --gold:#ffc58a;            /* ฟ้ายามเช้าบนกล่อง */
+  --good:#1f7a4a;
+  --bad:#b92f2a;
+  --sea:#1583b8; --sea-line:#8fd6ee; --sea-empty:#0d5d88;
+  --font-display:"Mali","Leelawadee UI","Tahoma",sans-serif;
+  --font-body:"Sarabun","Leelawadee UI","Tahoma",sans-serif;
+  --font-tag:"Chakra Petch","Sarabun","Tahoma",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#08131c;--surface:#0f1f2b;--surface-2:#18303f;--fg:#e4eff3;--muted:#9bb4bf;--line:#27434f;
+    --accent:#ff8f9c;--accent-strong:#f0667a;--accent-soft:#3a1720;--blue:#7cc6ea;--blue-soft:#0f2e40;
+    --green:#7fd0a5;--green-soft:#123226;--band-1:#040d18;--band-2:#0a3a54;--band-fg:#f2f7f8;--gold:#ffc58a;
+    --good:#6fd79c;--bad:#ff8078;--sea:#126a96;--sea-line:#6bbad6;--sea-empty:#0a4060;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08131c;--surface:#0f1f2b;--surface-2:#18303f;--fg:#e4eff3;--muted:#9bb4bf;--line:#27434f;
+    --accent:#ff8f9c;--accent-strong:#f0667a;--accent-soft:#3a1720;--blue:#7cc6ea;--blue-soft:#0f2e40;
+    --green:#7fd0a5;--green-soft:#123226;--band-1:#040d18;--band-2:#0a3a54;--band-fg:#f2f7f8;--gold:#ffc58a;
+    --good:#6fd79c;--bad:#ff8078;--sea:#126a96;--sea-line:#6bbad6;--sea-empty:#0a4060;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.75}
+a{color:var(--accent)}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.3;text-wrap:balance;margin:0}
+h2{font-size:1.8rem}
+h3{font-size:1.2rem}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{background:linear-gradient(175deg,var(--band-1) 0%,var(--band-2) 100%);color:var(--band-fg);overflow:hidden}
+.hero .wrap{padding-block:40px 36px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.eyebrow{font-family:var(--font-tag);font-size:.82rem;letter-spacing:.08em;opacity:.85}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.4rem);margin-top:6px}
+.hero h1 span{display:block;font-size:.46em;color:var(--gold);margin-top:4px;font-weight:500}
+.hero .lede{margin-top:14px;font-size:1.06rem;max-width:34em;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:8px 14px;min-width:0}
+.fact b{display:block;font-family:var(--font-tag);font-size:1.3rem;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.fact small{font-size:.84rem;opacity:.85}
+.hero-art svg{width:100%;height:auto;display:block}
+.exp-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.xb{font-family:var(--font-tag);font-size:.76rem;font-weight:600;border-radius:999px;padding:2px 10px;color:#fff;text-decoration:none}
+
+/* layout */
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;padding-block:36px 64px}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;font-size:.92rem;max-height:calc(100vh - 32px);overflow:auto}
+.toc p{font-family:var(--font-tag);color:var(--muted);font-size:.78rem;letter-spacing:.08em;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.toc a{display:flex;gap:8px;align-items:center;padding:3px 10px;border-radius:8px;color:var(--fg);text-decoration:none}
+.toc a:hover,.toc a:focus-visible{background:var(--surface-2)}
+.toc a i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c,var(--muted))}
+.toc .sep{font-family:var(--font-tag);font-size:.72rem;color:var(--muted);letter-spacing:.08em;padding:10px 10px 2px}
+main{min-width:0;display:grid;gap:60px}
+section{display:grid;gap:16px;min-width:0;scroll-margin-top:16px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-head .tag{font-family:var(--font-tag);font-size:.78rem;color:var(--accent);letter-spacing:.08em}
+.prose{max-width:46em;display:grid;gap:12px}
+p.prose{display:block} /* <p> ที่มีตัวหนาข้างใน ห้ามเป็น grid ไม่งั้นข้อความแตกบรรทัด */
+.prose ul,.prose ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.en{font-family:var(--font-body);font-size:.85em;color:var(--muted);font-style:normal}
+
+.callout{background:var(--accent-soft);border-radius:14px;padding:16px 18px;max-width:48em}
+.callout.blue{background:var(--blue-soft)}
+.callout.green{background:var(--green-soft)}
+.callout h3{font-size:1.12rem;margin-bottom:6px}
+.callout ul,.callout ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.note{font-size:.9rem;color:var(--muted);max-width:48em}
+.unverified{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--bad);color:#fff;vertical-align:2px}
+.house{display:inline-block;font-family:var(--font-tag);font-size:.74rem;font-weight:600;border-radius:999px;padding:0 8px;background:var(--blue);color:#fff;vertical-align:2px}
+
+/* score formula chips */
+.formula{display:flex;flex-wrap:wrap;gap:10px;max-width:52em}
+.fm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px;min-width:0;flex:1 1 200px}
+.fm small{font-family:var(--font-tag);font-size:.74rem;letter-spacing:.06em;color:var(--muted)}
+.fm b{font-family:var(--font-tag);font-weight:600;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.fm.zero b{color:var(--bad)}
+.fm.end{background:var(--surface-2)}
+
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;margin:0}
+.figure figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.figure .scroll{overflow-x:auto}
+.figure svg{display:block;width:100%;height:auto}
+.figure svg.wide{min-width:560px}
+
+/* svg tokens: ใช้ class เหล่านี้ใน SVG เพื่อให้สีเปลี่ยนตามโหมดมืด */
+.s-fg{fill:var(--fg)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent-strong)} .s-good{fill:var(--good)} .s-bad{fill:var(--bad)} .s-blue{fill:var(--blue)}
+.s-surface{fill:var(--surface)} .s-surface2{fill:var(--surface-2)}
+.s-stroke-fg{stroke:var(--fg)} .s-stroke-muted{stroke:var(--muted)} .s-stroke-acc{stroke:var(--accent-strong)} .s-stroke-bad{stroke:var(--bad)}
+svg text{font-family:var(--font-body)}
+svg .disp{font-family:var(--font-display);font-weight:600}
+svg .tagf{font-family:var(--font-tag);font-weight:600}
+
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.type{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
+.type h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.08rem}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;counter-reset:s;max-width:52em}
+/* child combinators only: lists nested inside a step stay normal bullet lists */
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;position:relative;padding-bottom:20px}
+.steps>li::before{content:counter(s);font-family:var(--font-tag);font-weight:600;font-size:1.05rem;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--band-1);color:var(--gold);z-index:1}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.steps h3{font-size:1.12rem;margin-top:8px}
+.steps .body{display:grid;gap:6px;min-width:0}
+.steps .body ul{margin:0;padding-left:1.2em;display:grid;gap:4px;list-style:disc}
+.steps .body li{display:list-item;padding:0}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-tag);font-weight:600;background:var(--surface-2);font-size:.88rem;letter-spacing:.02em}
+tr:last-child td{border-bottom:0}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--font-tag);font-weight:600;text-align:center}
+tr.grp td{background:var(--surface-2);font-family:var(--font-display);font-size:1.02rem;padding-block:6px}
+td .zero{color:var(--bad);font-weight:600}
+
+.xhead{border-radius:16px;padding:18px;display:grid;gap:8px;color:#fff;background:var(--c)}
+.xhead h2{color:#fff}
+.xhead p{opacity:.95;max-width:46em}
+.xhead .tag{font-family:var(--font-tag);font-size:.78rem;letter-spacing:.08em;opacity:.9}
+.xmeta{display:flex;flex-wrap:wrap;gap:6px}
+.xmeta span{background:rgba(255,255,255,.16);border-radius:999px;padding:0 10px;font-family:var(--font-tag);font-size:.78rem}
+
+/* tools */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:inherit;font-family:var(--font-tag);font-weight:600;font-size:.9rem;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--band-1);border-color:var(--band-1);color:var(--gold)}
+.field-l{font-family:var(--font-tag);font-size:.78rem;color:var(--muted);letter-spacing:.05em;display:block;margin-bottom:4px}
+.inrow{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.inrow input[type=number]{font:inherit;font-family:var(--font-tag);font-weight:600;width:84px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;text-align:center;font-variant-numeric:tabular-nums}
+.chk{display:flex;align-items:center;gap:8px;font-size:.95rem;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--accent-strong)}
+.result{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--accent-soft);border-radius:12px;padding:12px 16px}
+.result b{font-family:var(--font-tag);font-size:2.4rem;font-weight:600;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums;grid-row:span 2}
+.result span{font-family:var(--font-tag);font-size:.95rem}
+.result small{color:var(--muted);font-size:.86rem}
+.pad input{font:inherit;width:100%;min-width:64px;height:38px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:0 8px}
+.pad input[type=number]{font-family:var(--font-tag);font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.pad td,.pad th{padding:6px 8px}
+.pad tfoot td{font-family:var(--font-tag);font-weight:600;font-size:1.1rem;background:var(--surface-2)}
+.pad .win{color:var(--good)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-width:52em}
+details summary{cursor:pointer;font-family:var(--font-display);font-size:1.05rem;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.faq{display:grid;gap:8px}
+.verdict{font-family:var(--font-tag);font-weight:600;color:var(--good)}
+dl.gl{display:grid;grid-template-columns:minmax(130px,max-content) minmax(0,1fr);gap:8px 18px;margin:0;max-width:52em}
+dl.gl dt{font-family:var(--font-display);font-weight:600}
+dl.gl dd{margin:0}
+
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted);font-size:.9rem}
+footer ul{margin:6px 0 0;padding-left:1.2em}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  .toc{position:static;max-height:none}
+  .toc ol{display:flex;flex-wrap:wrap;gap:6px}
+  .toc .sep{display:none}
+  .toc a{background:var(--surface-2);font-size:.84rem;padding:2px 10px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-art{max-width:400px}
+  dl.gl{grid-template-columns:minmax(0,1fr)}
+  dl.gl dd{margin-bottom:6px}
+}
+
+/* ---- เฉพาะ Tonari ---- */
+.ic{width:38px;height:38px;flex:none;display:block}
+.type h3 .ic{width:46px;height:46px}
+.tokcell{display:flex;align-items:center;gap:10px}
+.hx{fill:var(--sea);stroke:var(--sea-line);stroke-width:1.5}
+.hx.empty{fill:var(--sea-empty)}
+.hx.isle{fill:#4f6b35}
+.hx.go{stroke:#ffd23f;stroke-width:3.5}
+.hx.no{stroke:#ff8078;stroke-width:3;stroke-dasharray:5 4}
+.seatext{fill:#fff}
+.fig2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.fig2 h4{margin:0 0 6px;font-family:var(--font-display);font-size:1rem}
+.fig2 p{font-size:.92rem;margin-top:6px}
+.ok{color:var(--good);font-weight:700}.nope{color:var(--bad);font-weight:700}
+#sim-board{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;touch-action:manipulation}
+#sim-board .tap{cursor:pointer}
+#sim-board .tap:focus-visible{outline:none}
+#sim-board .tap:focus-visible .hx{stroke:#fff;stroke-width:4}
+#sim-msg{min-height:3.4em;background:var(--blue-soft);border-radius:12px;padding:10px 14px}
+.piles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.pile{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);min-width:0}
+.pile.cur{border-color:var(--accent-strong);box-shadow:inset 0 0 0 1px var(--accent-strong)}
+.pile .toks{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px;min-height:30px}
+.pile .toks svg{width:28px;height:28px}
+.pile small{color:var(--muted)}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{display:inline-flex;align-items:center;gap:6px}
+.pick svg{width:26px;height:26px}
+.pad tr.sum td{font-family:var(--font-tag);font-weight:600;text-align:center;background:var(--surface-2)}
+.pad tr.sum td:first-child{text-align:left}
+.pad .tokcell .ic{width:28px;height:28px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.names input,.inrow select{font:inherit;width:100%;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:0 10px}
+#pad,#box table{min-width:0}
+#skill .types{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+</style>
+<!-- shelf-home: ปุ่มกลับชั้นคู่มือ (มาตรฐานทุกเล่ม) -->
+<a class="shelf-home" href="../index.html" aria-label="กลับไปชั้นคู่มือบอร์ดเกม"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="5" height="10" rx="1"/><rect x="9.5" y="9" width="5" height="7" rx="1"/><rect x="16" y="4" width="5" height="12" rx="1" transform="rotate(8 18.5 10)"/><rect x="1" y="17" width="22" height="3" rx="1"/></svg><span>ชั้นคู่มือ</span></a>
+<style>.shelf-home{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:#5f3c1f;color:#f6ecd9;font:600 14px/1 "Chakra Petch","Sarabun","Leelawadee UI","Tahoma",sans-serif;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:transform .15s ease,background .15s ease}.shelf-home svg{width:20px;height:20px;fill:currentColor;flex:none}.shelf-home:hover{background:#7a4f2c;transform:translateY(-2px)}.shelf-home:focus-visible{outline:3px solid #f0c869;outline-offset:3px}body{padding-bottom:72px}@media (prefers-reduced-motion:reduce){.shelf-home{transition:none}.shelf-home:hover{transform:none}}</style>
+<!-- to-top: ปุ่มกลับบนสุด (มาตรฐานทุกเล่ม ลอยเหนือปุ่มชั้นคู่มือ) -->
+<a class="to-top is-hidden" href="#" aria-label="กลับไปบนสุด" title="กลับไปบนสุด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 4.5 12h5v7.5h5V12h5z"/></svg></a>
+<style>.to-top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:50;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#5f3c1f;color:#f6ecd9;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 -3px 0 #3f2712;transition:opacity .2s ease,visibility .2s ease,transform .15s ease,background .15s ease}.to-top svg{width:22px;height:22px;fill:currentColor}.to-top:hover{background:#7a4f2c;transform:translateY(-2px)}.to-top:focus-visible{outline:3px solid #f0c869;outline-offset:3px}.to-top.is-hidden{opacity:0;visibility:hidden;pointer-events:none}@media (prefers-reduced-motion:reduce){.to-top{transition:none}.to-top:hover{transform:none}}</style>
+<script>(function(){var b=document.querySelector(".to-top");if(!b)return;var r=matchMedia("(prefers-reduced-motion: reduce)");function u(){b.classList.toggle("is-hidden",scrollY<400)}addEventListener("scroll",u,{passive:true});u();b.addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:r.matches?"auto":"smooth"})})})();</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="t-R" viewBox="-20 -20 40 40"><circle r="18" fill="#a8e4f0" stroke="#10222e" stroke-width="1.2"/><path d="M-6-5L-4-12L-1-7L2-12L4-5z" fill="#8f1420" stroke="#10222e" stroke-width=".9"/><path d="M-13 0Q-3-11 8-2L15-8Q12 0 15 8L8 2Q-3 11-13 0z" fill="#c81f2d" stroke="#10222e" stroke-width="1.1" stroke-linejoin="round"/><circle cx="-7" cy="-1.5" r="1.7" fill="#fff"/><circle cx="-7.3" cy="-1.5" r=".8" fill="#10222e"/></symbol><symbol id="t-B" viewBox="-20 -20 40 40"><circle r="18" fill="#a8e4f0" stroke="#10222e" stroke-width="1.2"/><path d="M-13 0Q-3-11 8-2L15-8Q12 0 15 8L8 2Q-3 11-13 0z" fill="#2454c4" stroke="#10222e" stroke-width="1.1" stroke-linejoin="round"/><path d="M-12 2q-3 4-1 8M-10 3q-1 5 2 8" fill="none" stroke="#10222e" stroke-width="1.2" stroke-linecap="round"/><circle cx="-7" cy="-1.5" r="1.7" fill="#fff"/><circle cx="-7.3" cy="-1.5" r=".8" fill="#10222e"/></symbol><symbol id="t-G" viewBox="-20 -20 40 40"><circle r="18" fill="#a8e4f0" stroke="#10222e" stroke-width="1.2"/><path d="M-13 0Q-3-11 8-2L15-8Q12 0 15 8L8 2Q-3 11-13 0z" fill="#1f8a3f" stroke="#10222e" stroke-width="1.1" stroke-linejoin="round"/><path d="M-2-6v12M2-5v10M5-3.500v7" stroke="#0c4a20" stroke-width="1.6" stroke-linecap="round"/><circle cx="-7" cy="-1.5" r="1.7" fill="#fff"/><circle cx="-7.3" cy="-1.5" r=".8" fill="#10222e"/></symbol><symbol id="t-Y" viewBox="-20 -20 40 40"><circle r="18" fill="#a8e4f0" stroke="#10222e" stroke-width="1.2"/><path d="M-13 0Q-6-13 8-3L14-9Q11 0 14 9L8 3Q-6 13-13 0z" fill="#e8b816" stroke="#10222e" stroke-width="1.1" stroke-linejoin="round"/><path d="M-1-1.500q4-1.5 7 1" stroke="#8a6400" stroke-width="1.3" fill="none"/><circle cx="-7" cy="-1.5" r="1.7" fill="#fff"/><circle cx="-7.3" cy="-1.5" r=".8" fill="#10222e"/></symbol><symbol id="t-O" viewBox="-20 -20 40 40"><circle r="18" fill="#a8e4f0" stroke="#10222e" stroke-width="1.2"/><g transform="translate(-4 -4) scale(.85)"><path d="M-6 3Q-7-5 1-6Q8-6 7 2" fill="none" stroke="#10222e" stroke-width="5.6" stroke-linecap="round"/><path d="M-6 3Q-7-5 1-6Q8-6 7 2" fill="none" stroke="#ee6a1f" stroke-width="3.8" stroke-linecap="round"/><path d="M7 2l3 3M7 2l-1 4" stroke="#ee6a1f" stroke-width="1.8" stroke-linecap="round"/></g><g transform="translate(4 6) rotate(150) scale(.85)"><path d="M-6 3Q-7-5 1-6Q8-6 7 2" fill="none" stroke="#10222e" stroke-width="5.6" stroke-linecap="round"/><path d="M-6 3Q-7-5 1-6Q8-6 7 2" fill="none" stroke="#ee6a1f" stroke-width="3.8" stroke-linecap="round"/><path d="M7 2l3 3M7 2l-1 4" stroke="#ee6a1f" stroke-width="1.8" stroke-linecap="round"/></g></symbol><symbol id="t-V" viewBox="-20 -20 40 40"><circle r="18" fill="#a8e4f0" stroke="#10222e" stroke-width="1.2"/><g stroke="#10222e" stroke-width="1"><path d="M-11-6L-2-9L1 1L-8 4z" fill="#6b2d91"/><path d="M3-7l9 3l-3 8l-8-3z" fill="#b48acb"/><path d="M-5 6q5-4 11 0l-2 6h-8z" fill="#e9dff0"/></g><path d="M-8-3l5-1.500M-7 0l5-1.5" stroke="#fff" stroke-width="1"/></symbol><symbol id="t-K" viewBox="-20 -20 40 40"><circle r="18" fill="#a8e4f0" stroke="#10222e" stroke-width="1.2"/><path d="M-4-6Q0-14 9-11Q5-8 6-4z" fill="#b01c63" stroke="#10222e" stroke-width=".9"/><path d="M-13 0Q-3-11 8-2L15-8Q12 0 15 8L8 2Q-3 11-13 0z" fill="#ea3b8c" stroke="#10222e" stroke-width="1.1" stroke-linejoin="round"/><path d="M-1-4q2 4 0 8M3-3.500q2 3.5 0 7" stroke="#fff" stroke-width="1.2" fill="none"/><circle cx="-7" cy="-1.5" r="1.7" fill="#fff"/><circle cx="-7.3" cy="-1.5" r=".8" fill="#10222e"/></symbol><symbol id="t-S" viewBox="-20 -20 40 40"><circle r="18" fill="#fff6df" stroke="#10222e" stroke-width="1.2"/><path d="M-6.5 -6.6L-0.8 -3.3L-0.8 3.3L-6.5 6.6L-12.2 3.3L-12.2 -3.3z" fill="#f5dc8a" stroke="#10222e" stroke-width="1"/><path d="M6.5 -6.6L12.2 -3.3L12.2 3.3L6.5 6.6L0.8 3.3L0.8 -3.3z" fill="#f5dc8a" stroke="#10222e" stroke-width="1"/><g fill="none" stroke="#10222e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M-6-10Q0-14 6-10M6-14v4h-4"/><path d="M6 10Q0 14-6 10M-6 14v-4h4"/></g></symbol><symbol id="t-W" viewBox="-20 -20 40 40"><circle r="18" fill="#fff6df" stroke="#10222e" stroke-width="1.2"/><path d="M-11 0q4-5 7-1l3-3v8l-3-3q-3 4-7-1z" fill="#f5dc8a" stroke="#10222e" stroke-width=".9"/><path d="M1 0q4-5 7-1l3-3v8l-3-3q-3 4-7-1z" fill="#fff" stroke="#10222e" stroke-width=".9"/><g fill="none" stroke="#10222e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M-6-10Q0-14 6-10M6-14v4h-4"/><path d="M6 10Q0 14-6 10M-6 14v-4h4"/></g></symbol><symbol id="t-X" viewBox="-20 -20 40 40"><circle r="18" fill="#fff6df" stroke="#10222e" stroke-width="1.2"/><path d="M0.0 -10.0L8.7 -5.0L8.7 5.0L0.0 10.0L-8.7 5.0L-8.7 -5.0z" fill="#f5dc8a" stroke="#10222e" stroke-width="1"/><path d="M-4-4l8 8M4-4l-8 8" stroke="#b92f2a" stroke-width="3" stroke-linecap="round"/></symbol><symbol id="t-D" viewBox="-20 -20 40 40"><circle r="18" fill="#fff6df" stroke="#10222e" stroke-width="1.2"/><path d="M-12 6Q-15-4-9-11M12 6Q15-4 9-11" fill="none" stroke="#e8b816" stroke-width="3" stroke-linecap="round"/><text x="0" y="5.5" text-anchor="middle" font-size="14" font-weight="700" fill="#10222e">×2</text></symbol><symbol id="t-boat" viewBox="-20 -20 40 40"><g stroke="#10222e" stroke-width="1.4" stroke-linejoin="round"><path d="M-16 1L16-1Q13 11 7 12H-9Q-14 10-16 1z" fill="#d1552b"/><path d="M-8 1v-10h11v9.500z" fill="#f2e6d2"/><path d="M-10-9h15v-3h-15z" fill="#a11f38"/></g><circle cx="-3" cy="-4" r="2.2" fill="#5fb8d8" stroke="#10222e"/></symbol></svg>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">คู่มือภาษาไทย · เกมหลัก ฉบับภาษาอังกฤษ · อิงคู่มือทางการ (IDW Games)</div>
+      <h1>Tonari<span>โทนาริ · เรือลำเดียว ผลัดกันขับ ผลัดกันจับปลา</span></h1>
+      <p class="lede">พายุพัดเรือทั้งหมู่บ้านจนเหลือลำเดียว ทุกคนจึงผลัดกันขับเรือลำนั้น ในตาของคุณขยับเรือไปช่องที่ติดกันแล้วเก็บโทเคนตรงนั้น แล้วคนถัดไปขับต่อจากจุดที่คุณจอดไว้ เกมจบเมื่อเรือไปต่อไม่ได้ เล่น 3–4 คน คะแนนของคุณ = <b>แต้มปลาตัวเอง + แต้มปลาของคนซ้ายมือ</b> ซึ่งก็คือคนที่ขับเรือต่อจากคุณ</p>
+      <div class="facts">
+        <div class="fact"><b>2–4</b><small>ผู้เล่น</small></div>
+        <div class="fact"><b>30</b><small>นาที (ตามกล่อง)</small></div>
+        <div class="fact"><b>10+</b><small>อายุ</small></div>
+        <div class="fact"><b>42</b><small>โทเคน = ปลา 35 + สกิล 7</small></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 340 250"><circle cx="262" cy="58" r="30" fill="#ffc58a"/><path d="M0 120L54 84L92 112L140 72L198 120z" fill="#15405c"/>
+<path d="M0 132Q60 40 128 66Q172 84 150 116Q136 96 112 106Q84 122 110 158H0z" fill="#1c86ae"/><path d="M0 146Q58 66 118 78Q148 86 144 104Q120 84 96 104Q74 126 92 160H0z" fill="#3fb0cd"/>
+<path d="M22 118Q62 74 112 76M12 140Q48 98 84 98" stroke="#e9f7fa" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#f2f7f8"><circle cx="152" cy="112" r="6"/><circle cx="160" cy="98" r="4"/><circle cx="142" cy="122" r="4"/><circle cx="168" cy="112" r="3"/></g>
+<path d="M0 158Q46 142 92 156T184 154T276 154T340 150V250H0z" fill="#0b5f86"/>
+<g transform="rotate(-9 210 140)"><path d="M146 132L278 126Q268 164 246 170H176Q154 162 146 132z" fill="#c84c27"/><path d="M147 134L277 128L275 137L150 143z" fill="#f2e6d2"/><path d="M178 131V94H226V129z" fill="#f2e6d2"/><path d="M172 94h60v-9h-60z" fill="#a11f38"/><circle cx="202" cy="111" r="10" fill="#fff" stroke="#a11f38" stroke-width="5"/>
+<g fill="none" stroke="#f2e6d2" stroke-width="2.5"><path d="M252 112L300 66M300 66Q312 110 306 172"/></g><g><circle cx="248" cy="98" r="8" fill="#e6b088"/><path d="M239 97q9-13 18 0z" fill="#ffd23f"/><path d="M239 127v-14q9-10 18 0v13z" fill="#1f8a3f"/></g><g><circle cx="163" cy="103" r="7.500" fill="#c98e63"/><path d="M155 102q8-12 16 0z" fill="#2454c4"/><path d="M155 131v-14q8-8 16 0v13z" fill="#e8b816"/></g></g>
+<path d="M0 176Q40 164 84 176T170 174T256 176T340 170V250H0z" fill="#083f60"/>
+<use href="#t-R" x="22" y="190" width="46" height="46"/><use href="#t-B" x="82" y="196" width="46" height="46"/><use href="#t-K" x="146" y="188" width="46" height="46"/><use href="#t-O" x="208" y="196" width="46" height="46"/><use href="#t-Y" x="270" y="188" width="46" height="46"/></svg></div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="สารบัญ">
+    <p>สารบัญ</p>
+    <ol>
+      <li><a href="#summary">สรุป 1 นาที</a></li>
+      <li><a href="#box">ในกล่องมีอะไร</a></li>
+      <li><a href="#setup">เตรียมเกม</a></li>
+      <li><a href="#turn">ในตาของคุณ</a></li>
+      <li><a href="#pink">กระโดดจับปลาชมพู</a></li>
+      <li><a href="#skill">โทเคนสกิล 4 แบบ</a></li>
+      <li><a href="#fish">แต้มปลาแต่ละสี</a></li>
+      <li><a href="#end">จบเกม & นับแต้ม</a></li>
+      <li><a href="#tips">เคล็ดลับมือใหม่</a></li>
+      <li class="sep">ใช้ตอนเล่น</li>
+      <li><a href="#sim">กระดานลองเดินเรือ</a></li>
+      <li><a href="#tools">เตรียมเกม & สมุดคะแนน</a></li>
+      <li><a href="#faq">ข้อที่ชอบเถียงกัน</a></li>
+      <li><a href="#glossary">ศัพท์</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="summary">
+      <div class="sec-head"><span class="tag">เริ่มที่นี่</span><h2>สรุปทั้งเกมใน 1 นาที</h2></div>
+      <div class="callout">
+        <h3>ในตาของคุณ</h3>
+        <ol>
+          <li><b>ขยับเรือ 1 ช่อง</b> ไปช่องติดกันที่ยังมีโทเคน ต้องขยับทุกตา ข้ามตาไม่ได้</li>
+          <li><b>เก็บโทเคนในช่องนั้น</b> ปลาเก็บไว้ตรงหน้า ส่วนสกิลใช้ทันที</li>
+          <li><b>คนซ้ายมือขับต่อ</b> จากช่องที่เรือจอดอยู่</li>
+        </ol>
+      </div>
+      <div class="callout blue">
+        <h3>จบและชนะ</h3>
+        <p>ใครถึงตาแล้วเรือไปไหนไม่ได้ เกมจบทันที · <b>2 คน</b> ใครแต้มตัวเองมากกว่าชนะ · <b>3–4 คน</b> เอาแต้มตัวเองบวกแต้มปลาของคนซ้ายมือ ใครรวมแล้วมากสุดชนะ</p>
+      </div>
+      <div class="formula" aria-label="สูตรแต้ม">
+        <div class="fm end"><small>แดง น้ำเงิน เขียว เหลือง · แยกทีละสี</small><b>1 · 3 · 6 · 10 · 15 · 21</b></div>
+        <div class="fm end"><small>ส้ม (กุ้ง) · มีมากสุดคนเดียว</small><b>8 แต้ม</b></div>
+        <div class="fm end"><small>ชมพู</small><b>5 / ตัว</b></div>
+        <div class="fm zero end"><small>ม่วง (ขยะ)</small><b>−5 / อัน</b></div>
+      </div>
+      <p class="note">แต้มทุกอย่างนับ<b>หลังจบเกมเท่านั้น</b> · อยากเห็นภาพเร็ว ๆ ลองกดเล่นที่ <a href="#sim">กระดานลองเดินเรือ</a></p>
+    </section>
+
+    <section id="box">
+      <div class="sec-head"><span class="tag">อุปกรณ์</span><h2>ในกล่องมีอะไร</h2></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ของในกล่อง</th><th class="num">จำนวน</th><th>ใช้ทำอะไร</th></tr></thead>
+          <tbody>
+            <tr><td><b>กระดาน</b><br><span class="en">Game board</span></td><td class="num">1</td><td>ช่องหกเหลี่ยม 44 ช่อง เป็นทะเล 42 ช่อง กับเกาะคุจิโนะชิมะ <span class="en">Kuchinoshima</span> 2 ช่องตรงกลาง</td></tr>
+            <tr><td><b>เรือ</b><br><span class="en">Boat marker</span></td><td class="num">1</td><td>ทุกคนใช้ลำเดียวกัน</td></tr>
+            <tr class="grp"><td colspan="3">โทเคนปลา 35 อัน <span class="en">Fish tokens</span></td></tr>
+            <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-R"/></svg><b>แดง</b></div></td><td class="num">6</td><td rowspan="4">สะสมสีเดียวกันยิ่งเยอะยิ่งคุ้ม สูงสุด 21 แต้มต่อสี</td></tr>
+            <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-B"/></svg><b>น้ำเงิน</b></div></td><td class="num">6</td></tr>
+            <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-G"/></svg><b>เขียว</b></div></td><td class="num">6</td></tr>
+            <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-Y"/></svg><b>เหลือง</b></div></td><td class="num">6</td></tr>
+            <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-O"/></svg><b>ส้ม (รูปกุ้ง)</b></div></td><td class="num">7</td><td>คนที่มีมากสุดคนเดียวได้ 8 แต้ม</td></tr>
+            <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-K"/></svg><b>ชมพู</b></div></td><td class="num">2</td><td>ตัวละ 5 แต้ม ต้องกระโดดจับ</td></tr>
+            <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-V"/></svg><b>ม่วง (ขยะจากพายุ)</b></div></td><td class="num">2</td><td>อันละ −5 แต้ม</td></tr>
+            <tr class="grp"><td colspan="3">โทเคนสกิล 7 อัน <span class="en">Skill tokens</span></td></tr>
+            <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-S"/></svg><div><b>ล่อฝูงปลา</b><br><span class="en">Sense the Schools</span></div></div></td><td class="num">2</td><td>สลับโทเคน 2 ช่องบนกระดาน</td></tr>
+            <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-W"/></svg><div><b>คลื่นซัด</b><br><span class="en">Rough Waters</span></div></div></td><td class="num">2</td><td>สลับปลา 1 ตัวกับคู่แข่ง</td></tr>
+            <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-X"/></svg><div><b>ไล่ให้หนี</b><br><span class="en">Scare it Off</span></div></div></td><td class="num">2</td><td>เอาโทเคน 1 อันออกจากกระดาน</td></tr>
+            <tr><td><div class="tokcell"><svg class="ic" aria-hidden="true"><use href="#t-D"/></svg><div><b>ปลาตามฤดู</b><br><span class="en">In Season</span></div></div></td><td class="num">1</td><td>ปลา 1 สีได้แต้มสองเท่าทุกคน</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">ภาพโทเคนในหน้านี้วาดใหม่ให้ดูสีและหน้าที่ออก ไม่เหมือนภาพบนโทเคนจริง · จำนวนแยกสีนับจากภาพถ่ายของจริง · บางร้านเขียนว่า "ปลา 42" ซึ่งเป็นยอดรวมโทเคนทั้งกล่อง · ถ้ากล่องของคุณพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <section id="setup">
+      <div class="sec-head"><span class="tag">ก่อนเริ่ม</span><h2>เตรียมเกม</h2></div>
+      <figure class="figure"><div class="scroll"><svg class="wide" viewBox="0 0 640 302" role="img" aria-label="กระดานเต็มหลังวางโทเคนครบ 42 ช่อง เรือเริ่มบนเกาะกลางกระดาน"><polygon class="hx " points="109.9,9.2 131.4,21.6 131.4,46.4 109.9,58.8 88.5,46.4 88.5,21.6"/><polygon class="hx " points="155.0,9.2 176.4,21.6 176.4,46.4 155.0,58.8 133.5,46.4 133.5,21.6"/><polygon class="hx " points="200.0,9.2 221.5,21.6 221.5,46.4 200.0,58.8 178.5,46.4 178.5,21.6"/><polygon class="hx " points="245.0,9.2 266.5,21.6 266.5,46.4 245.0,58.8 223.6,46.4 223.6,21.6"/><polygon class="hx " points="290.1,9.2 311.5,21.6 311.5,46.4 290.1,58.8 268.6,46.4 268.6,21.6"/><polygon class="hx " points="87.4,48.2 108.9,60.6 108.9,85.4 87.4,97.8 65.9,85.4 65.9,60.6"/><polygon class="hx " points="132.5,48.2 153.9,60.6 153.9,85.4 132.5,97.8 111.0,85.4 111.0,60.6"/><polygon class="hx " points="177.5,48.2 199.0,60.6 199.0,85.4 177.5,97.8 156.0,85.4 156.0,60.6"/><polygon class="hx " points="222.5,48.2 244.0,60.6 244.0,85.4 222.5,97.8 201.0,85.4 201.0,60.6"/><polygon class="hx " points="267.5,48.2 289.0,60.6 289.0,85.4 267.5,97.8 246.1,85.4 246.1,60.6"/><polygon class="hx " points="312.6,48.2 334.1,60.6 334.1,85.4 312.6,97.8 291.1,85.4 291.1,60.6"/><polygon class="hx " points="64.9,87.2 86.4,99.6 86.4,124.4 64.9,136.8 43.4,124.4 43.4,99.6"/><polygon class="hx " points="109.9,87.2 131.4,99.6 131.4,124.4 109.9,136.8 88.5,124.4 88.5,99.6"/><polygon class="hx " points="155.0,87.2 176.4,99.6 176.4,124.4 155.0,136.8 133.5,124.4 133.5,99.6"/><polygon class="hx " points="200.0,87.2 221.5,99.6 221.5,124.4 200.0,136.8 178.5,124.4 178.5,99.6"/><polygon class="hx " points="245.0,87.2 266.5,99.6 266.5,124.4 245.0,136.8 223.6,124.4 223.6,99.6"/><polygon class="hx " points="290.1,87.2 311.5,99.6 311.5,124.4 290.1,136.8 268.6,124.4 268.6,99.6"/><polygon class="hx " points="335.1,87.2 356.6,99.6 356.6,124.4 335.1,136.8 313.6,124.4 313.6,99.6"/><polygon class="hx " points="42.4,126.2 63.9,138.6 63.9,163.4 42.4,175.8 20.9,163.4 20.9,138.6"/><polygon class="hx " points="87.4,126.2 108.9,138.6 108.9,163.4 87.4,175.8 65.9,163.4 65.9,138.6"/><polygon class="hx " points="132.5,126.2 153.9,138.6 153.9,163.4 132.5,175.8 111.0,163.4 111.0,138.6"/><polygon class="hx isle" points="177.5,126.2 199.0,138.6 199.0,163.4 177.5,175.8 156.0,163.4 156.0,138.6"/><polygon class="hx isle" points="222.5,126.2 244.0,138.6 244.0,163.4 222.5,175.8 201.0,163.4 201.0,138.6"/><polygon class="hx " points="267.5,126.2 289.0,138.6 289.0,163.4 267.5,175.8 246.1,163.4 246.1,138.6"/><polygon class="hx " points="312.6,126.2 334.1,138.6 334.1,163.4 312.6,175.8 291.1,163.4 291.1,138.6"/><polygon class="hx " points="357.6,126.2 379.1,138.6 379.1,163.4 357.6,175.8 336.1,163.4 336.1,138.6"/><polygon class="hx " points="64.9,165.2 86.4,177.6 86.4,202.4 64.9,214.8 43.4,202.4 43.4,177.6"/><polygon class="hx " points="109.9,165.2 131.4,177.6 131.4,202.4 109.9,214.8 88.5,202.4 88.5,177.6"/><polygon class="hx " points="155.0,165.2 176.4,177.6 176.4,202.4 155.0,214.8 133.5,202.4 133.5,177.6"/><polygon class="hx " points="200.0,165.2 221.5,177.6 221.5,202.4 200.0,214.8 178.5,202.4 178.5,177.6"/><polygon class="hx " points="245.0,165.2 266.5,177.6 266.5,202.4 245.0,214.8 223.6,202.4 223.6,177.6"/><polygon class="hx " points="290.1,165.2 311.5,177.6 311.5,202.4 290.1,214.8 268.6,202.4 268.6,177.6"/><polygon class="hx " points="335.1,165.2 356.6,177.6 356.6,202.4 335.1,214.8 313.6,202.4 313.6,177.6"/><polygon class="hx " points="87.4,204.2 108.9,216.6 108.9,241.4 87.4,253.8 65.9,241.4 65.9,216.6"/><polygon class="hx " points="132.5,204.2 153.9,216.6 153.9,241.4 132.5,253.8 111.0,241.4 111.0,216.6"/><polygon class="hx " points="177.5,204.2 199.0,216.6 199.0,241.4 177.5,253.8 156.0,241.4 156.0,216.6"/><polygon class="hx " points="222.5,204.2 244.0,216.6 244.0,241.4 222.5,253.8 201.0,241.4 201.0,216.6"/><polygon class="hx " points="267.5,204.2 289.0,216.6 289.0,241.4 267.5,253.8 246.1,241.4 246.1,216.6"/><polygon class="hx " points="312.6,204.2 334.1,216.6 334.1,241.4 312.6,253.8 291.1,241.4 291.1,216.6"/><polygon class="hx " points="109.9,243.2 131.4,255.6 131.4,280.4 109.9,292.8 88.5,280.4 88.5,255.6"/><polygon class="hx " points="155.0,243.2 176.4,255.6 176.4,280.4 155.0,292.8 133.5,280.4 133.5,255.6"/><polygon class="hx " points="200.0,243.2 221.5,255.6 221.5,280.4 200.0,292.8 178.5,280.4 178.5,255.6"/><polygon class="hx " points="245.0,243.2 266.5,255.6 266.5,280.4 245.0,292.8 223.6,280.4 223.6,255.6"/><polygon class="hx " points="290.1,243.2 311.5,255.6 311.5,280.4 290.1,292.8 268.6,280.4 268.6,255.6"/><use href="#t-X" x="92.4" y="16.4" width="35.1" height="35.1"/><use href="#t-Y" x="137.4" y="16.4" width="35.1" height="35.1"/><use href="#t-D" x="182.4" y="16.4" width="35.1" height="35.1"/><use href="#t-V" x="227.5" y="16.4" width="35.1" height="35.1"/><use href="#t-G" x="272.5" y="16.4" width="35.1" height="35.1"/><use href="#t-G" x="69.9" y="55.5" width="35.1" height="35.1"/><use href="#t-B" x="114.9" y="55.5" width="35.1" height="35.1"/><use href="#t-O" x="159.9" y="55.5" width="35.1" height="35.1"/><use href="#t-V" x="205.0" y="55.5" width="35.1" height="35.1"/><use href="#t-O" x="250.0" y="55.5" width="35.1" height="35.1"/><use href="#t-O" x="295.0" y="55.5" width="35.1" height="35.1"/><use href="#t-B" x="47.4" y="94.5" width="35.1" height="35.1"/><use href="#t-Y" x="92.4" y="94.5" width="35.1" height="35.1"/><use href="#t-O" x="137.4" y="94.5" width="35.1" height="35.1"/><use href="#t-R" x="182.4" y="94.5" width="35.1" height="35.1"/><use href="#t-G" x="227.5" y="94.5" width="35.1" height="35.1"/><use href="#t-R" x="272.5" y="94.5" width="35.1" height="35.1"/><use href="#t-S" x="317.5" y="94.5" width="35.1" height="35.1"/><use href="#t-G" x="24.8" y="133.4" width="35.1" height="35.1"/><use href="#t-K" x="69.9" y="133.4" width="35.1" height="35.1"/><use href="#t-R" x="114.9" y="133.4" width="35.1" height="35.1"/><use href="#t-W" x="250.0" y="133.4" width="35.1" height="35.1"/><use href="#t-R" x="295.0" y="133.4" width="35.1" height="35.1"/><use href="#t-O" x="340.1" y="133.4" width="35.1" height="35.1"/><use href="#t-W" x="47.4" y="172.4" width="35.1" height="35.1"/><use href="#t-K" x="92.4" y="172.4" width="35.1" height="35.1"/><use href="#t-O" x="137.4" y="172.4" width="35.1" height="35.1"/><use href="#t-Y" x="182.4" y="172.4" width="35.1" height="35.1"/><use href="#t-G" x="227.5" y="172.4" width="35.1" height="35.1"/><use href="#t-B" x="272.5" y="172.4" width="35.1" height="35.1"/><use href="#t-R" x="317.5" y="172.4" width="35.1" height="35.1"/><use href="#t-S" x="69.9" y="211.4" width="35.1" height="35.1"/><use href="#t-Y" x="114.9" y="211.4" width="35.1" height="35.1"/><use href="#t-O" x="159.9" y="211.4" width="35.1" height="35.1"/><use href="#t-R" x="205.0" y="211.4" width="35.1" height="35.1"/><use href="#t-B" x="250.0" y="211.4" width="35.1" height="35.1"/><use href="#t-Y" x="295.0" y="211.4" width="35.1" height="35.1"/><use href="#t-B" x="92.4" y="250.4" width="35.1" height="35.1"/><use href="#t-Y" x="137.4" y="250.4" width="35.1" height="35.1"/><use href="#t-G" x="182.4" y="250.4" width="35.1" height="35.1"/><use href="#t-B" x="227.5" y="250.4" width="35.1" height="35.1"/><use href="#t-X" x="272.5" y="250.4" width="35.1" height="35.1"/><use href="#t-boat" x="160.5" y="134.0" width="34" height="34"/><g class="s-fg" font-size="13"><text x="79" y="38" text-anchor="end" class="s-muted tagf" font-size="11">5</text><text x="56" y="77" text-anchor="end" class="s-muted tagf" font-size="11">6</text><text x="34" y="116" text-anchor="end" class="s-muted tagf" font-size="11">7</text><text x="11" y="155" text-anchor="end" class="s-muted tagf" font-size="11">8</text><text x="34" y="194" text-anchor="end" class="s-muted tagf" font-size="11">7</text><text x="56" y="233" text-anchor="end" class="s-muted tagf" font-size="11">6</text><text x="79" y="272" text-anchor="end" class="s-muted tagf" font-size="11">5</text></g>
+<g font-size="14"><text x="410" y="52" class="s-fg disp" font-size="17">วางเรียงแบบอ่านหนังสือ</text><text x="410" y="76" class="s-muted">ซ้ายไปขวา บนลงล่าง ช่องละ 1 อัน</text>
+<text x="410" y="128" class="s-fg disp" font-size="17">เกาะ 2 ช่องกลาง เว้นไว้</text><text x="410" y="152" class="s-muted">เรือเริ่มที่เกาะช่องใดก็ได้</text>
+<text x="410" y="204" class="s-fg disp" font-size="17">5+6+7+6+7+6+5 = 42 โทเคน</text><text x="410" y="228" class="s-muted">แถวกลางมี 8 ช่อง หักเกาะ 2 ช่อง</text><text x="410" y="250" class="s-muted">วางครบแล้วโทเคนต้องหมดพอดี</text></g></svg></div>
+        <figcaption>ตัวอย่างกระดานพร้อมเล่น ตัวเลขด้านซ้ายคือจำนวนช่องในแต่ละแถว</figcaption></figure>
+      <ol class="steps">
+        <li><div class="body"><h3>เขย่าโทเคนในฝากล่อง <span class="en">Shuffle the tokens</span></h3><p>วางกระดานกลางโต๊ะ เทปลาและสกิลทั้ง 42 อันคว่ำหน้าลงในฝากล่อง แล้วคนให้ทั่ว</p></div></li>
+        <li><div class="body"><h3>วางหงายหน้าช่องละ 1 อัน <span class="en">Fill the board</span></h3><p>หยิบแบบไม่เลือก วางจากช่องบนซ้าย ไล่ซ้ายไปขวา บนลงล่าง เว้นเกาะ 2 ช่องตรงกลาง ทุกคนเห็นโทเคนทั้งหมดตั้งแต่ต้น</p></div></li>
+        <li><div class="body"><h3>เลือกคนเริ่ม <span class="en">Starting player</span></h3><p>ใช้วิธีไหนก็ได้ที่ทุกคนว่ายุติธรรม คู่มือยกตัวอย่างว่าคนที่ไปตกปลาหรือกินปลามาล่าสุด</p></div></li>
+        <li><div class="body"><h3>คนขวามือของคนเริ่มวางเรือ <span class="en">Place the Boat</span></h3><p>วางบนเกาะช่องไหนก็ได้ใน 2 ช่อง แล้วคนเริ่มขยับเรือออกจากเกาะเป็นตาแรก</p></div></li>
+      </ol>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ผู้เล่น</th><th>การเตรียม</th><th>คะแนนสุดท้าย</th><th>คนที่คุณอยากให้ได้ปลาดี</th></tr></thead>
+          <tbody>
+            <tr><td><b>2 คน</b></td><td>เหมือนกันทุกอย่าง</td><td>แต้มปลาของตัวเองอย่างเดียว</td><td>ตัวเองเท่านั้น แข่งกันตรง ๆ</td></tr>
+            <tr><td><b>3 คน</b></td><td>เหมือนกันทุกอย่าง</td><td>ตัวเอง + คนซ้ายมือ</td><td>ตัวเองและคนซ้ายมือ</td></tr>
+            <tr><td><b>4 คน</b></td><td>เหมือนกันทุกอย่าง</td><td>ตัวเอง + คนซ้ายมือ</td><td>ตัวเองและคนซ้ายมือ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="turn">
+      <div class="sec-head"><span class="tag">หัวใจของเกม</span><h2>ในตาของคุณ</h2></div>
+      <figure class="figure"><div class="scroll"><svg class="wide" viewBox="0 0 640 248" role="img" aria-label="เรือไปได้เฉพาะช่องติดกันที่มีโทเคน ช่องว่างไปไม่ได้ และปลาชมพูที่ติดกันเก็บไม่ได้"><polygon class="hx " points="87.6,7.2 117.8,24.6 117.8,59.4 87.6,76.8 57.5,59.4 57.5,24.6"/><polygon class="hx " points="150.0,7.2 180.1,24.6 180.1,59.4 150.0,76.8 119.9,59.4 119.9,24.6"/><polygon class="hx " points="212.4,7.2 242.5,24.6 242.5,59.4 212.4,76.8 182.2,59.4 182.2,24.6"/><polygon class="hx " points="56.5,61.2 86.6,78.6 86.6,113.4 56.5,130.8 26.3,113.4 26.3,78.6"/><polygon class="hx empty" points="181.2,61.2 211.3,78.6 211.3,113.4 181.2,130.8 151.0,113.4 151.0,78.6"/><polygon class="hx " points="243.5,61.2 273.7,78.6 273.7,113.4 243.5,130.8 213.4,113.4 213.4,78.6"/><polygon class="hx empty" points="150.0,115.2 180.1,132.6 180.1,167.4 150.0,184.8 119.9,167.4 119.9,132.6"/><polygon class="hx " points="56.5,169.2 86.6,186.6 86.6,221.4 56.5,238.8 26.3,221.4 26.3,186.6"/><polygon class="hx empty" points="181.2,169.2 211.3,186.6 211.3,221.4 181.2,238.8 151.0,221.4 151.0,186.6"/><polygon class="hx " points="243.5,169.2 273.7,186.6 273.7,221.4 243.5,238.8 213.4,221.4 213.4,186.6"/><use href="#t-G" x="63.3" y="17.7" width="48.6" height="48.6"/><use href="#t-O" x="125.7" y="17.7" width="48.6" height="48.6"/><use href="#t-B" x="188.1" y="17.7" width="48.6" height="48.6"/><use href="#t-S" x="32.2" y="71.7" width="48.6" height="48.6"/><polygon class="hx go" points="118.8,61.2 149.0,78.6 149.0,113.4 118.8,130.8 88.7,113.4 88.7,78.6"/><use href="#t-R" x="94.5" y="71.7" width="48.6" height="48.6"/><use href="#t-Y" x="219.2" y="71.7" width="48.6" height="48.6"/><polygon class="hx go" points="87.6,115.2 117.8,132.6 117.8,167.4 87.6,184.8 57.5,167.4 57.5,132.6"/><use href="#t-V" x="63.3" y="125.7" width="48.6" height="48.6"/><polygon class="hx no" points="212.4,115.2 242.5,132.6 242.5,167.4 212.4,184.8 182.2,167.4 182.2,132.6"/><use href="#t-K" x="188.1" y="125.7" width="48.6" height="48.6"/><use href="#t-B" x="32.2" y="179.7" width="48.6" height="48.6"/><polygon class="hx go" points="118.8,169.2 149.0,186.6 149.0,221.4 118.8,238.8 88.7,221.4 88.7,186.6"/><use href="#t-X" x="94.5" y="179.7" width="48.6" height="48.6"/><use href="#t-O" x="219.2" y="179.7" width="48.6" height="48.6"/><use href="#t-boat" x="126.0" y="126.0" width="48" height="48"/>
+<g font-size="14.5"><g class="hxk"><polygon class="hx go" points="330.0,27.0 341.3,33.5 341.3,46.5 330.0,53.0 318.7,46.5 318.7,33.5"/></g><text x="354" y="37" class="s-fg disp" font-size="16">ไปได้ 3 ทาง</text><text x="354" y="57" class="s-muted">ปลาแดง ขยะม่วง หรือสกิล</text>
+<polygon class="hx empty" points="330.0,93.0 341.3,99.5 341.3,112.5 330.0,119.0 318.7,112.5 318.7,99.5"/><text x="354" y="103" class="s-fg disp" font-size="16">ช่องว่าง ไปไม่ได้</text><text x="354" y="123" class="s-muted">เก็บโทเคนไปแล้ว ไม่มีอะไรเติม</text>
+<polygon class="hx no" points="330.0,159.0 341.3,165.5 341.3,178.5 330.0,185.0 318.7,178.5 318.7,165.5"/><text x="354" y="169" class="s-fg disp" font-size="16">ปลาชมพูติดกัน ไปไม่ได้</text><text x="354" y="189" class="s-muted">ต้องกระโดดจากระยะ 2 ช่อง</text></g></svg></div>
+        <figcaption>เรือจอดตรงกลาง กรอบเหลืองคือช่องที่ไปได้</figcaption></figure>
+      <ol class="steps">
+        <li><div class="body"><h3>ขยับเรือ <span class="en">Move the Boat</span></h3>
+          <ul>
+            <li>ไปได้ <b>1 ช่อง</b> ใน 6 ทิศรอบเรือ และช่องนั้น<b>ต้องมีโทเคน</b></li>
+            <li>ไปช่องว่างไม่ได้ กลับขึ้นเกาะไม่ได้</li>
+            <li>ปลาชมพูใช้กติกาพิเศษ ดู <a href="#pink">กระโดดจับปลาชมพู</a></li>
+            <li>ถ้ามีทางเดียวก็ต้องไปทางนั้น แม้จะเป็นขยะม่วง</li>
+          </ul></div></li>
+        <li><div class="body"><h3>เก็บโทเคน <span class="en">Collect the token</span></h3><p>ได้โทเคนอันเดียวในช่องที่เรือไปจอด ถ้าเป็นปลาให้วางหงายไว้ตรงหน้า ถ้าเป็น<a href="#skill">สกิล</a>ให้ทำผลทันที ตานั้นจะไม่ได้ปลาเพิ่ม ช่องที่เก็บแล้วว่างไปจนจบเกม</p></div></li>
+        <li><div class="body"><h3>ส่งเรือให้คนซ้ายมือ <span class="en">Play passes clockwise</span></h3><p>เล่นวนตามเข็มนาฬิกา คนถัดไปเริ่มจากช่องที่เรือจอดอยู่เสมอ ช่องที่คุณเลือกจอดจึงเป็นตัวกำหนดว่าเขาจะหยิบอะไรได้บ้าง</p></div></li>
+      </ol>
+    </section>
+
+    <section id="pink">
+      <div class="sec-head"><span class="tag">กติกาพิเศษ</span><h2>กระโดดจับปลาชมพู <span class="en">Pink tokens</span></h2></div>
+      <p class="prose">ปลาชมพูตื่นง่าย แล่นเข้าไปหาจากช่องติดกันไม่ได้ ต้อง<b>กระโดด 2 ช่องเป็นเส้นตรง ข้ามช่องว่าง 1 ช่อง</b>ไปลงที่มันพอดี นี่เป็นวิธีเดียวที่เรือขยับเกิน 1 ช่องได้ และใช้กับปลาชมพูเท่านั้น</p>
+      <div class="fig2">
+        <figure class="figure"><h4><span class="ok">ได้</span> ข้ามช่องว่าง</h4><svg viewBox="0 0 220 80" role="img" aria-label="เรือกระโดดข้ามช่องว่าง 1 ช่องไปลงปลาชมพูได้"><polygon class="hx empty" points="58.0,11.2 83.0,25.6 83.0,54.4 58.0,68.8 33.1,54.4 33.1,25.6"/><polygon class="hx empty" points="110.0,11.2 134.9,25.6 134.9,54.4 110.0,68.8 85.1,54.4 85.1,25.6"/><polygon class="hx go" points="162.0,11.2 186.9,25.6 186.9,54.4 162.0,68.8 137.0,54.4 137.0,25.6"/><use href="#t-K" x="141.7" y="19.8" width="40.5" height="40.5"/><use href="#t-boat" x="38.0" y="20.0" width="40" height="40"/><path d="M66 24Q110-2 152 22" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="6 4"/><path d="M144 15l9 8l-11 3z" fill="#ffd23f"/></svg><p>ช่องกลางไม่มีโทเคนแล้ว และอยู่แนวเดียวกัน</p></figure>
+        <figure class="figure"><h4><span class="nope">ไม่ได้</span> อยู่ติดกัน</h4><svg viewBox="0 0 220 80" role="img" aria-label="ปลาชมพูติดกับเรือ เก็บไม่ได้"><polygon class="hx empty" points="84.0,11.2 109.0,25.6 109.0,54.4 84.0,68.8 59.1,54.4 59.1,25.6"/><polygon class="hx no" points="136.0,11.2 160.9,25.6 160.9,54.4 136.0,68.8 111.0,54.4 111.0,25.6"/><use href="#t-K" x="115.7" y="19.8" width="40.5" height="40.5"/><use href="#t-boat" x="64.0" y="20.0" width="40" height="40"/></svg><p>ใกล้เกินไป ต้องอ้อมไปตั้งหลักใหม่</p></figure>
+        <figure class="figure"><h4><span class="nope">ไม่ได้</span> มีโทเคนคั่น</h4><svg viewBox="0 0 220 80" role="img" aria-label="มีโทเคนคั่นกลาง กระโดดไม่ได้"><polygon class="hx empty" points="58.0,11.2 83.0,25.6 83.0,54.4 58.0,68.8 33.1,54.4 33.1,25.6"/><polygon class="hx " points="110.0,11.2 134.9,25.6 134.9,54.4 110.0,68.8 85.1,54.4 85.1,25.6"/><use href="#t-G" x="89.8" y="19.8" width="40.5" height="40.5"/><polygon class="hx no" points="162.0,11.2 186.9,25.6 186.9,54.4 162.0,68.8 137.0,54.4 137.0,25.6"/><use href="#t-K" x="141.7" y="19.8" width="40.5" height="40.5"/><use href="#t-boat" x="38.0" y="20.0" width="40" height="40"/></svg><p>ต้องมีคนเก็บโทเคนตรงกลางไปก่อน</p></figure>
+        <figure class="figure"><h4><span class="nope">ไม่ได้</span> ทางหักมุม</h4><svg viewBox="0 0 220 98" role="img" aria-label="ทางไปปลาชมพูหักมุม กระโดดไม่ได้"><polygon class="hx empty" points="75.5,5.2 97.0,17.6 97.0,42.4 75.5,54.8 54.0,42.4 54.0,17.6"/><polygon class="hx empty" points="120.5,5.2 142.0,17.6 142.0,42.4 120.5,54.8 99.0,42.4 99.0,17.6"/><polygon class="hx no" points="143.0,44.2 164.5,56.6 164.5,81.4 143.0,93.8 121.6,81.4 121.6,56.6"/><use href="#t-K" x="125.5" y="51.5" width="35.1" height="35.1"/><use href="#t-boat" x="58.5" y="13.0" width="34" height="34"/></svg><p>ห่าง 2 ช่องแต่ไม่เป็นเส้นตรง</p></figure>
+      </div>
+      <p class="note">คู่มือให้กระโดดข้ามช่องเกาะไปหาปลาชมพูได้ด้วย <span class="unverified">ยังไม่ยืนยัน</span> (ข้อนี้พบจากแหล่งเดียว)</p>
+    </section>
+
+    <section id="skill">
+      <div class="sec-head"><span class="tag">ใช้ทันที</span><h2>โทเคนสกิล 4 แบบ <span class="en">Skill tokens</span></h2></div>
+      <p class="prose">เก็บได้แล้วต้องใช้<b>ทันที</b>ก่อนส่งตาให้คนถัดไป เก็บไว้ใช้ทีหลังไม่ได้ ใช้แล้วเอาออกจากเกม ยกเว้นปลาตามฤดูที่วางค้างไว้จนจบ ชื่อไทยแปลเอง</p>
+      <div class="types">
+        <div class="type"><h3><svg class="ic" aria-hidden="true"><use href="#t-S"/></svg>ล่อฝูงปลา <span class="en">Sense the Schools</span></h3><p>เลือก 2 ช่องไหนก็ได้บนกระดาน แล้ว<b>สลับโทเคน</b>ของสองช่องนั้น ใช้กับม่วงและชมพูได้</p><p class="note">ตัวอย่าง: ย้ายขยะม่วงมาขวางทางคู่แข่ง แล้วเอาปลาแดงไปไว้ใกล้คนซ้ายมือ</p></div>
+        <div class="type"><h3><svg class="ic" aria-hidden="true"><use href="#t-W"/></svg>คลื่นซัด <span class="en">Rough Waters</span></h3><p>สลับปลา <b>1 ตัวของคุณ</b>กับ <b>1 ตัวของคู่แข่ง 1 คน</b> คุณเลือกเองทั้งสองตัว <b>ห้ามใช้กับม่วงและชมพู</b> ทั้งฝั่งคุณและฝั่งเขา</p><p class="note">ตัวอย่าง: คุณมีแดง 4 ตัว (10 แต้ม) เอาเขียวตัวเดียว (1 แต้ม) ไปแลกแดง 1 ตัว ได้แดง 5 ตัว = 15 แต้ม จาก 11 เป็น 15</p></div>
+        <div class="type"><h3><svg class="ic" aria-hidden="true"><use href="#t-X"/></svg>ไล่ให้หนี <span class="en">Scare it Off</span></h3><p>เอาโทเคน <b>1 อัน</b>อันไหนก็ได้ออกจากกระดาน ไม่มีใครได้แต้มจากมัน</p><p class="note">ตัวอย่าง: เอาโทเคนที่คั่นกลางออก เปิดทางให้กระโดดจับปลาชมพู หรือปิดทางให้เกมจบเร็วขึ้น</p></div>
+        <div class="type"><h3><svg class="ic" aria-hidden="true"><use href="#t-D"/></svg>ปลาตามฤดู <span class="en">In Season</span></h3><p>วางไว้ข้างปลา<b>แดง น้ำเงิน เขียว หรือเหลือง</b>ที่มีคนเก็บแล้ว สีนั้นได้แต้ม<b>สองเท่าทุกคน</b> ไม่ใช่แค่คุณ ถ้ายังไม่มีใครเก็บปลา 4 สีนี้เลย ให้ทิ้งไปโดยไม่มีผล</p><p class="note">ตัวอย่าง: เลือกแดง คนมีแดง 3 ตัวได้ 6 × 2 = 12 แต้ม</p></div>
+      </div>
+    </section>
+
+    <section id="fish">
+      <div class="sec-head"><span class="tag">นับหลังจบเกม</span><h2>แต้มปลาแต่ละสี <span class="en">Fish tokens</span></h2></div>
+      <h3>แดง น้ำเงิน เขียว เหลือง</h3>
+      <p class="prose">นับแยกทีละสี ตัวที่ 1 ได้ 1 แต้ม ตัวที่ 2 เพิ่มอีก 2 ตัวที่ 3 เพิ่มอีก 3 ไปเรื่อย ๆ</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>จำนวนสีเดียวกัน</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th></tr></thead>
+          <tbody>
+            <tr><td><b>แต้ม</b></td><td class="num">1</td><td class="num">3</td><td class="num">6</td><td class="num">10</td><td class="num">15</td><td class="num">21</td></tr>
+            <tr><td>ถ้าเป็นปลาตามฤดู ×2</td><td class="num">2</td><td class="num">6</td><td class="num">12</td><td class="num">20</td><td class="num">30</td><td class="num">42</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">ตัวอย่าง: ปลา 6 ตัวสีเดียวกันได้ 21 แต้ม แต่ถ้าแบ่งเป็น 2 สี สีละ 3 ตัว ได้แค่ 6 + 6 = 12 แต้ม</p>
+      <div class="types">
+        <div class="type"><h3><svg class="ic" aria-hidden="true"><use href="#t-O"/></svg>ส้ม <span class="en">Orange</span></h3><p>คนที่มี<b>มากสุดคนเดียว</b>ได้ 8 แต้ม คนอื่นได้ 0 ถ้ามากสุดเสมอกัน <b>ไม่มีใครได้</b></p><p class="note">ตัวอย่าง: 3 / 2 / 1 ตัว คนมี 3 ได้ 8 แต้ม · 3 / 3 / 1 ตัว ได้ 0 ทุกคน · มี 5 ตัวก็ยังได้ 8 เท่าเดิม</p></div>
+        <div class="type"><h3><svg class="ic" aria-hidden="true"><use href="#t-K"/></svg>ชมพู <span class="en">Pink</span></h3><p>ตัวละ <b>5 แต้ม</b></p><p class="note">ตัวอย่าง: 2 ตัว = 10 แต้ม</p></div>
+        <div class="type"><h3><svg class="ic" aria-hidden="true"><use href="#t-V"/></svg>ม่วง <span class="en">Purple</span></h3><p>อันละ <b>−5 แต้ม</b> เอาไปแลกให้คนอื่นไม่ได้</p><p class="note">ตัวอย่าง: 2 อัน = −10 แต้ม</p></div>
+      </div>
+    </section>
+
+    <section id="end">
+      <div class="sec-head"><span class="tag">ตัดสินผล</span><h2>จบเกม และนับแต้ม</h2></div>
+      <h3>เกมจบเมื่อไร <span class="en">End of the game</span></h3>
+      <p class="prose">พอถึงตาใครแล้ว<b>ช่องรอบเรือไม่มีโทเคนที่ไปเก็บได้ และไม่มีปลาชมพูให้กระโดดไปหา</b> เกมจบทันที ไม่ต้องเก็บปลาให้หมดกระดาน เกมจึงอาจจบเร็วมากถ้ามีคนพาเรือไปทางตัน</p>
+      <figure class="figure"><div class="scroll"><svg class="wide" viewBox="0 0 640 166" role="img" aria-label="เรือไม่มีช่องติดกันที่ไปได้ เกมจบทันที"><polygon class="hx " points="66.0,9.2 91.0,23.6 91.0,52.4 66.0,66.8 41.1,52.4 41.1,23.6"/><polygon class="hx empty" points="118.0,9.2 142.9,23.6 142.9,52.4 118.0,66.8 93.0,52.4 93.0,23.6"/><polygon class="hx " points="169.9,9.2 194.9,23.6 194.9,52.4 169.9,66.8 145.0,52.4 145.0,23.6"/><polygon class="hx empty" points="40.0,54.2 65.0,68.6 65.0,97.4 40.0,111.8 15.1,97.4 15.1,68.6"/><polygon class="hx empty" points="92.0,54.2 116.9,68.6 116.9,97.4 92.0,111.8 67.1,97.4 67.1,68.6"/><polygon class="hx empty" points="66.0,99.2 91.0,113.6 91.0,142.4 66.0,156.8 41.1,142.4 41.1,113.6"/><polygon class="hx empty" points="118.0,99.2 142.9,113.6 142.9,142.4 118.0,156.8 93.0,142.4 93.0,113.6"/><polygon class="hx " points="169.9,99.2 194.9,113.6 194.9,142.4 169.9,156.8 145.0,142.4 145.0,113.6"/><use href="#t-R" x="45.8" y="17.8" width="40.5" height="40.5"/><use href="#t-O" x="149.7" y="17.8" width="40.5" height="40.5"/><polygon class="hx no" points="144.0,54.2 168.9,68.6 168.9,97.4 144.0,111.8 119.0,97.4 119.0,68.6"/><use href="#t-K" x="123.7" y="62.8" width="40.5" height="40.5"/><use href="#t-Y" x="149.7" y="107.8" width="40.5" height="40.5"/><use href="#t-boat" x="72.0" y="63.0" width="40" height="40"/><g font-size="14.5"><text x="230" y="50" class="s-fg disp" font-size="17">รอบเรือว่างหมด เหลือแต่ชมพูที่ติดกัน</text><text x="230" y="76" class="s-muted">ชมพูติดเรือเก็บไม่ได้ และไม่มีชมพูอื่นให้กระโดดไป</text><text x="230" y="110" class="s-bad disp" font-size="17">จบเกมทันที แม้กระดานยังมีปลาเหลือ</text></g></svg></div></figure>
+      <h3>นับแต้ม 2 ขั้น <span class="en">Scoring</span></h3>
+      <ol class="steps">
+        <li><div class="body"><h3>คิดแต้มปลาของตัวเอง <span class="en">Your own fish</span></h3><p>ทุกคนคิดแต้มกองของตัวเองตามตารางข้างบนให้เสร็จก่อน</p></div></li>
+        <li><div class="body"><h3>บวกแต้มคนซ้ายมือ (เฉพาะ 3–4 คน) <span class="en">Add your left neighbor</span></h3><p>ใช้<b>แต้มปลาของเขาจากขั้นที่ 1</b> ไม่ใช่คะแนนรวมหลังบวกแล้ว ถ้าเล่น 2 คน ข้ามขั้นนี้ไป</p></div></li>
+      </ol>
+      <h3>ตัวอย่างเกม 3 คน</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ผู้เล่น</th><th>ปลาที่เก็บได้</th><th>คิดแต้ม</th><th class="num">แต้มปลา</th></tr></thead>
+          <tbody>
+            <tr><td><b>มะลิ</b></td><td>แดง 3 · น้ำเงิน 2 · ส้ม 3 · ชมพู 1</td><td>6 + 3 + 8 + 5</td><td class="num">22</td></tr>
+            <tr><td><b>ต้น</b></td><td>เขียว 4 · เหลือง 2 · ส้ม 2 · ม่วง 1</td><td>10 + 3 + 0 − 5</td><td class="num">8</td></tr>
+            <tr><td><b>ฟ้า</b></td><td>เหลือง 3 · แดง 2 · น้ำเงิน 1 · ส้ม 1 · ชมพู 1</td><td>6 + 3 + 1 + 0 + 5</td><td class="num">15</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure"><div class="scroll"><svg class="wide" viewBox="0 0 640 260" role="img" aria-label="มะลิ 22 บวกต้น 8 ได้ 30 ต้น 8 บวกฟ้า 15 ได้ 23 ฟ้า 15 บวกมะลิ 22 ได้ 37 ฟ้าชนะ">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-blue"/></marker></defs>
+<g fill="none" stroke="var(--blue)" stroke-width="3" marker-end="url(#ah)"><path d="M247 160Q240 92 200 70"/><path d="M103 212Q160 236 208 215"/><path d="M118 72Q74 98 68 156"/></g>
+<circle cx="158" cy="52" r="38" class="s-surface2" stroke="var(--line)" stroke-width="2"/><text x="158" y="46" text-anchor="middle" class="s-fg disp" font-size="16">มะลิ</text><text x="158" y="69" text-anchor="middle" class="s-acc tagf" font-size="19">22</text><circle cx="248" cy="204" r="38" class="s-surface2" stroke="var(--line)" stroke-width="2"/><text x="248" y="198" text-anchor="middle" class="s-fg disp" font-size="16">ต้น</text><text x="248" y="221" text-anchor="middle" class="s-acc tagf" font-size="19">8</text><circle cx="66" cy="198" r="38" class="s-surface2" stroke="var(--good)" stroke-width="4"/><text x="66" y="192" text-anchor="middle" class="s-fg disp" font-size="16">ฟ้า</text><text x="66" y="215" text-anchor="middle" class="s-acc tagf" font-size="19">15</text>
+<g class="s-blue tagf" font-size="16"><text x="244" y="104">+8</text><text x="146" y="250">+15</text><text x="44" y="104">+22</text></g>
+<text x="158" y="146" text-anchor="middle" class="s-muted" font-size="13">วนตามเข็ม</text><text x="158" y="164" text-anchor="middle" class="s-muted" font-size="13">มะลิ → ต้น → ฟ้า</text>
+<g font-size="15" class="s-fg"><text x="350" y="40" class="s-muted tagf" font-size="13">แต้มตัวเอง + แต้มคนซ้ายมือ</text>
+<text x="350" y="76">มะลิ&#160;&#160;22 + ต้น 8</text><text x="600" y="76" text-anchor="end" class="tagf" font-size="20">30</text>
+<text x="350" y="114">ต้น&#160;&#160;8 + ฟ้า 15</text><text x="600" y="114" text-anchor="end" class="tagf" font-size="20">23</text>
+<text x="350" y="152" font-weight="700">ฟ้า&#160;&#160;15 + มะลิ 22</text><text x="600" y="152" text-anchor="end" class="s-good tagf" font-size="24">37</text></g>
+<path d="M350 170H600" stroke="var(--line)" stroke-width="2"/><text x="350" y="198" class="s-good disp" font-size="17">ฟ้าชนะ</text><text x="350" y="222" class="s-muted" font-size="14">แม้มะลิจับปลาได้แต้มมากสุด</text><text x="350" y="243" class="s-muted" font-size="14">เพราะมะลินั่งซ้ายมือของฟ้า</text></svg></div>
+        <figcaption>ลูกศรชี้จากคนซ้ายมือไปหาคนที่ได้บวกแต้ม</figcaption></figure>
+      <div class="callout blue"><h3>เสมอกัน <span class="en">Tiebreaker</span></h3><p>คนที่<b>ขยับเรือเป็นคนสุดท้าย</b>ชนะ <span class="unverified">ยังไม่ยืนยัน</span> ข้อนี้พบจากข้อความคู่มือแหล่งเดียว และคู่มือไม่ได้บอกว่าถ้าคนนั้นไม่ได้อยู่ในกลุ่มที่เสมอจะตัดสินอย่างไร แนะนำให้ตกลงกันว่าชนะร่วม</p></div>
+      <p class="note">ถ้ากล่องพิมพ์ต่างจากคู่มือนี้ ให้ยึดคู่มือในกล่อง</p>
+    </section>
+
+    <section id="tips">
+      <div class="sec-head"><span class="tag">ไม่ใช่กติกา</span><h2>เคล็ดลับมือใหม่</h2></div>
+      <div class="types">
+        <div class="type"><h3>ก่อนขยับ ดูอีก 1 ช่อง</h3><p>อย่าดูแค่ว่าช่องไหนดีกับคุณ ให้ดูว่าจอดตรงนั้นแล้วคนถัดไปหยิบอะไรได้</p></div>
+        <div class="type"><h3>3–4 คน: เลี้ยงคนซ้าย ขวางคนอื่น</h3><p>แต้มคนซ้ายเป็นแต้มคุณด้วย ลองส่งเรือให้เขาได้ของดี ในทางที่คนต่อจากเขาจะลำบาก</p></div>
+        <div class="type"><h3>แต่อย่าเลี้ยงจนแซง</h3><p>เขาได้บวกแต้มคนถัดไปอีกคน ถ้าคนนั้นแต้มเยอะด้วย เขาจะชนะคุณ</p></div>
+        <div class="type"><h3>เน้นสีเดียวให้ลึก</h3><p>ตัวที่ 5 ของสีเดิมเพิ่ม 5 แต้ม ส่วนตัวแรกของสีใหม่เพิ่มแค่ 1 แต้ม</p></div>
+        <div class="type"><h3>2 คน: นำอยู่ก็ปิดเกม</h3><p>ถ้าแต้มนำและพาเรือไปทางตันได้ เกมจบทันทีและคุณชนะ คอยดูว่าอีกฝ่ายกำลังทำแบบนี้อยู่ไหม</p></div>
+        <div class="type"><h3>คอยมองแนวปลาชมพู</h3><p>พอช่องข้างมันว่างลง ทางกระโดดจะเปิดโดยไม่มีใครทันสังเกต</p></div>
+      </div>
+    </section>
+
+    <section id="sim">
+      <div class="sec-head"><span class="tag">เครื่องมือ</span><h2>กระดานลองเดินเรือ</h2></div>
+      <p class="prose">ใช้หัดเล่นก่อนลงโต๊ะจริง แตะช่องกรอบเหลืองเพื่อขยับเรือ ระบบจะบอกทางที่ไปได้ ใช้สกิล และนับแต้มให้ ส่งเครื่องวนกันเล่น หรือจะลองคนเดียวทุกฝั่งก็ได้</p>
+      <div class="tool">
+        <div class="inrow">
+          <div><span class="field-l">จำนวนผู้เล่น</span><div class="seg" id="sim-n" role="group" aria-label="จำนวนผู้เล่นในกระดานลอง"><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button></div></div>
+          <button type="button" class="btn" id="sim-new">สุ่มกระดานใหม่</button>
+          <button type="button" class="btn" id="sim-undo">ย้อน 1 ครั้ง</button>
+        </div>
+        <div id="sim-msg" aria-live="polite"></div>
+        <svg id="sim-board" viewBox="0 0 400 316" role="group" aria-label="กระดานลองเดินเรือ"></svg>
+        <div class="piles" id="sim-piles"></div>
+        <p class="note">กระดานเริ่มโดยวางเรือบนเกาะช่องซ้ายให้เลย ในเกมจริงคนขวามือของคนเริ่มเป็นคนเลือก</p>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="sec-head"><span class="tag">เครื่องมือ</span><h2>ตัวช่วยเตรียมเกม และสมุดคะแนน</h2></div>
+      <div class="tool">
+        <h3>ใครนั่งตรงไหน ใครเริ่ม</h3>
+        <div class="inrow">
+          <label><span class="field-l">จำนวนผู้เล่น (2–4)</span><input type="number" id="pad-n" min="2" max="4" value="3"></label>
+          <button type="button" class="btn" id="who-go">สุ่มคนเริ่ม</button>
+        </div>
+        <div><span class="field-l">ชื่อ เรียงตามที่นั่ง วนตามเข็มนาฬิกา (คนถัดไป = ซ้ายมือ)</span><div class="names" id="names"></div></div>
+        <div class="callout green" id="who" aria-live="polite"></div>
+      </div>
+      <div class="tool">
+        <h3>สมุดคะแนน</h3>
+        <p>ใส่<b>จำนวนโทเคน</b>ที่แต่ละคนเก็บได้ ระบบคิดแต้มสี ส้ม และบวกคนซ้ายมือให้เอง เบราว์เซอร์จำไว้ให้จนกว่าจะกดล้าง</p>
+        <div class="inrow">
+          <div><span class="field-l">ปลาตามฤดู (×2)</span><div class="seg" id="pad-d" role="group" aria-label="สีที่ได้สองเท่า"></div></div>
+          <label><span class="field-l">ใครขยับเรือคนสุดท้าย (ใช้ตอนเสมอ)</span><select id="pad-last"></select></label>
+        </div>
+        <div class="tbl-wrap pad"><table id="pad"></table></div>
+        <div class="result"><b id="res-n">–</b><span id="res-t"></span><small id="res-s"></small></div>
+        <div class="inrow"><button type="button" class="btn" id="pad-demo">ดูตัวอย่าง</button><button type="button" class="btn" id="pad-clear">ล้างสมุด</button></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head"><span class="tag">จบดราม่า</span><h2>ข้อที่ชอบเถียงกัน</h2></div>
+      <div class="faq">
+        <details open><summary>ปลาชมพูอยู่ติดเรือ เก็บเลยได้ไหม</summary><p><span class="verdict">ไม่ได้</span> ต้องกระโดดจากระยะ 2 ช่องเป็นเส้นตรง ข้ามช่องว่างเท่านั้น</p></details>
+        <details><summary>ไม่อยากเก็บขยะม่วง ขอข้ามตาได้ไหม</summary><p><span class="verdict">ไม่ได้</span> ต้องขยับเรือทุกตา ถ้ามีทางไปแค่ช่องขยะก็ต้องเก็บ</p></details>
+        <details><summary>แล่นผ่านช่องว่างไปหาโทเคนที่อยู่ไกลได้ไหม</summary><p><span class="verdict">ไม่ได้</span> เรือไปได้แค่ช่องติดกันที่มีโทเคน ยกเว้นตอนกระโดดจับปลาชมพู</p></details>
+        <details><summary>ยังเหลือปลาบนกระดาน เกมจบแล้วหรือ</summary><p><span class="verdict">จบ</span> ถ้าคนถึงตาไม่มีทางไปที่ถูกกติกา เกมจบทันที ปลาที่เหลือไม่มีใครได้ · Friendly Fishing ปี 2026 เป็นเกมทำใหม่ที่ให้กลับไปเริ่มที่เกาะต่อ อย่าเอากติกามาปนกัน</p></details>
+        <details><summary>ปลาตามฤดูได้สองเท่าเฉพาะคนเก็บหรือเปล่า</summary><p><span class="verdict">ได้ทุกคน</span> ใครมีปลาสีนั้นก็คิดแต้มตามตารางแล้วคูณ 2</p></details>
+        <details><summary>วางปลาตามฤดูข้างปลาของคนอื่นได้ไหม</summary><p><span class="verdict">ได้</span> <span class="unverified">ยังไม่ยืนยัน</span> ข้อความในคู่มือบอกแค่ให้วางข้างปลาที่มีคนเก็บแล้ว ไม่ได้จำกัดว่าเป็นของคุณ แต่มีรีวิวหนึ่งเขียนว่าต้องเป็นปลาในกองตัวเอง ตกลงกันก่อนเริ่ม</p></details>
+        <details><summary>คลื่นซัด เอาขยะม่วงไปแลกให้คู่แข่งได้ไหม</summary><p><span class="verdict">ไม่ได้</span> ม่วงและชมพูแลกกันไม่ได้ทั้งสองฝั่ง ส่วนส้มแลกได้</p></details>
+        <details><summary>ใช้คลื่นซัดแต่ไม่มีปลาให้แลก ทำอย่างไร</summary><p><span class="verdict">คู่มือไม่ระบุ</span> แนะนำให้ทิ้งสกิลไปโดยไม่มีผล</p></details>
+        <details><summary>เก็บปลาแล้วคว่ำไว้ไม่ให้ใครเห็นได้ไหม</summary><p><span class="verdict">ไม่ได้</span> ผู้ออกแบบตอบว่าทุกอย่างต้องเปิดให้เห็น (คำตอบนอกคู่มือ)</p></details>
+        <details><summary>บวกแต้มคนซ้าย ใช้คะแนนรวมของเขาหรือแต้มปลา</summary><p><span class="verdict">แต้มปลาอย่างเดียว</span> ไม่ใช่คะแนนที่เขาบวกคนถัดไปแล้ว ไม่งั้นจะวนไม่จบ</p></details>
+        <details><summary>ส้มเสมอกันที่ 3 ตัว แบ่งคนละ 4 แต้มไหม</summary><p><span class="verdict">ไม่แบ่ง</span> มากสุดเสมอกันแล้วไม่มีใครได้แต้มส้ม</p></details>
+      </div>
+    </section>
+
+    <section id="glossary">
+      <div class="sec-head"><span class="tag">คำศัพท์</span><h2>ศัพท์</h2></div>
+      <dl class="gl">
+        <dt>โทนาริ <span class="en">Tonari</span></dt><dd>ภาษาญี่ปุ่นแปลว่า "ข้าง ๆ" หรือ "เพื่อนบ้าน" (隣) หมายถึงคนที่คุณได้บวกแต้มด้วย</dd>
+        <dt>คนซ้ายมือ <span class="en">Player to your left</span></dt><dd>คนที่เล่นต่อจากคุณ เพราะเกมวนตามเข็มนาฬิกา</dd>
+        <dt>ช่องติดกัน <span class="en">Adjacent space</span></dt><dd>ช่องที่มีขอบร่วมกับช่องที่เรือจอด มีมากสุด 6 ช่อง</dd>
+        <dt>โทเคนปลา <span class="en">Fish token</span></dt><dd>โทเคนที่คิดแต้มตอนจบ รวมส้ม ชมพู และขยะม่วงด้วย</dd>
+        <dt>โทเคนสกิล <span class="en">Skill token</span></dt><dd>โทเคนที่ให้ผลพิเศษทันที ไม่มีแต้มในตัว</dd>
+        <dt>เกาะ <span class="en">Kuchinoshima</span></dt><dd>2 ช่องกลางกระดาน เป็นจุดเริ่มของเรือ</dd>
+        <dt>VP <span class="en">Victory points</span></dt><dd>แต้ม</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>คู่มือฉบับนี้เรียบเรียงเป็นภาษาไทยจาก<b>ข้อความคู่มือ Tonari ภาษาอังกฤษของ IDW Games (2019)</b> ที่ RulesPal เผยแพร่ เพราะหาไฟล์ PDF ของสำนักพิมพ์ไม่ได้ แล้วเทียบกับรีวิวและภาพถ่ายของจริง ออกแบบโดย Alex Randolph และ Bruno Faidutti ภาพประกอบทั้งหมดวาดใหม่เพื่ออธิบายกติกา ไม่ใช่ภาพจากเกมจริง ถ้าตรงไหนต่างจากคู่มือในกล่องของคุณ ให้ยึดคู่มือในกล่อง</p>
+    <ul>
+      <li><a href="https://www.rulespal.com/tonari/rulebook" target="_blank" rel="noopener">Tonari Rulebook · RulesPal (ข้อความคู่มือ)</a> และ <a href="https://www.rulespal.com/tonari/faq" target="_blank" rel="noopener">คำถามที่ผู้ออกแบบตอบ</a></li>
+      <li><a href="https://whatsericplaying.com/2019/07/29/tonari/" target="_blank" rel="noopener">What's Eric Playing? · รีวิวพร้อมภาพโทเคนครบชุด</a></li>
+      <li><a href="https://faidutti.com/blog/blog/2026/01/29/tonari/" target="_blank" rel="noopener">บล็อกของ Bruno Faidutti · ที่มาของเกม</a></li>
+      <li><a href="https://www.gameosity.com/2019/08/21/tonari-review/" target="_blank" rel="noopener">Gameosity</a> · <a href="https://www.sahmreviews.com/2020/03/idw-games-tonari.html" target="_blank" rel="noopener">SAHM Reviews</a> · <a href="https://www.nerdunion.us/2022/07/29/tonari-fishing-together-review/" target="_blank" rel="noopener">Nerd Union</a></li>
+    </ul>
+    <p>เวลาเล่น 30 นาทีมาจากหน้ากล่อง ร้านค้าบางแห่งเขียน 30–45 นาที</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAME={R:'แดง',B:'น้ำเงิน',G:'เขียว',Y:'เหลือง',O:'ส้ม',K:'ชมพู',V:'ม่วง (ขยะ)',S:'ล่อฝูงปลา',W:'คลื่นซัด',X:'ไล่ให้หนี',D:'ปลาตามฤดู'};
+const FISH=['R','B','G','Y','O','K','V'], SETS=['R','B','G','Y'];
+const STOCK={R:6,B:6,G:6,Y:6,O:7,K:2,V:2,S:2,W:2,X:2,D:1};
+const ic=k=>'<svg class="ic" aria-hidden="true"><use href="#t-'+k+'"/></svg>';
+
+/* ---------- คิดแต้ม (ใช้ร่วมกันทั้งกระดานลองและสมุดคะแนน) ----------
+   cnt = [{R:จำนวน,...}] เรียงตามเข็มนาฬิกา · คนถัดไปในลำดับ = ซ้ายมือ */
+function score(cnt,season,last){
+  const n=cnt.length, om=Math.max.apply(null,cnt.map(c=>c.O||0)), solo=cnt.filter(c=>(c.O||0)===om).length===1;
+  const own=cnt.map(c=>{
+    let s=0;
+    SETS.forEach(k=>{const q=c[k]||0;s+=q*(q+1)/2*(k===season?2:1);});
+    if(om>0&&solo&&(c.O||0)===om)s+=8;
+    return s+5*(c.K||0)-5*(c.V||0);
+  });
+  const total=own.map((s,p)=>n>2?s+own[(p+1)%n]:s), best=Math.max.apply(null,total);
+  let win=total.map((t,p)=>t===best?p:-1).filter(p=>p>=0);
+  const tie=win.length>1;
+  if(tie&&win.includes(last))win=[last];
+  return{own:own,total:total,win:win,tie:tie};
+}
+
+/* ---------- กระดานลองเดินเรือ ---------- */
+const ROWS=[5,6,7,8,7,6,5], S=26, OX=200, OY=41;
+const CELLS=[];
+ROWS.forEach((n,r)=>{for(let i=0;i<n;i++){const c=2*i-(n-1);CELLS.push({c:c,r:r,isle:r===3&&Math.abs(c)===1});}});
+const at=(c,r)=>CELLS.findIndex(q=>q.c===c&&q.r===r);
+const DIRS=[[2,0],[-2,0],[1,1],[-1,1],[1,-1],[-1,-1]];
+const PN=['ผู้เล่น 1','ผู้เล่น 2','ผู้เล่น 3','ผู้เล่น 4'];
+let g,hist=[],simN=3;
+function deal(){
+  const bag=[];Object.keys(STOCK).forEach(k=>{for(let i=0;i<STOCK[k];i++)bag.push(k);});
+  for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=bag[i];bag[i]=bag[j];bag[j]=t;}
+  g={n:simN,b:CELLS.map(q=>q.isle?null:bag.pop()),boat:at(-1,3),cur:0,last:-1,piles:Array.from({length:simN},()=>[]),season:null,mode:'move',sel:null,over:false,note:''};
+  hist=[];draw();
+}
+function moves(){
+  const o=CELLS[g.boat],res=[];
+  DIRS.forEach(d=>{
+    const a=at(o.c+d[0],o.r+d[1]); if(a<0)return;
+    if(g.b[a]){if(g.b[a]!=='K')res.push(a);return;}
+    const j=at(o.c+2*d[0],o.r+2*d[1]);
+    if(j>=0&&g.b[j]==='K')res.push(j);
+  });
+  return res;
+}
+const swappable=p=>['R','B','G','Y','O'].filter(k=>g.piles[p].includes(k));
+function next(){
+  g.mode='move';g.sel=null;g.cur=(g.cur+1)%g.n;
+  if(!moves().length)g.over=true;
+}
+function go(i){
+  const t=g.b[i],me=PN[g.cur];
+  g.b[i]=null;g.boat=i;g.last=g.cur;
+  if(FISH.includes(t)){g.piles[g.cur].push(t);g.note=me+' ได้'+NAME[t];next();return;}
+  const left=g.b.filter(Boolean).length;
+  if(t==='S'&&left>1)g.mode='S';
+  else if(t==='X'&&left>0)g.mode='X';
+  else if(t==='W'&&swappable(g.cur).length&&g.piles.some((q,p)=>p!==g.cur&&swappable(p).length))g.mode='W';
+  else if(t==='D'&&SETS.some(k=>g.piles.some(q=>q.includes(k))))g.mode='D';
+  else{g.note=me+' ได้สกิล'+NAME[t]+' แต่ไม่มีอะไรให้ใช้ จึงทิ้งไป';next();return;}
+  g.note=me+' ได้สกิล'+NAME[t];
+}
+function tap(i){
+  if(g.over)return;
+  if(g.mode==='move'){if(!moves().includes(i))return;snap();go(i);}
+  else if(g.mode==='X'){if(!g.b[i])return;snap();g.note=PN[g.cur]+' เอา'+NAME[g.b[i]]+'ออกจากกระดาน';g.b[i]=null;next();}
+  else if(g.mode==='S'){
+    if(!g.b[i])return;
+    if(g.sel===null){snap();g.sel=i;}
+    else if(g.sel===i){g.sel=null;}
+    else{snap();const a=g.b[i];g.b[i]=g.b[g.sel];g.b[g.sel]=a;g.note=PN[g.cur]+' สลับ'+NAME[g.b[i]]+'กับ'+NAME[a];next();}
+  }else return;
+  draw();
+}
+function snap(){hist.push(JSON.stringify(g));}
+function choose(v){
+  if(g.mode==='D'){snap();g.season=v;g.note=PN[g.cur]+' เลือก'+NAME[v]+' สีนี้ได้แต้ม ×2 ทุกคน';next();}
+  else if(g.mode==='W'){
+    if(g.sel===null){snap();g.sel=v;}
+    else{snap();const p=Number(v[0]),k=v[1],a=g.piles[g.cur],b=g.piles[p];a.splice(a.indexOf(g.sel),1,k);b.splice(b.indexOf(k),1,g.sel);g.note=PN[g.cur]+' แลก'+NAME[g.sel]+'กับ'+NAME[k]+'ของ'+PN[p];next();}
+  }
+  draw();
+}
+const count=p=>{const c={};g.piles[p].forEach(k=>{c[k]=(c[k]||0)+1;});return c;};
+function draw(){
+  const legal=g.over?[]:g.mode==='move'?moves():(g.mode==='S'||g.mode==='X')?g.b.map((t,i)=>t?i:-1).filter(i=>i>=0):[];
+  let base='',top='';
+  CELLS.forEach((q,i)=>{
+    const x=OX+q.c*S*Math.sqrt(3)/2,y=OY+q.r*S*1.5,t=g.b[i],can=legal.includes(i);
+    let pts='';for(let k=0;k<6;k++)pts+=(x+(S-1.2)*Math.sin(Math.PI/3*k)).toFixed(1)+','+(y-(S-1.2)*Math.cos(Math.PI/3*k)).toFixed(1)+' ';
+    let h='<polygon class="hx'+(q.isle?' isle':t?'':' empty')+(can?' go':'')+'"'+(g.sel===i?' style="stroke:#fff"':'')+' points="'+pts.trim()+'"/>';
+    if(t)h+='<use href="#t-'+t+'" x="'+(x-18).toFixed(1)+'" y="'+(y-18).toFixed(1)+'" width="36" height="36"/>';
+    if(i===g.boat)h+='<use href="#t-boat" x="'+(x-20).toFixed(1)+'" y="'+(y-20).toFixed(1)+'" width="40" height="40"/>';
+    if(can)top+='<g class="tap" data-i="'+i+'" tabindex="0" role="button" aria-label="'+NAME[t]+' แถว '+(q.r+1)+'">'+h+'</g>';else base+=h;
+  });
+  $('sim-board').innerHTML=base+top;
+  let m=g.note?esc(g.note)+'<br>':'';
+  const sc=score(g.piles.map((q,p)=>count(p)),g.season,g.last);
+  if(g.over){
+    m+='<b>'+PN[g.cur]+' ไม่มีทางไป เกมจบ!</b> '+sc.win.map(p=>PN[p]).join(' และ ')+' ชนะด้วย '+sc.total[sc.win[0]]+' แต้ม'+(sc.tie?(sc.win.length===1?' (เสมอ ตัดสินจากคนขยับเรือสุดท้าย)':' (เสมอกัน)'):'');
+  }else if(g.mode==='move')m+='<b>ตาของ '+PN[g.cur]+'</b> แตะช่องกรอบเหลือง';
+  else if(g.mode==='S')m+=g.sel===null?'<b>แตะช่องแรก</b>ที่จะสลับ':'<b>แตะช่องที่สอง</b> (แตะช่องเดิมเพื่อเลือกใหม่)';
+  else if(g.mode==='X')m+='<b>แตะโทเคน</b>ที่จะเอาออกจากกระดาน';
+  else if(g.mode==='D')m+='<b>เลือกสีที่ได้ ×2</b><div class="pick">'+SETS.filter(k=>g.piles.some(q=>q.includes(k))).map(k=>btn(k,k,NAME[k])).join('')+'</div>';
+  else if(g.mode==='W')m+=g.sel===null?'<b>เลือกปลาของคุณ</b>ที่จะให้ไป<div class="pick">'+swappable(g.cur).map(k=>btn(k,k,NAME[k])).join('')+'</div>'
+    :'<b>เลือกปลาของคู่แข่ง</b>ที่จะเอามาแทน'+NAME[g.sel]+'<div class="pick">'+g.piles.map((q,p)=>p===g.cur?'':swappable(p).map(k=>btn(p+k,k,PN[p]+' · '+NAME[k])).join('')).join('')+'</div>';
+  $('sim-msg').innerHTML=m;
+  $('sim-piles').innerHTML=g.piles.map((q,p)=>'<div class="pile'+(!g.over&&p===g.cur?' cur':'')+'"><b>'+PN[p]+'</b> · '+(g.n>2?sc.own[p]+' + '+sc.own[(p+1)%g.n]+' = ':'')+'<b>'+sc.total[p]+'</b> แต้ม<br><small>'+(g.n>2?'บวกแต้มของ '+PN[(p+1)%g.n]+' (ซ้ายมือ)':'นับแต้มตัวเอง')+'</small><div class="toks">'+FISH.map(k=>q.filter(t=>t===k).map(ic).join('')).join('')+'</div></div>').join('')
+    +(g.season?'<div class="pile"><b>ปลาตามฤดู</b><br>'+NAME[g.season]+' ×2 ทุกคน</div>':'');
+  $('sim-undo').disabled=!hist.length;
+  document.querySelectorAll('#sim-n button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.n)===g.n)));
+}
+const btn=(v,k,l)=>'<button type="button" class="btn" data-v="'+v+'">'+ic(k)+esc(l)+'</button>';
+$('sim-board').addEventListener('click',e=>{const t=e.target.closest('.tap');if(t)tap(Number(t.dataset.i));});
+$('sim-board').addEventListener('keydown',e=>{const t=e.target.closest('.tap');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tap(Number(t.dataset.i));const f=$('sim-board').querySelector('.tap');if(f)f.focus();}});
+$('sim-msg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)choose(b.dataset.v);});
+$('sim-n').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){simN=Number(b.dataset.n);deal();}});
+$('sim-new').addEventListener('click',deal);
+$('sim-undo').addEventListener('click',()=>{if(hist.length){g=JSON.parse(hist.pop());draw();}});
+deal();
+
+/* ---------- ตัวช่วยเตรียมเกม + สมุดคะแนน ---------- */
+const KEY='tonari-pad-v1', MIN=2, MAX=4;
+const LABEL={R:'แดง',B:'น้ำเงิน',G:'เขียว',Y:'เหลือง',O:'ส้ม (กุ้ง)',K:'ชมพู',V:'ม่วง (ขยะ)'};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,Math.floor(Number(v))||0));
+let st;
+try{st=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){st=null;}
+if(!st||!Array.isArray(st.names)||!Array.isArray(st.c))st={n:3,names:[],c:[],d:'',last:-1,start:-1};
+st.n=clamp(st.n,MIN,MAX);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+const nm=p=>(st.names[p]||'').trim()||'ผู้เล่น '+(p+1);
+const cnt=p=>{const o={};FISH.forEach(k=>{o[k]=clamp((st.c[p]||{})[k],0,STOCK[k]);});return o;};
+function drawNames(){let h='';for(let p=0;p<st.n;p++)h+='<input type="text" maxlength="20" data-name="'+p+'" value="'+esc(st.names[p]||'')+'" placeholder="ผู้เล่น '+(p+1)+'" aria-label="ชื่อผู้เล่น '+(p+1)+'">';$('names').innerHTML=h;}
+function drawWho(){
+  const s=st.start>=0&&st.start<st.n?st.start:-1;
+  let h=s<0?'<p>กด "สุ่มคนเริ่ม" หรือเลือกกันเอง</p>':'<h3>'+esc(nm(s))+' เริ่มก่อน</h3><p>'+esc(nm((s+st.n-1)%st.n))+' นั่งขวามือ เป็นคนวางเรือบนเกาะ</p>';
+  h+='<ul>';for(let p=0;p<st.n;p++)h+='<li>'+esc(nm(p))+(st.n>2?' บวกแต้มปลาของ <b>'+esc(nm((p+1)%st.n))+'</b>':' นับแต้มตัวเองอย่างเดียว')+'</li>';
+  $('who').innerHTML=h+'</ul>';
+}
+function drawPad(){
+  let h='<thead><tr><th>โทเคนที่เก็บได้</th>';
+  for(let p=0;p<st.n;p++)h+='<th class="num" data-h="'+p+'"></th>';
+  h+='</tr></thead><tbody>';
+  FISH.forEach(k=>{h+='<tr><td><div class="tokcell">'+ic(k)+LABEL[k]+'</div></td>';
+    for(let p=0;p<st.n;p++){const v=(st.c[p]||{})[k];h+='<td><input type="number" inputmode="numeric" min="0" max="'+STOCK[k]+'" data-k="'+k+'" data-p="'+p+'" value="'+(v===undefined||v===''?'':esc(v))+'" aria-label="'+LABEL[k]+' ผู้เล่น '+(p+1)+'"></td>';}
+    h+='</tr>';});
+  h+='<tr class="sum"><td>แต้มปลา</td>';for(let p=0;p<st.n;p++)h+='<td data-own="'+p+'"></td>';h+='</tr>';
+  if(st.n>2){h+='<tr class="sum"><td>+ คนซ้ายมือ</td>';for(let p=0;p<st.n;p++)h+='<td data-left="'+p+'"></td>';h+='</tr>';}
+  h+='</tbody><tfoot><tr><td>รวม</td>';for(let p=0;p<st.n;p++)h+='<td class="num" data-total="'+p+'"></td>';
+  $('pad').innerHTML=h+'</tr></tfoot>';
+  $('pad-d').innerHTML=['',...SETS].map(k=>'<button type="button" data-d="'+k+'" aria-pressed="'+(st.d===k)+'">'+(k?NAME[k]:'ไม่มี')+'</button>').join('');
+  totals();
+}
+function totals(){
+  for(let p=0;p<st.n;p++)$('pad').querySelector('[data-h="'+p+'"]').textContent=nm(p);
+  let o='<option value="-1">ไม่ระบุ</option>';for(let p=0;p<st.n;p++)o+='<option value="'+p+'"'+(st.last===p?' selected':'')+'>'+esc(nm(p))+'</option>';
+  $('pad-last').innerHTML=o;
+  const c=[];for(let p=0;p<st.n;p++)c.push(cnt(p));
+  const r=score(c,st.d,st.last), any=c.some(x=>FISH.some(k=>x[k]>0));
+  const put=(a,p,v)=>{const el=$('pad').querySelector('['+a+'="'+p+'"]');if(el)el.textContent=v;return el;};
+  for(let p=0;p<st.n;p++){put('data-own',p,r.own[p]);put('data-left',p,r.own[(p+1)%st.n]);put('data-total',p,r.total[p]).classList.toggle('win',any&&r.win.includes(p));}
+  const over=FISH.filter(k=>c.reduce((s,x)=>s+x[k],0)>STOCK[k]);
+  $('res-n').textContent=any?r.total[r.win[0]]:'–';
+  $('res-t').textContent=!any?'ใส่จำนวนโทเคนเพื่อดูผล':r.win.map(nm).join(' และ ')+(r.win.length>1?' เสมอกัน':' ชนะ');
+  $('res-s').textContent=over.length?'ตรวจอีกครั้ง: '+over.map(k=>LABEL[k]+'ในกล่องมีแค่ '+STOCK[k]).join(' · '):any&&r.tie?(r.win.length===1?'คะแนนเสมอ ตัดสินจากคนขยับเรือสุดท้าย':'ระบุคนที่ขยับเรือสุดท้าย เพื่อตัดสินเสมอ'):any&&st.n>2?'แต้มปลาตัวเองบวกแต้มปลาของคนซ้ายมือ':'';
+}
+function all(){$('pad-n').value=st.n;drawNames();drawWho();drawPad();}
+$('names').addEventListener('input',e=>{const p=e.target.dataset.name;if(p===undefined)return;st.names[Number(p)]=e.target.value;save();drawWho();totals();});
+$('pad-n').addEventListener('change',()=>{st.n=clamp($('pad-n').value,MIN,MAX);if(st.last>=st.n)st.last=-1;if(st.start>=st.n)st.start=-1;save();all();});
+$('who-go').addEventListener('click',()=>{st.start=Math.floor(Math.random()*st.n);save();drawWho();});
+$('pad').addEventListener('input',e=>{const d=e.target.dataset;if(d.k===undefined)return;const p=Number(d.p);st.c[p]=st.c[p]||{};st.c[p][d.k]=e.target.value;save();totals();});
+$('pad-d').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){st.d=b.dataset.d;save();drawPad();}});
+$('pad-last').addEventListener('change',e=>{st.last=Number(e.target.value);save();totals();});
+$('pad-clear').addEventListener('click',()=>{st.c=[];st.d='';st.last=-1;save();drawPad();});
+$('pad-demo').addEventListener('click',()=>{if(st.c.some(x=>x&&FISH.some(k=>Number(x[k])>0))&&!confirm('ตัวอย่างจะเขียนทับคะแนนที่กรอกไว้ ทำต่อไหม'))return;st={n:3,names:['มะลิ','ต้น','ฟ้า'],c:[{R:3,B:2,O:3,K:1},{G:4,Y:2,O:2,V:1},{Y:3,R:2,B:1,O:1,K:1}],d:'',last:-1,start:-1};save();all();});
+all();
+})();
+</script>
+</body></html>

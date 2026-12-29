@@ -167,6 +167,8 @@ python tools/check_manual.py --all
   2nd Edition ปี 2025 พิมพ์ 10+ ไม่มีลูกเต๋าและนาฬิกาทราย · คำในตัวสุ่มคำไทยแต่งเอง ไม่ใช่คำจากการ์ด · คู่มือไม่ระบุวิธีตัดสินเสมอและคำใกล้เคียง
 - **Happy Salmon:** กล่องเป็นฉบับไทยของ Exploding Kittens ชื่อ "ปลาปุริเย่" 3–8 คน 90 วินาที อายุ 6+ หาคู่มือไทย PDF ไม่ได้ อิงคู่มือ EN 2024 (ไม่ใช่ฉบับเก่า North Star 3–6 คน 72 ใบ)
   เกมไม่มีแต้ม เครื่องมือจึงนับรอบที่ชนะ (ไม่ใช่กติกาทางการ) · ชื่อท่าไทยทั้ง 4 ยืนยันจากการ์ดจริงแล้ว
+- **Tonari:** กล่องเป็นฉบับอังกฤษของ IDW Games (2019) 2–4 คน 30 นาที อายุ 10+ ไม่มีภาคเสริม หา PDF ทางการไม่ได้ อิงข้อความคู่มือที่ RulesPal ถอดไว้ ชื่อสกิลไทยแปลเอง
+  ปลา 35 + สกิล 7 = 42 (ร้านค้าเขียน "ปลา 42" ผิด) จำนวนแยกสีนับจากภาพถ่าย · คนละกติกากับ Friendly Fishing (2026) ที่เปลี่ยนวิธีจบเกม · กติกาเสมอ การกระโดดข้ามเกาะ และการวาง In Season ข้างปลาคนอื่น ยังไม่ยืนยัน · ปุ่ม "ดูตัวอย่าง" ต้องได้ 30 / 23 / 37
 
 ## รายชื่อคู่มือ
 
@@ -205,6 +207,7 @@ python tools/check_manual.py --all
 | `terraforming_mars.html` | Terraforming Mars |
 | `the_resistance_avalon.html` | The Resistance: Avalon |
 | `ticket_to_ride_europe.html` | Ticket to Ride: Europe |
+| `tonari.html` | Tonari (โทนาริ) |
 | `tower_up.html` | Tower Up |
 | `twisted_cryptids.html` | Twisted Cryptids |
 | `uno.html` | UNO + UNO Flip |
